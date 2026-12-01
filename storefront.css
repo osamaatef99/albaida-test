@@ -409,3 +409,24 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 [data-theme=dark] .info-strip{background:#121c36;color:#e3ecfa}[data-theme=dark] .is-go{color:#6fe0a1}
 .shortcuts{padding-top:16px;gap:12px}.shortcuts a{width:78px}.sk-c{width:68px;height:68px}
 @media(max-width:700px){.hs-slides{min-height:360px}}
+/* v44 block pattern */
+.sub-label{font-weight:800;font-size:.9rem;margin:12px 0 8px;color:var(--ink)}
+.sub-pills{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 10px}.sub-pills::-webkit-scrollbar{display:none}
+.sub-pill{flex:none;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:2px solid #0f4576;color:#0f4576;background:transparent;text-decoration:none;font-weight:800;font-size:.84rem;white-space:nowrap}
+.sub-pill .ic{width:22px;height:22px}.sub-pill.on{background:#0f4576;color:#fff}
+[data-theme=dark] .sub-pill{border-color:#6fb2ea;color:#cfe6fb}[data-theme=dark] .sub-pill.on{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.rail-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 4px}.rail-dots i{width:8px;height:8px;border-radius:50%;background:#c3d2e4}.rail-dots i.on{background:#0f4576;width:20px;border-radius:8px}
+.sub-brands-h{margin-top:14px}.sub-brands-h h3{font-size:1rem;margin:0}.sample-tag{background:#fff1d6;color:#8a5a14;border-radius:999px;padding:1px 8px;font-size:.66rem;font-weight:800;margin-inline-start:6px}
+.brand-2up{list-style:none;margin:8px 0 4px;padding:2px 2px 8px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 12px)/2);gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}.brand-2up::-webkit-scrollbar{display:none}
+.bt2{scroll-snap-align:start;height:84px;display:grid;place-items:center;border:1.5px solid #b9c9dd;border-radius:14px;background:#fff;padding:10px}.bt2 img{max-width:80%;max-height:56px;width:auto;height:auto;object-fit:contain}
+@media(min-width:900px){.brand-2up{grid-auto-columns:calc((100% - 60px)/6)}}
+/* v45 banner carousels */
+.wb-car{position:relative}
+.wb-track{display:grid}
+.wb-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;min-height:112px;padding-bottom:30px}
+.wb-slide.on{opacity:1;visibility:visible;transition:opacity .5s ease}
+.wb-ctl{position:absolute;inset-inline:0;bottom:8px;display:flex;justify-content:center;align-items:center;gap:8px;z-index:3;pointer-events:none}
+.wb-ctl>*{pointer-events:auto}
+.wb-pause{width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:.5rem;cursor:pointer;padding:0}
+.wb-dots{display:flex;gap:6px}.wb-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}.wb-dots i.on{background:#fff;width:18px;border-radius:7px}
+@media(prefers-reduced-motion:reduce){.wb-slide{transition:none}}
