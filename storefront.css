@@ -74,6 +74,13 @@ body:has(.commerce-header) main .btn{border-radius:12px}
 @media(max-width:900px){.bgrid{grid-template-columns:1fr}.bc-top{height:190px}}
 .bc-top{overflow:hidden;flex:none}.bc-top img:not(.bc-logo){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%}
 
+@media(min-width:901px){#branchGrid{grid-template-columns:repeat(3,1fr)}}
+/* branch cards swipeable row on mobile */
+@media(max-width:900px){
+#branchGrid{display:grid;grid-auto-flow:column;grid-auto-columns:82%;grid-template-columns:none;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
+#branchGrid::-webkit-scrollbar{display:none}
+#branchGrid>.card.branch{scroll-snap-align:start;margin:0}
+}
 /* template trial */
 body{line-height:1.7}.section{padding-block:56px}
 .row-head h2{font-size:1.9rem;color:#12306b;line-height:1.25}.row-sub{color:var(--muted);margin:6px 0 0}
