@@ -665,7 +665,7 @@
   function waHref(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent((isAr ? '[نسخة تجريبية] ' : '[Demo] ') + (t || X.waText)); }
 
   // ---- styles (self-contained, uses the site's colour variables)
-  var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = base + 'chat.css?v=29'; document.head.appendChild(lk);
+  var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = base + 'chat.css?v=30'; document.head.appendChild(lk);
 
 
   // ---- DOM
@@ -679,11 +679,11 @@
     '<div class="abc-foot">' + X.note + '</div>';
   document.body.appendChild(fab); document.body.appendChild(panel);
 
-  // ---- draggable launcher (touch + mouse), snaps to nearest side edge, position remembered
+  // ---- draggable launcher: free placement, remembered. iOS Safari needs explicit touch handlers.
   (function () {
-    var KEY = 'albaida_botpos_v1', pid = null, sx = 0, sy = 0, fx = 0, fy = 0, moved = false, suppress = false;
+    var KEY = 'albaida_botpos_v1', moved = false, suppress = false, active = false, sx = 0, sy = 0, fx = 0, fy = 0, safeTop = 0, usingTouch = false;
+    var img = fab.querySelector('img'); if (img) { img.draggable = false; img.setAttribute('draggable', 'false'); }
     function navH() { var n = document.querySelector('.bottom-nav'); return (n && getComputedStyle(n).display !== 'none') ? n.getBoundingClientRect().height : 0; }
-    var safeTop = 0;
     function probeTop() {
       try {
         var d = document.createElement('div');
@@ -706,34 +706,57 @@
       var sv = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (sv && typeof sv.x === 'number' && typeof sv.y === 'number') place(sv.x, sv.y);
     } catch (e) {}
-    fab.addEventListener('pointerdown', function (e) {
-      if (e.button != null && e.button > 0) return;
-      pid = e.pointerId; moved = false; probeTop();
+    function start(x, y) {
+      active = true; moved = false; probeTop();
       var r = fab.getBoundingClientRect();
-      sx = e.clientX; sy = e.clientY; fx = r.left; fy = r.top;
-      try { fab.setPointerCapture(pid); } catch (err) {}
-    });
-    fab.addEventListener('pointermove', function (e) {
-      if (pid === null || e.pointerId !== pid) return;
-      var dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = x; sy = y; fx = r.left; fy = r.top;
+    }
+    function move(x, y, ev) {
+      if (!active) return;
+      var dx = x - sx, dy = y - sy;
       if (!moved && Math.abs(dx) + Math.abs(dy) < 7) return;
       if (!moved) { moved = true; fab.classList.add('dragging'); }
-      e.preventDefault();
+      if (ev && ev.cancelable) ev.preventDefault();
       place(fx + dx, fy + dy);
-    });
-    function up(e) {
-      if (pid === null || (e && e.pointerId !== pid)) return;
-      pid = null;
+    }
+    function end(ev) {
+      if (!active) return;
+      active = false;
       if (!moved) return;
+      if (ev && ev.cancelable) ev.preventDefault();
       fab.classList.remove('dragging');
       var r = fab.getBoundingClientRect();
       var p = place(r.left, r.top);
       try { localStorage.setItem(KEY, JSON.stringify({ x: p.x, y: p.y })); } catch (err) {}
       suppress = true;
-      setTimeout(function () { suppress = false; }, 120);
+      setTimeout(function () { suppress = false; }, 450);
     }
-    fab.addEventListener('pointerup', up);
-    fab.addEventListener('pointercancel', up);
+    // Touch path (iOS Safari: pointer events alone get cancelled by scrolling/long-press)
+    fab.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      usingTouch = true;
+      var t = e.touches[0];
+      start(t.clientX, t.clientY);
+    }, { passive: true });
+    fab.addEventListener('touchmove', function (e) {
+      if (!active || e.touches.length !== 1) return;
+      var t = e.touches[0];
+      move(t.clientX, t.clientY, e);
+    }, { passive: false });
+    fab.addEventListener('touchend', function (e) { end(e); });
+    fab.addEventListener('touchcancel', function () { end(null); });
+    // Mouse path (desktop drag)
+    fab.addEventListener('pointerdown', function (e) {
+      if (usingTouch || e.pointerType !== 'mouse' || (e.button != null && e.button !== 0)) return;
+      start(e.clientX, e.clientY);
+      try { fab.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    fab.addEventListener('pointermove', function (e) {
+      if (usingTouch || e.pointerType !== 'mouse') return;
+      move(e.clientX, e.clientY, e);
+    });
+    fab.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') end(e); });
+    fab.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     window.addEventListener('resize', function () {
       if (fab.style.left) { var r = fab.getBoundingClientRect(); place(r.left, r.top); }
     });
