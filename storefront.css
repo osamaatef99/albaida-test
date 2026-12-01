@@ -402,3 +402,10 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .cc-tag{display:inline-block;margin-top:3px;font-size:.62rem;font-weight:800;color:#8a5a14;background:#fff1d6;border-radius:999px;padding:1px 8px}
 [data-theme=dark] .cc-tag{background:#3a2f18;color:#ffd699}
 .cc{display:block;text-align:center;text-decoration:none}
+/* v43 top section */
+.promo-ribbon{background:linear-gradient(90deg,#0f4576,#1f9d55);height:56px}.pr-in{height:56px}.pr-i{font-size:1rem;font-weight:900}
+.info-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:#eef3f8;color:#0d1836;text-decoration:none;font-weight:700;font-size:.86rem;border-bottom:1px solid var(--line)}
+.is-go{font-size:1.4rem;color:#0f4576}
+[data-theme=dark] .info-strip{background:#121c36;color:#e3ecfa}[data-theme=dark] .is-go{color:#6fe0a1}
+.shortcuts{padding-top:16px;gap:12px}.shortcuts a{width:78px}.sk-c{width:68px;height:68px}
+@media(max-width:700px){.hs-slides{min-height:360px}}
