@@ -14,7 +14,7 @@
 .abc-ht span{display:block;font-size:.74rem;opacity:.85;line-height:1.35}
 .abc-x{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;flex:none}
 .abc-x:hover{background:rgba(255,255,255,.25)}
-.abc-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--alt,#eef4fb);scroll-behavior:smooth}
+.abc-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--alt,#eef4fb)}
 .abc-m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:.93rem;line-height:1.65;animation:abcIn .22s ease both;word-wrap:break-word;overflow-wrap:anywhere}
 .abc-m p{margin:0 0 6px}
 .abc-m p:last-child{margin:0}
@@ -42,9 +42,10 @@
 .abc-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;background:var(--card,#fff);border-top:1px solid var(--line,#d9e5f3);scrollbar-width:none;flex:none}
 .abc-chips::-webkit-scrollbar{display:none}
 .abc-chip{flex:none;white-space:nowrap;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--p,#1a73c0);background:transparent;color:var(--link,#12589a);font:inherit;font-weight:700;font-size:.86rem;cursor:pointer}
-.abc-chip:hover{background:var(--alt,#eef4fb)}
+@media(hover:hover){.abc-chip:hover{background:var(--alt,#eef4fb)}}
 .abc-form{display:flex;gap:8px;padding:10px 12px;background:var(--card,#fff);border-top:1px solid var(--line,#d9e5f3);flex:none}
 .abc-form input{flex:1;min-width:0;min-height:46px;border-radius:999px;border:1px solid var(--input,#6f8fb3);background:var(--bg,#fff);color:var(--ink,#14213d);padding:0 16px;font:inherit;font-size:16px}
+.abc-form input:focus-visible{outline:2px solid #1a73c0;outline-offset:2px}
 .abc-send{width:46px;height:46px;border:0;border-radius:50%;background:#12589a;color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
 .abc-send svg{width:20px;height:20px;fill:currentColor}
 .abc-foot{font-size:.7rem;color:var(--muted,#4d607e);padding:0 14px 10px;background:var(--card,#fff);text-align:center;flex:none;line-height:1.5}

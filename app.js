@@ -665,7 +665,7 @@
   function waHref(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent((isAr ? '[نسخة تجريبية] ' : '[Demo] ') + (t || X.waText)); }
 
   // ---- styles (self-contained, uses the site's colour variables)
-  var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = base + 'chat.css?v=30'; document.head.appendChild(lk);
+  var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = base + 'chat.css?v=31'; document.head.appendChild(lk);
 
 
   // ---- DOM
@@ -766,12 +766,21 @@
   var started = false, awaitSearch = false, busy = false;
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function scroll() { log.scrollTop = log.scrollHeight; }
+  function scroll() { requestAnimationFrame(function () { log.scrollTop = log.scrollHeight; }); }
   function userMsg(t) { var m = el('div', 'abc-m abc-me', t); log.appendChild(m); scroll(); }
   function botMsg(build, delay) {
     var ty = el('div', 'abc-typing'); ty.innerHTML = '<i></i><i></i><i></i>'; ty.setAttribute('aria-hidden', 'true'); log.appendChild(ty); scroll(); busy = true;
     return new Promise(function (res) {
       setTimeout(function () { ty.remove(); var m = el('div', 'abc-m abc-bot'); build(m); log.appendChild(m); scroll(); busy = false; res(); }, delay == null ? 550 : delay);
+    });
+  }
+  function botMsgAsync(build, delay) {
+    var ty = el('div', 'abc-typing'); ty.innerHTML = '<i></i><i></i><i></i>'; ty.setAttribute('aria-hidden', 'true'); log.appendChild(ty); scroll(); busy = true;
+    return new Promise(function (res) {
+      setTimeout(function () {
+        var m = el('div', 'abc-m abc-bot'); ty.replaceWith(m); scroll();
+        Promise.resolve(build(m)).then(function () { busy = false; scroll(); res(); }, function () { busy = false; scroll(); res(); });
+      }, delay == null ? 450 : delay);
     });
   }
   function P(m, t, cls) { m.appendChild(el('p', cls || '', t)); }
@@ -819,7 +828,7 @@
             var ab = el('button', 'abc-add', isAr ? 'أضف' : 'Add'); ab.type = 'button';
             ab.addEventListener('click', function () {
               if (window.__albaidaAdd) { window.__albaidaAdd(it.id, it.n, it.n, it.p, it.ic); ab.disabled = true; ab.textContent = isAr ? 'تمت ✓' : 'Added ✓';
-                botMsg(function (m2) { P(m2, X.added(it.n)); var lb = el('button', 'abc-add', X.openList); lb.type = 'button'; lb.addEventListener('click', function () { setOpen(false); var nb = document.getElementById('navCart') || document.getElementById('cartBtn'); if (nb) nb.click(); }); m2.appendChild(lb); }, 250).then(function () { setChips(CTX.search); });
+                botMsg(function (m2) { P(m2, X.added(it.n)); var lb = el('button', 'abc-add', X.openList); lb.type = 'button'; lb.addEventListener('click', function () { setOpen(false); var nb = document.getElementById('navCart') || document.getElementById('cartBtn'); if (nb) nb.click(); }); m2.appendChild(lb); }, 250);
               }
             });
             r.appendChild(ab);
@@ -865,23 +874,19 @@
     if (has(n, words, K.deliv)) { ctx = CTX.deliv; return botMsg(function (m) { P(m, X.deliv); }); }
     if (has(n, words, K.contact)) { ctx = CTX.pharm; return botMsg(function (m) { P(m, X.contact); A(m, X.wa, waHref()); P(m, X.social, 'abc-nt'); [['Instagram', 'https://www.instagram.com/albaidaapharmacy/'], ['TikTok', 'https://www.tiktok.com/@albaidaapharmacy'], ['Linktree', 'https://linktr.ee/albaydaa']].forEach(function (s) { var a = el('a', 'abc-l', s[0]); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; m.appendChild(a); m.appendChild(document.createTextNode('  ')); }); }); }
     if (has(n, words, K.order)) { ctx = CTX.order; return botMsg(function (m) { X.order.forEach(function (s) { P(m, s); }); P(m, X.orderNote, 'abc-nt'); A(m, X.browse, base + PROD, true); }); }
-    if (has(n, words, K.secs)) { ctx = CTX.secs; return botMsg(function (m) { P(m, X.secs); P(m, '…'); }, 250).then(loadDB).then(function (db) { var last = log.lastChild; last.innerHTML = ''; P(last, X.secs); Object.keys(db.cats).forEach(function (c) { var r = el('div', 'abc-pr'); r.appendChild(el('span', '', c)); r.appendChild(el('em', '', db.cats[c] + (isAr ? ' صنف' : ' items'))); last.appendChild(r); }); A(last, X.browse, base + PROD, true); scroll(); }, function () { return botMsg(function (m) { P(m, X.loadErr); }, 200); }); }
+    if (has(n, words, K.secs)) { ctx = CTX.secs; return botMsgAsync(function (m) { P(m, X.secs); return loadDB().then(function (db) { Object.keys(db.cats).forEach(function (c) { var r = el('div', 'abc-pr'); r.appendChild(el('span', '', c)); r.appendChild(el('em', '', db.cats[c] + (isAr ? ' صنف' : ' items'))); m.appendChild(r); }); A(m, X.browse, base + PROD, true); }, function () { P(m, X.loadErr); }); }, 250); }
     if (has(n, words, K.offers)) {
       ctx = CTX.offers;
       var op = isAr ? 'offers.html' : 'en-offers.html';
-      return botMsg(function (m) { P(m, X.loading); }, 250).then(function () {
-        var ld = log.lastChild;
+      return botMsgAsync(function (m) {
         return fetch(base + op, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
-          ld.remove();
           var doc = new DOMParser().parseFromString(t, 'text/html');
           var ts = [].slice.call(doc.querySelectorAll('.offer-card h3')).map(function (h) { return h.textContent.trim(); }).filter(Boolean).slice(0, 6);
-          return botMsg(function (m) {
-            if (ts.length) { P(m, X.offersT); ts.forEach(function (t) { var r = el('div', 'abc-pr'); r.appendChild(el('span', '', t)); m.appendChild(r); }); }
-            else P(m, X.offers);
-            A(m, X.offersLink, base + op);
-          }, 200);
-        }, function () { ld.remove(); return botMsg(function (m) { P(m, X.offers); A(m, X.offersLink, base + op, true); }, 200); });
-      });
+          if (ts.length) { P(m, X.offersT); ts.forEach(function (t) { var r = el('div', 'abc-pr'); r.appendChild(el('span', '', t)); m.appendChild(r); }); }
+          else P(m, X.offers);
+          A(m, X.offersLink, base + op);
+        }, function () { P(m, X.offers); A(m, X.offersLink, base + op, true); });
+      }, 250);
     }
     if (has(n, words, K.br) || b) { ctx = CTX.br; return botMsg(function (m) { P(m, X.addr); branchBlock(m, false, true); }); }
     if (has(n, words, K.hi) && words.length <= 3) { ctx = CTX.def; return botMsg(function (m) { P(m, X.hi); }, 350); }
@@ -906,32 +911,33 @@
   var ctx = CTX.def;
   function chipLabel(k) { return POOL[k] || EXTRA[k] || k; }
   function chipActKey(k) {
+    awaitSearch = false;
     userMsg(chipLabel(k));
     if (k === 'hours') respond(isAr ? 'مواعيد' : 'hours'); else if (k === 'now') botMsg(function (m) { branchBlock(m, true, false); });
     else if (k === 'delivery') respond('delivery'); else if (k === 'pharm') respond('pharmacist');
     else if (k === 'offers') respond(isAr ? 'العروض' : 'offers'); else if (k === 'order') respond(isAr ? 'كيف اطلب' : 'how to order');
     else if (k === 'sections') respond(isAr ? 'الأقسام' : 'sections');
-    else if (k === 'search') botMsg(function (m) { P(m, X.askName); }).then(function () { awaitSearch = true; inp.focus(); });
+    else if (k === 'search') botMsg(function (m) { P(m, X.askName); }).then(function () { awaitSearch = true; if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) inp.focus({ preventScroll: true }); });
   }
   function setChips(keys) {
     chips.innerHTML = '';
-    keys.forEach(function (k) { var b = el('button', 'abc-chip', chipLabel(k)); b.type = 'button'; b.addEventListener('click', function () { if (busy) return; chipActKey(k); setTimeout(function () { setChips(ctx); }, 900); }); chips.appendChild(b); });
+    keys.forEach(function (k) { var b = el('button', 'abc-chip', chipLabel(k)); b.type = 'button'; b.addEventListener('click', function () { if (busy) return; chipActKey(k); }); chips.appendChild(b); });
   }
   setChips(CTX.def);
-  form.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value.trim(); if (!v || busy) return; inp.value = ''; userMsg(v); respond(v); setTimeout(function () { setChips(ctx); }, 1100); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value.trim(); if (!v || busy) return; inp.value = ''; userMsg(v); respond(v); });
 
   if (window.visualViewport) {
     var vv = window.visualViewport;
     vv.addEventListener('resize', function () {
       if (!panel.classList.contains('on') || window.innerWidth > 560) return;
-      panel.style.height = vv.height + 'px';
-      scroll();
+      if (document.activeElement === inp) { panel.style.height = vv.height + 'px'; scroll(); }
     });
+    inp.addEventListener('blur', function () { panel.style.height = ''; });
   }
   var lastFocus = null;
   function setOpen(o) {
     panel.classList.toggle('on', o); fab.classList.toggle('hide', o); fab.setAttribute('aria-expanded', o ? 'true' : 'false');
-    if (o) { lastFocus = document.activeElement; if (!started) { started = true; botMsg(function (m) { P(m, X.hi); }, 450); } setTimeout(function () { inp.focus({ preventScroll: true }); }, 250); }
+    if (o) { lastFocus = document.activeElement; if (!started) { started = true; botMsg(function (m) { P(m, X.hi); }, 450); } if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(function () { inp.focus({ preventScroll: true }); }, 250); }
     else { panel.style.height = ''; if (lastFocus && lastFocus.focus) { try { fab.focus({ preventScroll: true }); } catch (e) {} } }
   }
   fab.addEventListener('click', function () { if (fab.__dragSuppressed && fab.__dragSuppressed()) return; setOpen(true); });
