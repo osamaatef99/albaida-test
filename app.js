@@ -665,7 +665,7 @@
   function waHref(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent((isAr ? '[نسخة تجريبية] ' : '[Demo] ') + (t || X.waText)); }
 
   // ---- styles (self-contained, uses the site's colour variables)
-  var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = base + 'chat.css?v=32'; document.head.appendChild(lk);
+  var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = base + 'chat.css?v=33'; document.head.appendChild(lk);
 
 
   // ---- DOM
