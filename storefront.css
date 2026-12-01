@@ -517,51 +517,21 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 [data-theme=dark] .chip .ic{color:#7ed7a4}
 [data-theme=dark] .chip.on,[data-theme=dark] .chip[aria-pressed=true]{background:#1f6fb8;border-color:#1f6fb8;color:#fff}
 [data-theme=dark] .chip.on .ic,[data-theme=dark] .chip[aria-pressed=true] .ic{color:#c9ecff}
-/* sub-category chips: calm, warm, low-contrast (consistent with the card system) */
-.subrow .sub-label{margin:10px 0 8px;font-weight:700;font-size:.8rem;color:#8a7f68}
-.chips.subchips{gap:8px;margin-bottom:12px}
-.chips.subchips .chip{border:1px solid #e9dfcc;background:#fbf8f1;color:#33415c;font-weight:600;font-size:.78rem;padding:7px 14px;gap:6px}
-.chips.subchips .chip .ic{width:15px;height:15px;color:var(--tic,#93a1b5)}
-.chips.subchips .chip:hover{border-color:#d9cbae}
-.chips.subchips .chip[aria-pressed=true]{background:#f4ebdb;border-color:var(--tcs,#12306b);color:var(--tcs,#12306b)}
-.chips.subchips .chip[aria-pressed=true] .ic{color:var(--tcs,#12306b)}
-.chips.subchips .chip.soon{border:1px solid #eee5d3;background:#faf6ec;color:#978b74;opacity:1;cursor:default}
-.chips.subchips .chip.soon .ic{color:#bcb09a}
-.chips.subchips .chip.soon:hover{border-color:#eee5d3}
-.chips.subchips .soon-tag{background:none;padding:0;font-size:.7rem;font-weight:600;color:#ab9d7d}
-.tint-0{--tic:#5f7ea9;--tcs:#12306b}
-.tint-1{--tic:#5b8fc0;--tcs:#155e9e}
-.tint-2{--tic:#57a39d;--tcs:#0e7a74}
-.tint-3{--tic:#63a97e;--tcs:#17803f}
-.tint-4{--tic:#6b9cc4;--tcs:#0f6ba8}
-.tint-5{--tic:#5fa88e;--tcs:#12735e}
-.tint-6{--tic:#6e8cab;--tcs:#163e5e}
-.tint-7{--tic:#93a35c;--tcs:#5c7a1e}
-[data-theme=dark] .subrow .sub-label{color:#8f8672}
-[data-theme=dark] .chips.subchips .chip{background:#262219;border-color:#39332a;color:#c9d2e0}
-[data-theme=dark] .chips.subchips .chip .ic{color:var(--tic,#8fa0b8)}
-[data-theme=dark] .chips.subchips .chip:hover{border-color:#4a4234}
-[data-theme=dark] .chips.subchips .chip[aria-pressed=true]{background:#2e2820;border-color:var(--tic,#8fa0b8);color:#e6edf7}
-[data-theme=dark] .chips.subchips .chip[aria-pressed=true] .ic{color:var(--tic,#8fa0b8)}
-[data-theme=dark] .chips.subchips .chip.soon{background:#23201a;border-color:#332e25;color:#8d8471}
-[data-theme=dark] .chips.subchips .chip.soon .ic{color:#6f6857}
-[data-theme=dark] .chips.subchips .chip.soon:hover{border-color:#332e25}
-[data-theme=dark] .chips.subchips .soon-tag{color:#847a63}
-[data-theme=dark] .tint-0{--tic:#7d9cc7;--tcs:#7d9cc7}
-[data-theme=dark] .tint-1{--tic:#82a9d1;--tcs:#82a9d1}
-[data-theme=dark] .tint-2{--tic:#79bab3;--tcs:#79bab3}
-[data-theme=dark] .tint-3{--tic:#82bd97;--tcs:#82bd97}
-[data-theme=dark] .tint-4{--tic:#8cb2d3;--tcs:#8cb2d3}
-[data-theme=dark] .tint-5{--tic:#80bfa4;--tcs:#80bfa4}
-[data-theme=dark] .tint-6{--tic:#8ba3bd;--tcs:#8ba3bd}
-[data-theme=dark] .tint-7{--tic:#adb97e;--tcs:#adb97e}
-.chips .chip.soonsec{border-style:solid;opacity:1;cursor:default;color:#978b74}
-.chips .chip.soonsec:hover{border-color:#e7ddc8}
-.chips .chip .soon-tag{font-size:.7rem;font-weight:600;color:#ab9d7d;background:none;padding:0}
-[data-theme=dark] .chips .chip.soonsec{color:#8d8471;border-color:#39332a}
-[data-theme=dark] .chips .chip .soon-tag{color:#847a63;background:none}
-/* chips: never wrap or spill; each chip sizes to its content */
-.chips .chip{white-space:nowrap;line-height:1.45;overflow:visible}
+/* sub-category chips: unified with the site's chip/pill system (.chip base + .sub-pill metrics) */
+.chips .chip{white-space:nowrap;line-height:1.45}
 .chips .chip>*{flex:none}
-.chips .chip .soon-tag{font-size:.68rem;font-weight:600;color:#ab9d7d;background:none;padding:0;margin-inline-start:3px}
+.chips.subchips{gap:8px;margin-bottom:0;padding:4px 2px 12px}
+.chips.subchips .chip .ic{width:17px;height:17px;color:#17803f}
+.chips.subchips .chip[aria-pressed=true] .ic{color:#8fd7ae}
+.chips .chip.soon{color:#8f8672;background:#f8f4ea;border-color:#e9dfc9;cursor:default}
+.chips .chip.soon .ic{color:#b3a98f}
+.chips .chip.soon:hover{border-color:#e9dfc9}
+.chips .chip .soon-tag{font:inherit;color:#a89a7d;background:none;padding:0}
+.chips .chip.soonsec{color:#8f8672;cursor:default}
+.chips .chip.soonsec .soon-tag{color:#a89a7d}
+[data-theme=dark] .chips .chip.soon{background:#2a251c;border-color:#3b352a;color:#a99f8a}
+[data-theme=dark] .chips .chip.soon:hover{border-color:#3b352a}
+[data-theme=dark] .chips .chip.soon .ic{color:#6f6857}
 [data-theme=dark] .chips .chip .soon-tag{color:#847a63;background:none}
+[data-theme=dark] .chips .chip.soonsec{color:#a99f8a}
+[data-theme=dark] .chips .chip.soonsec .soon-tag{color:#847a63}
