@@ -170,7 +170,7 @@
       side.appendChild(qd);
       li.appendChild(tile); li.appendChild(info); li.appendChild(side); cl.appendChild(li);
     });
-    ['sendWa', 'copyList', 'printList', 'clearCart'].forEach(function (bid) { var bb = $('#' + bid); if (bb) bb.disabled = ids.length === 0; });
+    ['sendWa', 'copyList', 'printList', 'clearCart'].forEach(function (bid) { var bb = $('#' + bid); if (bb) bb.disabled = ids.length === 0 || (bid === 'sendWa' && !!document.querySelector('.demo-banner')); });
     var ct = $('#cartTotal'); if (ct) ct.hidden = !(ids.length && priced === ids.length);
     var cs = $('#cartSum'); if (cs) cs.textContent = money(sum);
   }
