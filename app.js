@@ -665,7 +665,7 @@
   function waHref(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent((isAr ? '[نسخة تجريبية] ' : '[Demo] ') + (t || X.waText)); }
 
   // ---- styles (self-contained, uses the site's colour variables)
-  var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = base + 'chat.css?v=31'; document.head.appendChild(lk);
+  var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = base + 'chat.css?v=32'; document.head.appendChild(lk);
 
 
   // ---- DOM
@@ -698,8 +698,8 @@
     }
     function place(x, y) {
       var p = clamp(x, y);
+      fab.style.right = 'auto'; fab.style.bottom = 'auto';
       fab.style.left = p.x + 'px'; fab.style.top = p.y + 'px';
-      fab.style.right = 'auto'; fab.style.bottom = 'auto'; fab.style.insetInlineEnd = 'auto';
       return p;
     }
     try {
