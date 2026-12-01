@@ -1,11 +1,11 @@
-.abc-fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;background:#0d1836;color:#fff;font:inherit;font-weight:800;font-size:.95rem;padding-block:0;padding-inline:8px 18px;min-height:56px;cursor:pointer;box-shadow:0 10px 28px rgba(13,24,54,.35);transition:transform .2s,box-shadow .2s,opacity .2s}
+.abc-fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:46;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;background:#0d1836;color:#fff;font:inherit;font-weight:800;font-size:.95rem;padding-block:0;padding-inline:8px 18px;min-height:56px;cursor:pointer;box-shadow:0 10px 28px rgba(13,24,54,.35);transition:transform .2s,box-shadow .2s,opacity .2s}
 .abc-fab:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(13,24,54,.4)}
 .abc-fab:focus-visible,.abc-x:focus-visible,.abc-chip:focus-visible,.abc-send:focus-visible{outline:3px solid #4aa3ea;outline-offset:2px}
 .abc-fab .abc-av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;position:relative}
 .abc-fab .abc-av img,.abc-head .abc-av img{width:28px;height:28px;object-fit:contain}
 .abc-fab .abc-dot{position:absolute;inset-inline-end:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#1fa05a;border:2px solid #0d1836}
 .abc-fab.hide{opacity:0;pointer-events:none;transform:scale(.9)}
-.abc-panel{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:41;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 32px));height:min(600px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#14213d);border:1px solid var(--line,#d9e5f3);border-radius:22px;box-shadow:0 24px 60px rgba(13,24,54,.35);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(18px) scale(.97);transform-origin:bottom;transition:opacity .22s,transform .22s,visibility 0s .22s}
+.abc-panel{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 32px));height:min(600px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#14213d);border:1px solid var(--line,#d9e5f3);border-radius:22px;box-shadow:0 24px 60px rgba(13,24,54,.35);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(18px) scale(.97);transform-origin:bottom;transition:opacity .22s,transform .22s,visibility 0s .22s}
 .abc-panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s}
 .abc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#0d1836,#12589a);color:#fff;flex:none}
 .abc-head .abc-av{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
@@ -50,7 +50,7 @@
 .abc-foot{font-size:.7rem;color:var(--muted,#4d607e);padding:0 14px 10px;background:var(--card,#fff);text-align:center;flex:none;line-height:1.5}
 @keyframes abcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes abcDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
-@media(max-width:560px){.abc-panel{inset-inline:0;bottom:0;width:100%;height:min(86vh,680px);height:min(86dvh,680px);border-radius:22px 22px 0 0;transform:translateY(40px)}
+@media(max-width:560px){.abc-panel{inset-inline:0;top:0;bottom:0;width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0;transform:translateY(48px)}
 .abc-fab{padding-inline-end:16px}
 .abc-foot{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.abc-panel,.abc-fab,.abc-m{transition:none;animation:none}
@@ -58,3 +58,31 @@
 @media print{.abc-fab,.abc-panel{display:none!important}}
 [dir=rtl] .abc-send svg{transform:scaleX(-1)}
 @media(max-width:700px){.abc-fab{padding:5px;min-height:0;width:54px;height:54px;justify-content:center;gap:0;opacity:.96}.abc-fab>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* warm card-system restyle */
+.abc-panel{background:linear-gradient(168deg,#fdf9f2 0%,#f6f1e7 100%);border-color:#ece3d0}
+.abc-log{background:transparent}
+.abc-bot{background:#fffdf9;border-color:#ece3d0;color:#14213d}
+.abc-me{background:#12306b;color:#fff}
+.abc-chips{background:transparent;border-top-color:#ece3d0;padding:10px 12px}
+.abc-chip{flex:none;white-space:nowrap;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #e7ddc8;background:#fbf7ee;color:#12306b;font:inherit;font-weight:700;font-size:.8rem;cursor:pointer}
+.abc-chip:hover{border-color:#12306b}
+.abc-form{background:transparent;border-top-color:#ece3d0;padding:12px}
+.abc-form input{border-color:#e0d5bd;background:#fffdf9}
+.abc-send{background:#17803f}
+.abc-send:hover{background:#126b38}
+.abc-foot{background:transparent}
+.abc-br{border-color:#ece3d0;background:#fbf7ee}
+.abc-add{flex:none;border:0;border-radius:999px;background:#12306b;color:#fff;font:inherit;font-weight:800;font-size:.74rem;padding:6px 14px;cursor:pointer}
+.abc-add:hover{background:#1f6fb8}
+.abc-add:disabled{background:#17803f;cursor:default}
+.abc-typing{background:#fffdf9;border-color:#ece3d0}
+[data-theme=dark] .abc-panel{background:linear-gradient(168deg,#26221b 0%,#1d1b17 100%);border-color:#3b352a}
+[data-theme=dark] .abc-bot{background:#221f1a;border-color:#3b352a;color:#e8eefa}
+[data-theme=dark] .abc-me{background:#1f6fb8}
+[data-theme=dark] .abc-chip{background:#26221b;border-color:#3b352a;color:#e8eefa}
+[data-theme=dark] .abc-chip:hover{border-color:#6fb2ea}
+[data-theme=dark] .abc-chips,[data-theme=dark] .abc-form{border-top-color:#3b352a}
+[data-theme=dark] .abc-form input{background:#1d1b17;border-color:#3b352a;color:#e8eefa}
+[data-theme=dark] .abc-br{background:#221f1a;border-color:#3b352a}
+[data-theme=dark] .abc-typing{background:#221f1a;border-color:#3b352a}
+[data-theme=dark] .abc-add{background:#1f6fb8}
