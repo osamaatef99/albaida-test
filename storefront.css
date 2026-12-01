@@ -441,3 +441,8 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .all-secs summary::after{content:"+";font-size:1.3rem}.all-secs[open] summary::after{content:"−"}
 [data-theme=dark] .all-secs{border-color:#2b4170}[data-theme=dark] .all-secs summary{color:#cfe6fb}
 @media(min-width:900px){.hm-circles .cc-grid:not(.cc-full) .cc{width:96px}.hm-circles .cc-full{grid-template-columns:repeat(9,1fr)}}
+/* v48 sample-data labels */
+.sample-bar{margin:8px 0;padding:8px 12px;border-radius:12px;background:#fff1d6;color:#7a4d10;font-size:.8rem;font-weight:700;border:1px solid #f0d49a}
+[data-theme=dark] .sample-bar{background:#3a2f18;color:#ffd699;border-color:#5a4724}
+#sendWa.is-sample{opacity:.55;cursor:not-allowed}
+.cat-block .row-head h2 .sample-tag{font-size:.62rem;vertical-align:middle}
