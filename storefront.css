@@ -537,3 +537,14 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 [data-theme=dark] .chips .chip.soonsec .soon-tag{color:#847a63}
 /* chips never shrink below their content in swipe rows */
 .chips .chip{flex:none}
+
+/* sections group inside the mobile menu */
+.nav-secs{display:none}
+@media(max-width:999px){
+.commerce-header .nav.open{max-height:78dvh;overflow:auto}
+.nav-secs{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.nav-secs>strong{display:block;padding:0 8px 6px;font-size:.78rem;color:var(--muted)}
+.ns-list{display:grid!important;grid-template-columns:1fr 1fr;gap:2px}
+.ns-list .ns-soon{display:block;padding:12px 8px;font-size:.9rem;font-weight:500;color:var(--muted)}
+.ns-list .soon-tag{display:block;font-size:.7rem;font-weight:400}
+}
