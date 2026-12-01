@@ -683,10 +683,18 @@
   (function () {
     var KEY = 'albaida_botpos_v1', pid = null, sx = 0, sy = 0, fx = 0, fy = 0, moved = false, suppress = false;
     function navH() { var n = document.querySelector('.bottom-nav'); return (n && getComputedStyle(n).display !== 'none') ? n.getBoundingClientRect().height : 0; }
+    var safeTop = 0;
+    function probeTop() {
+      try {
+        var d = document.createElement('div');
+        d.style.cssText = 'position:fixed;top:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden';
+        document.body.appendChild(d); safeTop = parseFloat(getComputedStyle(d).paddingTop) || 0; d.remove();
+      } catch (e) { safeTop = 0; }
+    }
     function clamp(x, y) {
       var r = fab.getBoundingClientRect();
       var maxX = window.innerWidth - r.width - 8, maxY = window.innerHeight - r.height - navH() - 8;
-      return { x: Math.max(8, Math.min(maxX, x)), y: Math.max(8, Math.min(maxY, y)) };
+      return { x: Math.max(8, Math.min(maxX, x)), y: Math.max(8 + safeTop, Math.min(maxY, y)) };
     }
     function place(x, y) {
       var p = clamp(x, y);
@@ -700,7 +708,7 @@
     } catch (e) {}
     fab.addEventListener('pointerdown', function (e) {
       if (e.button != null && e.button > 0) return;
-      pid = e.pointerId; moved = false;
+      pid = e.pointerId; moved = false; probeTop();
       var r = fab.getBoundingClientRect();
       sx = e.clientX; sy = e.clientY; fx = r.left; fy = r.top;
       try { fab.setPointerCapture(pid); } catch (err) {}
@@ -719,9 +727,7 @@
       if (!moved) return;
       fab.classList.remove('dragging');
       var r = fab.getBoundingClientRect();
-      var w = r.width, p0 = clamp(r.left, r.top);
-      var toLeft = r.left + w / 2 < window.innerWidth / 2;
-      var p = place(toLeft ? 16 : window.innerWidth - w - 16, p0.y);
+      var p = place(r.left, r.top);
       try { localStorage.setItem(KEY, JSON.stringify({ x: p.x, y: p.y })); } catch (err) {}
       suppress = true;
       setTimeout(function () { suppress = false; }, 120);
