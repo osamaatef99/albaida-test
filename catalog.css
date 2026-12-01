@@ -30,15 +30,16 @@
 .grid.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:700px){.grid.products{grid-template-columns:repeat(3,1fr);gap:14px}}
 @media(min-width:1000px){.grid.products{grid-template-columns:repeat(4,1fr)}}
-.grid.products .card.product{display:flex;flex-direction:column;gap:7px;padding:8px 8px 10px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 4px 16px rgba(13,60,56,.06);transition:transform .16s,box-shadow .16s}
+.grid.products .card.product{display:flex;flex-direction:column;gap:7px;padding:8px 8px 10px;border:1px solid #ece3d0;border-radius:18px;background:linear-gradient(168deg,#fdf9f2,#f6f1e7);box-shadow:0 8px 22px rgba(18,48,107,.07);transition:transform .16s,box-shadow .16s}
+[data-theme=dark] .grid.products .card.product{background:linear-gradient(168deg,#26221b,#1d1b17);border-color:#3b352a;box-shadow:none}
 .grid.products .card.product:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(13,60,56,.13)}
 .grid.products .p-img{position:relative;height:150px;display:grid;place-items:center;border-radius:12px;overflow:hidden}
 .grid.products .cimg{width:150px;height:150px;border-radius:12px;background-color:transparent}
 .grid.products h3{margin:2px 0 0;font-size:.82rem;line-height:1.38;font-weight:700}
-.grid.products .buy-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;flex-wrap:wrap}
+.grid.products .buy-row{display:flex;margin-top:auto;padding-top:8px}
 .grid.products .price{margin:0;display:flex;align-items:baseline;gap:3px;font-size:.78rem}
 .grid.products .price strong{font-size:1.02rem}
-.grid.products .btn.small.add{padding:6px 9px;font-size:.74rem;border-radius:10px;gap:4px}
+.grid.products .btn.small.add{padding:8px 10px;font-size:.78rem;border-radius:999px;gap:5px}
 .grid.products .btn.small.add .ic{width:16px;height:16px}
 .grid.products .p-img{border:1px solid rgba(13,60,56,.06)}
 .sec-head{display:flex;align-items:center;gap:10px;margin:12px 0 2px;padding:11px 14px;border-radius:16px;background:linear-gradient(120deg,#e6f2f7,#f3f9fb);border:1px solid #cde0ea;color:#122b3f}
