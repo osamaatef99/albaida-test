@@ -560,3 +560,8 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .chips .chip .soon-tag{font-size:.7rem;font-weight:600;color:#ab9d7d;background:none;padding:0}
 [data-theme=dark] .chips .chip.soonsec{color:#8d8471;border-color:#39332a}
 [data-theme=dark] .chips .chip .soon-tag{color:#847a63;background:none}
+/* chips: never wrap or spill; each chip sizes to its content */
+.chips .chip{white-space:nowrap;line-height:1.45;overflow:visible}
+.chips .chip>*{flex:none}
+.chips .chip .soon-tag{font-size:.68rem;font-weight:600;color:#ab9d7d;background:none;padding:0;margin-inline-start:3px}
+[data-theme=dark] .chips .chip .soon-tag{color:#847a63;background:none}
