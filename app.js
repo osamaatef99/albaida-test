@@ -174,6 +174,7 @@
     var ct = $('#cartTotal'); if (ct) ct.hidden = !(ids.length && priced === ids.length);
     var cs = $('#cartSum'); if (cs) cs.textContent = money(sum);
   }
+  window.__albaidaAdd = function (id, ar, en, price, icn) { addItem(id, ar, en, price, icn); };
   function addItem(id, ar, en, price, icn) {
     if (!/^P\d{3,4}$/.test(id)) return;
     if (cart[id]) { if (cart[id].q < 99) cart[id].q++; }
@@ -593,6 +594,7 @@
     askName: 'اكتب اسم الصنف أو جزءًا منه، وأعطيك سعره التجريبي (نموذجي).', loading: 'أبحث في القائمة…', loadErr: 'تعذر تحميل قائمة المنتجات الآن. جرّب صفحة المنتجات مباشرة.',
     found: function (n, q) { return 'وجدت ' + n + ' نتيجة لـ «' + q + '»:'; }, more: function (n) { return 'وهناك ' + n + ' نتيجة أخرى.'; }, all: 'عرض كل النتائج', sar: 'ر.س', noPrice: 'السعر يؤكده الفرع',
     priceNote: 'الأسعار قابلة للتغيير والسعر النهائي والتوفر يؤكدهما الفرع.',
+    sample: 'الأسماء والأسعار نموذجية للتجربة وليست مخزون الفروع.', offersT: 'العروض الحالية من ملصقات المؤسسة المعتمدة:', added: function (n) { return 'أضفت «' + n + '» إلى قائمتك.'; }, openList: 'افتح قائمة الطلب',
     none: 'ما لقيت هذا الصنف في قائمة المتجر، وما عندي إجابة لهذا السؤال. اسأل الصيدلي في الفرع وسيساعدك.',
     thanks: 'العفو. إذا احتجت شيئًا آخر أنا هنا.', soon: 'نموذج'
   } : {
@@ -609,9 +611,10 @@
     secs: 'Sections in the shop:', browse: 'Browse products',
     pharm: 'That is a question for the pharmacist. I cannot give medical advice, doses or a diagnosis. Message the branch on WhatsApp and the pharmacist will reply. Please do not put medical details in the message.',
     pharmBtn: 'Message the pharmacist on WhatsApp', emerg: 'In an emergency call 997 (Saudi Red Crescent) right away.',
-    askName: 'Type the item name, or part of it, and I will give you its price from the organisation\'s list.', loading: 'Searching the list…', loadErr: 'Could not load the product list right now. Try the Products page directly.',
+    askName: 'Type the item name, or part of it, and I will give you its sample price (demo).', loading: 'Searching the list…', loadErr: 'Could not load the product list right now. Try the Products page directly.',
     found: function (n, q) { return 'Found ' + n + ' result' + (n > 1 ? 's' : '') + ' for "' + q + '":'; }, more: function (n) { return 'Plus ' + n + ' more.'; }, all: 'See all results', sar: 'SAR', noPrice: 'Price confirmed by the branch',
     priceNote: 'Prices may change; the branch confirms the final price and availability.',
+    sample: 'Names and prices are samples for testing, not the branches\' stock.', offersT: 'Current offers from the organisation\'s approved posters:', added: function (n) { return 'Added "' + n + '" to your list.'; }, openList: 'Open the request list',
     none: 'I could not find that item in the shop list, and I have no answer for this question. Please ask the pharmacist at the branch.',
     thanks: 'You are welcome. I am here if you need anything else.', soon: 'Demo'
   };
@@ -621,7 +624,7 @@
   function waHref(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent((isAr ? '[نسخة تجريبية] ' : '[Demo] ') + (t || X.waText)); }
 
   // ---- styles (self-contained, uses the site's colour variables)
-  var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = base + 'chat.css?v=27'; document.head.appendChild(lk);
+  var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = base + 'chat.css?v=28'; document.head.appendChild(lk);
 
 
   // ---- DOM
@@ -668,7 +671,7 @@
     DBp = fetch(base + PROD, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
       var doc = new DOMParser().parseFromString(t, 'text/html'), out = [], cats = {};
       doc.querySelectorAll('article.product').forEach(function (a) {
-        var d = a.dataset; out.push({ n: isAr ? (d.tar || d.name) : (d.ten || d.name), h: norm((d.tar || '') + ' ' + (d.ten || '') + ' ' + (d.name || '')), p: parseFloat(d.price), c: d.catlabel || '' });
+        var d = a.dataset; out.push({ id: d.id, ic: d.icon || '', n: isAr ? (d.tar || d.name) : (d.ten || d.name), h: norm((d.tar || '') + ' ' + (d.ten || '') + ' ' + (d.name || '')), p: parseFloat(d.price), c: d.catlabel || '' });
         if (d.catlabel) cats[d.catlabel] = (cats[d.catlabel] || 0) + 1;
       });
       DB = { items: out, cats: cats }; return DB;
@@ -684,10 +687,23 @@
       if (!hit.length) return botMsg(function (m) { P(m, X.none); A(m, X.pharmBtn, waHref()); A(m, X.browse, base + PROD, true); }, 250);
       return botMsg(function (m) {
         P(m, X.found(hit.length, raw.trim().slice(0, 40)));
-        hit.slice(0, 5).forEach(function (it) { var r = el('div', 'abc-pr'), s = el('span', '', it.n); if (it.c) s.appendChild(el('small', '', it.c)); r.appendChild(s); r.appendChild(el('em', '', isFinite(it.p) && it.p > 0 ? it.p.toFixed(2) + ' ' + X.sar : X.noPrice)); m.appendChild(r); });
+        hit.slice(0, 5).forEach(function (it) {
+          var r = el('div', 'abc-pr'), s = el('span', '', it.n); if (it.c) s.appendChild(el('small', '', it.c)); r.appendChild(s);
+          var em = el('em', '', isFinite(it.p) && it.p > 0 ? it.p.toFixed(2) + ' ' + X.sar : X.noPrice); r.appendChild(em);
+          if (it.id && isFinite(it.p) && it.p > 0) {
+            var ab = el('button', 'abc-add', isAr ? 'أضف' : 'Add'); ab.type = 'button';
+            ab.addEventListener('click', function () {
+              if (window.__albaidaAdd) { window.__albaidaAdd(it.id, it.n, it.n, it.p, it.ic); ab.disabled = true; ab.textContent = isAr ? 'تمت ✓' : 'Added ✓';
+                botMsg(function (m2) { P(m2, X.added(it.n)); var lb = el('button', 'abc-add', X.openList); lb.type = 'button'; lb.addEventListener('click', function () { setOpen(false); var nb = document.getElementById('navCart') || document.getElementById('cartBtn'); if (nb) nb.click(); }); m2.appendChild(lb); }, 250).then(function () { setChips(CTX.search); });
+              }
+            });
+            r.appendChild(ab);
+          }
+          m.appendChild(r);
+        });
         if (hit.length > 5) P(m, X.more(hit.length - 5), 'abc-nt');
         var a = el('a', 'abc-a alt', X.all); a.href = base + PROD + '#q=' + encodeURIComponent(q); m.appendChild(a);
-        P(m, X.priceNote, 'abc-nt');
+        P(m, X.sample + ' ' + X.priceNote, 'abc-nt');
       }, 250);
     }, function () { return botMsg(function (m) { P(m, X.loadErr); A(m, X.browse, base + PROD, true); }, 250); });
   }
@@ -711,39 +727,87 @@
   function branchIn(n) { for (var i = 0; i < BR.length; i++) { if (BR[i].k.some(function (k) { return n.indexOf(k) > -1; })) return BR[i]; } return null; }
   function respond(raw) {
     var n = norm(raw), words = n.split(' ');
-    if (has(n, words, K.emerg)) return botMsg(function (m) { P(m, X.emerg); });
+    if (has(n, words, K.emerg)) { ctx = CTX.pharm; return botMsg(function (m) { P(m, X.emerg); }); }
     if (awaitSearch) { awaitSearch = false; if (has(n, words, K.med)) return botMsg(function (m) { pharmBlock(m); }); return doSearch(raw); }
     if (has(n, words, K.med)) return botMsg(function (m) { pharmBlock(m); P(m, isAr ? 'وتقدر تتصفح أقسام المتجر هنا:' : 'You can also browse the shop sections here:', 'abc-nt'); A(m, X.browse, base + PROD, true); });
-    if (has(n, words, K.thanks)) return botMsg(function (m) { P(m, X.thanks); }, 300);
-    if (has(n, words, K.pharm)) return botMsg(function (m) { pharmBlock(m); });
+    if (has(n, words, K.thanks)) { ctx = CTX.def; return botMsg(function (m) { P(m, X.thanks); }, 300); }
+    if (has(n, words, K.pharm)) { ctx = CTX.pharm; return botMsg(function (m) { pharmBlock(m); }); }
     var b = branchIn(n);
     if (has(n, words, K.hours)) {
       if (b) return botMsg(function (m) { var d = el('div', 'abc-br'); d.appendChild(el('b', '', isAr ? b.ar : b.en)); d.appendChild(el('small', '', isAr ? b.hAr : b.hEn)); var o = isOpen(b); if (o !== null) d.appendChild(el('span', 'abc-st ' + (o ? 'on' : 'off'), o ? X.openNow : X.closedNow)); m.appendChild(d); P(m, X.timeNote, 'abc-nt'); });
-      return botMsg(function (m) { branchBlock(m, true, false); });
+      ctx = CTX.hours; return botMsg(function (m) { branchBlock(m, true, false); });
     }
-    if (has(n, words, K.deliv)) return botMsg(function (m) { P(m, X.deliv); });
-    if (has(n, words, K.contact)) return botMsg(function (m) { P(m, X.contact); A(m, X.wa, waHref()); P(m, X.social, 'abc-nt'); [['Instagram', 'https://www.instagram.com/albaidaapharmacy/'], ['TikTok', 'https://www.tiktok.com/@albaidaapharmacy'], ['Linktree', 'https://linktr.ee/albaydaa']].forEach(function (s) { var a = el('a', 'abc-l', s[0]); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; m.appendChild(a); m.appendChild(document.createTextNode('  ')); }); });
-    if (has(n, words, K.order)) return botMsg(function (m) { X.order.forEach(function (s) { P(m, s); }); P(m, X.orderNote, 'abc-nt'); A(m, X.browse, base + PROD, true); });
-    if (has(n, words, K.secs)) return botMsg(function (m) { P(m, X.secs); P(m, '…'); }, 250).then(loadDB).then(function (db) { var last = log.lastChild; last.innerHTML = ''; P(last, X.secs); Object.keys(db.cats).forEach(function (c) { var r = el('div', 'abc-pr'); r.appendChild(el('span', '', c)); r.appendChild(el('em', '', db.cats[c] + (isAr ? ' صنف' : ' items'))); last.appendChild(r); }); A(last, X.browse, base + PROD, true); scroll(); }, function () { return botMsg(function (m) { P(m, X.loadErr); }, 200); });
-    if (has(n, words, K.offers)) return botMsg(function (m) { P(m, X.offers); A(m, X.offersLink, base + (isAr ? 'offers.html' : 'en-offers.html'), true); });
-    if (has(n, words, K.br) || b) return botMsg(function (m) { P(m, X.addr); branchBlock(m, false, true); });
-    if (has(n, words, K.hi) && words.length <= 3) return botMsg(function (m) { P(m, X.hi); }, 350);
+    if (has(n, words, K.deliv)) { ctx = CTX.deliv; return botMsg(function (m) { P(m, X.deliv); }); }
+    if (has(n, words, K.contact)) { ctx = CTX.pharm; return botMsg(function (m) { P(m, X.contact); A(m, X.wa, waHref()); P(m, X.social, 'abc-nt'); [['Instagram', 'https://www.instagram.com/albaidaapharmacy/'], ['TikTok', 'https://www.tiktok.com/@albaidaapharmacy'], ['Linktree', 'https://linktr.ee/albaydaa']].forEach(function (s) { var a = el('a', 'abc-l', s[0]); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; m.appendChild(a); m.appendChild(document.createTextNode('  ')); }); }); }
+    if (has(n, words, K.order)) { ctx = CTX.order; return botMsg(function (m) { X.order.forEach(function (s) { P(m, s); }); P(m, X.orderNote, 'abc-nt'); A(m, X.browse, base + PROD, true); }); }
+    if (has(n, words, K.secs)) { ctx = CTX.secs; return botMsg(function (m) { P(m, X.secs); P(m, '…'); }, 250).then(loadDB).then(function (db) { var last = log.lastChild; last.innerHTML = ''; P(last, X.secs); Object.keys(db.cats).forEach(function (c) { var r = el('div', 'abc-pr'); r.appendChild(el('span', '', c)); r.appendChild(el('em', '', db.cats[c] + (isAr ? ' صنف' : ' items'))); last.appendChild(r); }); A(last, X.browse, base + PROD, true); scroll(); }, function () { return botMsg(function (m) { P(m, X.loadErr); }, 200); }); }
+    if (has(n, words, K.offers)) {
+      ctx = CTX.offers;
+      var op = isAr ? 'offers.html' : 'en-offers.html';
+      return botMsg(function (m) { P(m, X.loading); }, 250).then(function () {
+        var ld = log.lastChild;
+        return fetch(base + op, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+          ld.remove();
+          var doc = new DOMParser().parseFromString(t, 'text/html');
+          var ts = [].slice.call(doc.querySelectorAll('.offer-card h3')).map(function (h) { return h.textContent.trim(); }).filter(Boolean).slice(0, 6);
+          return botMsg(function (m) {
+            if (ts.length) { P(m, X.offersT); ts.forEach(function (t) { var r = el('div', 'abc-pr'); r.appendChild(el('span', '', t)); m.appendChild(r); }); }
+            else P(m, X.offers);
+            A(m, X.offersLink, base + op);
+          }, 200);
+        }, function () { ld.remove(); return botMsg(function (m) { P(m, X.offers); A(m, X.offersLink, base + op, true); }, 200); });
+      });
+    }
+    if (has(n, words, K.br) || b) { ctx = CTX.br; return botMsg(function (m) { P(m, X.addr); branchBlock(m, false, true); }); }
+    if (has(n, words, K.hi) && words.length <= 3) { ctx = CTX.def; return botMsg(function (m) { P(m, X.hi); }, 350); }
+    ctx = CTX.search;
     return doSearch(raw);
   }
-  function chipAct(key, label) {
-    if (busy) return; userMsg(label);
-    if (key === 'hours') respond(isAr ? 'مواعيد' : 'hours'); else if (key === 'now') botMsg(function (m) { branchBlock(m, true, false); });
-    else if (key === 'delivery') respond('delivery'); else if (key === 'pharm') respond('pharmacist');
-    else if (key === 'search') botMsg(function (m) { P(m, X.askName); }).then(function () { awaitSearch = true; inp.focus(); });
-  }
-  X.chips.forEach(function (c) { var b = el('button', 'abc-chip', c[0]); b.type = 'button'; b.addEventListener('click', function () { chipAct(c[1], c[0]); }); chips.appendChild(b); });
-  form.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value.trim(); if (!v || busy) return; inp.value = ''; userMsg(v); respond(v); });
 
+  var POOL = {};
+  X.chips.forEach(function (c) { POOL[c[1]] = c[0]; });
+  var EXTRA = isAr ? { offers: 'العروض', order: 'طريقة الطلب', sections: 'الأقسام' } : { offers: 'Offers', order: 'How to order', sections: 'Sections' };
+  var CTX = {
+    def: ['hours', 'now', 'delivery', 'search', 'pharm', 'offers'],
+    hours: ['now', 'delivery', 'order', 'search', 'pharm'],
+    deliv: ['order', 'hours', 'search', 'pharm'],
+    order: ['search', 'delivery', 'hours', 'pharm'],
+    search: ['delivery', 'offers', 'order', 'pharm'],
+    offers: ['order', 'delivery', 'search', 'pharm'],
+    pharm: ['hours', 'delivery', 'search', 'offers'],
+    br: ['hours', 'now', 'delivery', 'pharm'],
+    secs: ['search', 'offers', 'hours', 'delivery']
+  };
+  var ctx = CTX.def;
+  function chipLabel(k) { return POOL[k] || EXTRA[k] || k; }
+  function chipActKey(k) {
+    userMsg(chipLabel(k));
+    if (k === 'hours') respond(isAr ? 'مواعيد' : 'hours'); else if (k === 'now') botMsg(function (m) { branchBlock(m, true, false); });
+    else if (k === 'delivery') respond('delivery'); else if (k === 'pharm') respond('pharmacist');
+    else if (k === 'offers') respond(isAr ? 'العروض' : 'offers'); else if (k === 'order') respond(isAr ? 'كيف اطلب' : 'how to order');
+    else if (k === 'sections') respond(isAr ? 'الأقسام' : 'sections');
+    else if (k === 'search') botMsg(function (m) { P(m, X.askName); }).then(function () { awaitSearch = true; inp.focus(); });
+  }
+  function setChips(keys) {
+    chips.innerHTML = '';
+    keys.forEach(function (k) { var b = el('button', 'abc-chip', chipLabel(k)); b.type = 'button'; b.addEventListener('click', function () { if (busy) return; chipActKey(k); setTimeout(function () { setChips(ctx); }, 900); }); chips.appendChild(b); });
+  }
+  setChips(CTX.def);
+  form.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value.trim(); if (!v || busy) return; inp.value = ''; userMsg(v); respond(v); setTimeout(function () { setChips(ctx); }, 1100); });
+
+  if (window.visualViewport) {
+    var vv = window.visualViewport;
+    vv.addEventListener('resize', function () {
+      if (!panel.classList.contains('on') || window.innerWidth > 560) return;
+      panel.style.height = vv.height + 'px';
+      scroll();
+    });
+  }
   var lastFocus = null;
   function setOpen(o) {
     panel.classList.toggle('on', o); fab.classList.toggle('hide', o); fab.setAttribute('aria-expanded', o ? 'true' : 'false');
     if (o) { lastFocus = document.activeElement; if (!started) { started = true; botMsg(function (m) { P(m, X.hi); }, 450); } setTimeout(function () { inp.focus({ preventScroll: true }); }, 250); }
-    else { if (lastFocus && lastFocus.focus) { try { fab.focus({ preventScroll: true }); } catch (e) {} } }
+    else { panel.style.height = ''; if (lastFocus && lastFocus.focus) { try { fab.focus({ preventScroll: true }); } catch (e) {} } }
   }
   fab.addEventListener('click', function () { setOpen(true); });
   closeB.addEventListener('click', function () { setOpen(false); });
