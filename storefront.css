@@ -535,3 +535,5 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 [data-theme=dark] .chips .chip .soon-tag{color:#847a63;background:none}
 [data-theme=dark] .chips .chip.soonsec{color:#a99f8a}
 [data-theme=dark] .chips .chip.soonsec .soon-tag{color:#847a63}
+/* chips never shrink below their content in swipe rows */
+.chips .chip{flex:none}

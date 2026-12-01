@@ -86,3 +86,7 @@
 [data-theme=dark] .abc-br{background:#221f1a;border-color:#3b352a}
 [data-theme=dark] .abc-typing{background:#221f1a;border-color:#3b352a}
 [data-theme=dark] .abc-add{background:#1f6fb8}
+/* draggable launcher */
+.abc-fab{touch-action:none;-webkit-user-select:none;user-select:none;transition:transform .2s,box-shadow .2s,opacity .2s,left .25s ease,top .25s ease}
+.abc-fab.dragging{transition:none;box-shadow:0 16px 36px rgba(13,24,54,.42)}
+@media(max-width:760px){.abc-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
