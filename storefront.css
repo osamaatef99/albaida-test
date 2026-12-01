@@ -362,10 +362,10 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .rp-pic .cthumb{display:block;width:100px;height:100px;background-repeat:no-repeat;mix-blend-mode:multiply}
 .rp-l{font-size:.76rem;color:#33415c;line-height:1.4}
 .rp-go{background:#0d1836;color:#fff;border-radius:999px;padding:7px 18px;font-size:.78rem;font-weight:800}
-.rp-poster{padding:0;background:#0d1836}.rp-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.rp-poster{padding:0;background:#0d1836}.rp-poster img{display:block;width:100%;height:100%;object-fit:contain}
 [data-theme=dark] .rp-sec{background:linear-gradient(160deg,#121f3b,#1a3566)!important;color:#f1f6ff}
 [data-theme=dark] .rp-l{color:#b7c6e0}[data-theme=dark] .rp-go{background:#1f9d55}[data-theme=dark] .rp-pic{background:#fff}[data-theme=dark] .rp-pic .cthumb{mix-blend-mode:normal}
-.rail.home-rail>.rail-promo{width:158px}
+.rail.home-rail>.rail-promo{width:158px}.rail.home-rail>.rail-promo.rp-poster{width:230px}
 .wide-banner{display:flex;align-items:center;gap:14px;padding:18px 16px;border-radius:22px;text-decoration:none;color:#fff;box-shadow:0 12px 26px rgba(13,24,54,.2);position:relative;overflow:hidden}
 .wide-banner::after{content:"";position:absolute;inset-inline-start:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.1)}
 .wb-green{background:linear-gradient(120deg,#14793f,#1f9d55)}.wb-navy{background:linear-gradient(120deg,#0d1836,#0f4576)}.wb-blue{background:linear-gradient(120deg,#0f4576,#2a7fc4)}
@@ -449,8 +449,10 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 
 /* ===== v50: al-dawaa-style card upgrades (discount, new badge, qty stepper, palette pills) ===== */
 .p-badge{position:absolute;inset-block-start:8px;inset-inline-start:8px;background:#1f9d55;color:#fff;font-size:.64rem;font-weight:800;padding:2px 9px;border-radius:999px;z-index:2}
-.price del{color:#c0392b;font-size:.76rem;font-weight:400;margin-inline-start:4px}
-.off-tag{display:inline-block;background:#fde8ea;color:#c0392b;font-size:.66rem;font-weight:800;padding:1px 7px;border-radius:999px;margin-inline-start:4px}
+.buy-row{flex-wrap:wrap;row-gap:4px}
+.price-sub{margin:-2px 0 6px;font-size:.76rem;line-height:1.3}
+.price-sub del{color:#c0392b;font-weight:400}
+.off-tag{display:inline-block;background:#fde8ea;color:#c0392b;font-size:.66rem;font-weight:800;padding:1px 7px;border-radius:999px;margin-inline-start:6px;white-space:nowrap}
 [data-theme=dark] .off-tag{background:#3d1a1e;color:#ff9aa5}
 .step{display:inline-flex;align-items:center;gap:8px}
 .st-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid #0f4576;background:#fff;color:#0f4576;font-weight:800;font-size:1rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -466,3 +468,4 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 [data-theme=dark] .sub-pills.pal-blue .sub-pill.on{background:#1e6fb8;color:#fff}
 [data-theme=dark] .sub-pills.pal-green .sub-pill{border-color:#4cc484;color:#7fe0aa}
 [data-theme=dark] .sub-pills.pal-green .sub-pill.on{background:#1f9d55;color:#fff}
+.home-rail .st-btn{width:26px;height:26px}.home-rail .step{gap:6px}
