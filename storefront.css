@@ -446,3 +446,23 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 [data-theme=dark] .sample-bar{background:#3a2f18;color:#ffd699;border-color:#5a4724}
 #sendWa.is-sample{opacity:.55;cursor:not-allowed}
 .cat-block .row-head h2 .sample-tag{font-size:.62rem;vertical-align:middle}
+
+/* ===== v50: al-dawaa-style card upgrades (discount, new badge, qty stepper, palette pills) ===== */
+.p-badge{position:absolute;inset-block-start:8px;inset-inline-start:8px;background:#1f9d55;color:#fff;font-size:.64rem;font-weight:800;padding:2px 9px;border-radius:999px;z-index:2}
+.price del{color:#c0392b;font-size:.76rem;font-weight:400;margin-inline-start:4px}
+.off-tag{display:inline-block;background:#fde8ea;color:#c0392b;font-size:.66rem;font-weight:800;padding:1px 7px;border-radius:999px;margin-inline-start:4px}
+[data-theme=dark] .off-tag{background:#3d1a1e;color:#ff9aa5}
+.step{display:inline-flex;align-items:center;gap:8px}
+.st-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid #0f4576;background:#fff;color:#0f4576;font-weight:800;font-size:1rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+.st-btn:hover{background:#0f4576;color:#fff}
+.st-q{min-width:14px;text-align:center;font-size:.9rem}
+[data-theme=dark] .st-btn{border-color:#6fb2ea;color:#cfe6fb;background:transparent}
+[data-theme=dark] .st-btn:hover{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.sub-pills.pal-blue .sub-pill{border-color:#1e6fb8;color:#1e6fb8}
+.sub-pills.pal-blue .sub-pill.on{background:#1e6fb8;color:#fff}
+.sub-pills.pal-green .sub-pill{border-color:#1f9d55;color:#1f9d55}
+.sub-pills.pal-green .sub-pill.on{background:#1f9d55;color:#fff}
+[data-theme=dark] .sub-pills.pal-blue .sub-pill{border-color:#7ab8f0;color:#a8d4f8}
+[data-theme=dark] .sub-pills.pal-blue .sub-pill.on{background:#1e6fb8;color:#fff}
+[data-theme=dark] .sub-pills.pal-green .sub-pill{border-color:#4cc484;color:#7fe0aa}
+[data-theme=dark] .sub-pills.pal-green .sub-pill.on{background:#1f9d55;color:#fff}
