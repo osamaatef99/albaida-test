@@ -29,6 +29,10 @@
 .sec-smoking{background:#fff}
 .sec-head{display:flex;align-items:center;gap:10px;margin:12px 0 2px;padding:11px 14px;border-radius:16px;background:#fff;border:1px solid #e2eaf2;color:#122b3f;box-shadow:0 6px 16px rgba(18,48,107,.07)}
 [data-theme=dark] .sec-head{background:linear-gradient(120deg,#121f2b,#16202c);border-color:#253c4a;color:#dfecf3}
+.sec-head{margin:10px 0 4px;padding:10px 14px}
+.sec-head .sh-txt{flex-wrap:nowrap;flex:1;min-width:0}
+.sec-head .sh-name{white-space:nowrap}
+.sec-head .sh-meta{display:none}
 .sec-head .sh-txt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sec-head .sh-name{font-weight:800;font-size:1.02rem}
 .sec-head .sh-meta{font-size:.8rem;opacity:.85}
@@ -36,12 +40,11 @@
 [data-theme=dark] .home-rail .card.product{background:linear-gradient(168deg,#26221b,#1d1b17);border-color:#3b352a;box-shadow:none}
 .home-rail .p-img{position:relative;height:150px;display:grid;place-items:center;border-radius:12px;overflow:hidden;border:1px solid rgba(13,60,56,.06)}
 .home-rail .cimg{width:150px;height:150px;border-radius:12px;background-color:transparent}
-.home-rail h3{margin:2px 0 0;font-size:.82rem;line-height:1.38;font-weight:700}
-.home-rail .buy-row{display:flex;margin-top:auto;padding-top:8px}
+.home-rail h3{margin:2px 0 0;font-size:.82rem;line-height:1.38;font-weight:700;min-height:2.76em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home-rail .buy-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
 .home-rail .price{margin:0;display:flex;align-items:baseline;gap:3px;font-size:.78rem}
 .home-rail .price strong{font-size:1.02rem}
-.home-rail .btn.small.add{padding:8px 10px;font-size:.78rem;border-radius:999px;gap:5px}
-.home-rail .btn.small.add .ic{width:16px;height:16px}
+.home-rail .p-price{min-height:44px}
 .rail.home-rail{grid-auto-columns:minmax(158px,46%)}
 @media(min-width:760px){.rail.home-rail{grid-auto-columns:minmax(176px,1fr)}}
 @media(min-width:1000px){.rail.home-rail{grid-auto-flow:row;grid-template-columns:repeat(5,1fr)}}
