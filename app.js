@@ -1123,3 +1123,33 @@
     var foot = send.parentNode, n = document.createElement('p'); n.className = 'sample-bar'; n.textContent = (ar ? 'هذه قائمة تجريبية بأصناف وأسعار نموذجية، ولا تُرسل كطلب حقيقي. يمكنك نسخها أو طباعتها فقط.' : 'This is a demo list with sample items and prices. It is not sent as a real order. You can only copy or print it.'); foot.insertBefore(n, send);
   }
 })();
+
+/* ---- shop peek carousels (auto-slide + swipe + dots + pause) */
+(function () {
+  var cars = document.querySelectorAll('.pk-car'); if (!cars.length) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rtl = document.documentElement.dir === 'rtl', dir = rtl ? -1 : 1;
+  cars.forEach(function (c) {
+    var track = c.querySelector('.pk-track'), dotsBox = c.querySelector('.pk-dots'), pb = c.querySelector('.pk-pause');
+    var cards = [].slice.call(track.children), k = 0, t = null, hold = false, paused = false, dots = [];
+    cards.forEach(function (_, i) { var d = document.createElement('i'); d.addEventListener('click', function () { go(i); start(); }); dotsBox.appendChild(d); dots.push(d); });
+    function step() { return cards.length > 1 ? Math.abs(cards[1].offsetLeft - cards[0].offsetLeft) : track.clientWidth; }
+    function mark() { dots.forEach(function (d, j) { d.className = j === k ? 'on' : ''; }); }
+    function go(i) { k = (i + cards.length) % cards.length; track.scrollTo({ left: dir * k * step(), behavior: reduce ? 'auto' : 'smooth' }); mark(); }
+    function cur() { var s = step(); return s ? Math.min(cards.length - 1, Math.round(Math.abs(track.scrollLeft) / s)) : 0; }
+    function start() { stop(); if (reduce || paused || hold || cards.length < 2) return; t = setInterval(function () { go(cur() + 1); }, 5000); }
+    function stop() { if (t) { clearInterval(t); t = null; } }
+    track.addEventListener('scroll', function () { var n = cur(); if (n !== k) { k = n; mark(); } }, { passive: true });
+    track.addEventListener('pointerdown', function () { hold = true; stop(); });
+    track.addEventListener('pointerup', function () { hold = false; start(); });
+    track.addEventListener('pointercancel', function () { hold = false; start(); });
+    c.addEventListener('mouseenter', function () { hold = true; stop(); });
+    c.addEventListener('mouseleave', function () { hold = false; start(); });
+    c.addEventListener('focusin', function () { hold = true; stop(); });
+    c.addEventListener('focusout', function () { hold = false; start(); });
+    pb.addEventListener('click', function () { paused = !paused; pb.setAttribute('aria-pressed', paused ? 'true' : 'false'); pb.textContent = paused ? '▶' : '❚❚'; if (paused) stop(); else start(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    if (reduce) pb.hidden = true;
+    mark(); start();
+  });
+})();
