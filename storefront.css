@@ -374,9 +374,9 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .rp-pic{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.7);overflow:hidden}
 .rp-pic .cthumb{display:block;width:100px;height:100px;background-repeat:no-repeat;mix-blend-mode:multiply}
 .rp-l{font-size:.76rem;color:#33415c;line-height:1.4}
-.rp-go{background:#0d1836;color:#fff;border-radius:999px;padding:7px 18px;font-size:.78rem;font-weight:800}
+.rp-go{background:#fff;color:#12306b;border:1.5px solid #12306b;border-radius:999px;padding:7px 18px;font-size:.78rem;font-weight:800}
 [data-theme=dark] .rp-sec{background:linear-gradient(160deg,#121f3b,#1a3566)!important;color:#f1f6ff}
-[data-theme=dark] .rp-l{color:#b7c6e0}[data-theme=dark] .rp-go{background:#1f9d55}[data-theme=dark] .rp-pic{background:#fff}[data-theme=dark] .rp-pic .cthumb{mix-blend-mode:normal}
+[data-theme=dark] .rp-l{color:#b7c6e0}[data-theme=dark] .rp-go{background:transparent;color:#cfe6fb;border-color:#6fb2ea}[data-theme=dark] .rp-pic{background:#fff}[data-theme=dark] .rp-pic .cthumb{mix-blend-mode:normal}
 .rail.home-rail>.rail-promo{width:auto}
 .wide-banner{display:flex;align-items:center;gap:14px;padding:18px 16px;border-radius:22px;text-decoration:none;color:#fff;box-shadow:0 12px 26px rgba(13,24,54,.2);position:relative;overflow:hidden}
 .wide-banner::after{content:"";position:absolute;inset-inline-start:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.1)}
