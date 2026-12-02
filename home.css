@@ -63,6 +63,13 @@
 .tile-car .tile-slide{min-height:0;padding-bottom:0;height:100%}
 .tile-car .tile-slide img{display:block;width:100%;height:100%;object-fit:cover}
 .tile-car .wb-ctl{left:50%;right:auto;transform:translateX(-50%);bottom:10px;width:max-content;background:rgba(13,24,54,.34);border-radius:999px;padding:4px 10px;gap:7px}
+.hm-banner{position:relative;display:block;container-type:inline-size;aspect-ratio:1280/540;margin:14px 0 6px;border-radius:20px;overflow:hidden;box-shadow:0 10px 24px rgba(13,24,54,.16);text-decoration:none;color:#fff}
+.hm-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hb-txt{position:absolute;top:0;bottom:0;right:4%;width:43%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.4cqw;text-align:start;direction:inherit}
+.hb-txt b{font-size:5cqw;line-height:1.25;font-weight:800;color:#fff}
+.hb-txt span{font-size:3cqw;line-height:1.35;color:#dce8f6}
+.hb-txt i{font-style:normal;font-size:3.1cqw;font-weight:800;background:#e3c98f;color:#1b2a52;border-radius:999px;padding:1.3cqw 3.6cqw;margin-top:1cqw}
+.hb-lab{position:absolute;left:10px;bottom:8px;font-size:max(.62rem,1.8cqw);background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:2px 9px}
 .cti-b978b5884a44{background-image:url("cat/img/2-sprite-02.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
 .cti-1c28fe46a4e4{background-image:url("cat/img/14-sprite-14.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
 .cti-b47aeabe888e{background-image:url("cat/img/6-sprite-06.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
