@@ -1186,6 +1186,8 @@
 .sh-t.g4{background:#fff}
 .sh-t.g5{background:#fff}
 .sh-t.soon{background:#fff;box-shadow:0 3px 10px rgba(13,24,54,.06)}
+.sh-t.women{background:linear-gradient(155deg,#fdf0f4,#f9e0e9);border-color:rgba(196,96,128,.18)}
+[data-theme=dark] .sh-t.women{background:linear-gradient(155deg,#3d2530,#2c1b24)}
 .sh-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;min-height:26px}
 .sh-go{width:26px;height:26px;border-radius:50%;background:#0d1836;color:#fff;display:grid;place-items:center}
 .sh-go svg{width:13px;height:13px}
