@@ -718,8 +718,9 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .commerce-header .bar{display:block;position:relative;padding-block:12px 14px;max-width:1320px}
 .commerce-header .logo{display:flex;margin:0 auto;width:max-content;max-width:64%;align-items:center;justify-content:center;gap:9px}
 .commerce-header .logo img{width:42px;height:auto;flex:none}
+.commerce-header .logo-text{display:flex;flex-direction:column;align-items:center;line-height:1.12}
 .commerce-header .logo-text strong{font-size:1.04rem;color:#12306b;white-space:nowrap}
-.commerce-header .logo-text small{font-size:.7rem}
+.commerce-header .logo-text small{font-size:.66rem;color:#5a7396;letter-spacing:.05em;font-weight:600}
 .commerce-header .tools-row{position:absolute;top:12px;inset-inline-end:0;margin:0;display:flex;gap:6px;align-items:center}
 .commerce-header .menu-btn{position:absolute;top:12px;inset-inline-start:0;margin:0}
 .commerce-header .header-search{display:flex;align-items:center;order:0;flex:none;width:100%;max-width:none;margin:12px 0 0;background:#f2f5f9;border:1px solid #e3eaf2;border-radius:999px;padding:2px 8px}
@@ -737,8 +738,8 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .commerce-header .header-search{margin-top:14px}
 }
 @media(max-width:420px){
-.commerce-header .logo-text small{display:none}
 .commerce-header .logo-text strong{font-size:.95rem}
+.commerce-header .logo-text small{font-size:.6rem}
 }
 
 /* v77: vivid al-dawaa style offer strips */
