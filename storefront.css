@@ -801,5 +801,9 @@ html[dir=rtl] .pr-arr{transform:scaleX(-1)}
 .ofr-card{flex:none;width:158px;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(18,48,107,.14);display:block;background:#0d1836}
 .ofr-card img{width:100%;height:auto;display:block}
 .ofr-view:hover .ofr-track,.ofr-view:focus-within .ofr-track{animation-play-state:paused}
+.ofr-sec.ofr-big .ofr-view{margin-inline:-16px;padding-inline:16px}
+.ofr-big .ofr-track{gap:14px}
+.ofr-big .ofr-card{width:min(84vw,370px);border-radius:24px;box-shadow:0 14px 34px rgba(13,24,54,.18)}
+.ofr-big .ofr-card img{width:100%;height:auto;display:block}
 @keyframes ofrscroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
 @media(prefers-reduced-motion:reduce){.ofr-sec .ofr-view{overflow-x:auto}.ofr-track{animation:none}}
