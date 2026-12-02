@@ -58,7 +58,7 @@
 .promo-grid .promo .small{display:inline-block;margin-top:4px;opacity:.82}
 [data-theme=dark] .promo-grid .promo{border-color:#253c4a;box-shadow:none}
 [data-theme=dark] .promo-grid .promo .ic{background:#0d1836;color:#061723}
-.tile-car{width:100%;height:auto;aspect-ratio:720/1256;align-self:start;border-radius:20px;overflow:hidden;box-shadow:0 10px 24px rgba(13,24,54,.16)}
+.tile-car{width:100%;height:100%;border-radius:20px;overflow:hidden;box-shadow:0 10px 24px rgba(13,24,54,.16)}
 .tile-car .wb-track{height:100%}
 .tile-car .tile-slide{min-height:0;padding-bottom:0;height:100%}
 .tile-car .tile-slide img{display:block;width:100%;height:100%;object-fit:cover}
