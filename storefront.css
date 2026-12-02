@@ -787,3 +787,8 @@ html[dir=rtl] .pr-arr{transform:scaleX(-1)}
 /* v78b: stepped rotation with holds (not continuous scroll) */
 .pr-vivid .pr-track{animation:prrotV 13s linear infinite}
 @keyframes prrotV{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-95px)}66%,94%{transform:translateY(-190px)}100%{transform:translateY(-285px)}}
+
+/* v79: photo-style 3D circle images in shortcuts */
+.sk-c{background:none;box-shadow:none}
+.sk-c img{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px #1f9d55,0 8px 16px rgba(13,24,54,.28)}
+[data-theme=dark] .sk-c img{box-shadow:0 0 0 3px #0b1226,0 0 0 5px #1f9d55}
