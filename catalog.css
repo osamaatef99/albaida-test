@@ -1252,6 +1252,10 @@
 .shopc>*:nth-child(15){animation-delay:630ms}
 .shopc>*:nth-child(16){animation-delay:675ms}
 .shopc>*:nth-child(17){animation-delay:720ms}
+.hero-car{grid-column:1/-1;position:relative;border-radius:26px;overflow:hidden;min-height:158px;box-shadow:0 14px 30px rgba(13,24,54,.30)}
+.hero-car .hero-slide{min-height:0;padding-bottom:0;display:block}
+.hero-car .hero-slide img{display:block;width:100%;height:auto}
+.hero-car .wb-ctl{left:50%;right:auto;transform:translateX(-50%);bottom:8px;width:max-content;background:rgba(13,24,54,.34);border-radius:999px;padding:4px 10px;gap:7px}
 /* shop landing ad banners: layout only; pk carousel styles live in storefront.css */
 .shop-ads{display:flex;flex-direction:column;gap:22px;margin:16px auto 2px;max-width:720px}
 .ad-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px}
