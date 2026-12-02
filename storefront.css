@@ -838,3 +838,8 @@ html[dir=rtl] .pr-arr{transform:scaleX(-1)}
 @media(min-width:900px){.hm-circles .cc-grid{grid-template-columns:repeat(5,1fr)}.hm-circles .cc-disc.cc-photo{max-width:88px}.hm-circles .cc-name{font-size:.78rem}}
 
 a,button,input,select,summary,label,[role=button]{touch-action:manipulation}
+
+/* v93: offers carousel moves toward the start edge in LTR too (was RTL-only: left side went empty in English) */
+@keyframes ofrscroll-ltr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+html[dir=ltr] .ofr-track{animation-name:ofrscroll-ltr}
+@media(prefers-reduced-motion:reduce){html[dir=ltr] .ofr-track{animation:none}}
