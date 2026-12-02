@@ -705,3 +705,9 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .pr-i{animation:prcyc 9.84s infinite}
 .pr-i:nth-child(1){animation-delay:0s}.pr-i:nth-child(2){animation-delay:3.28s}.pr-i:nth-child(3){animation-delay:6.56s}
 @keyframes prcyc{0%{transform:translateY(110%)}7.3%,25.9%{transform:none}33.3%,100%{transform:translateY(-110%)}}
+/* v74: continuous vertical ticker, never empty */
+.promo-ribbon .pr-in{overflow:hidden;flex:1;min-width:0;height:72px}
+.promo-ribbon .pr-track{display:flex;flex-direction:column;animation:prscroll 10s linear infinite;will-change:transform}
+.promo-ribbon .pr-i{position:static;inset:auto;transform:none;animation:none;height:72px;flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0 2px}
+@keyframes prscroll{from{transform:translateY(0)}to{transform:translateY(-216px)}}
+@media(prefers-reduced-motion:reduce){.promo-ribbon .pr-track{animation:none}}
