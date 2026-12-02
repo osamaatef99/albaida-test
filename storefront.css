@@ -667,8 +667,14 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 [data-theme=dark] .ofc-off{background:#14532d;color:#c9ecd6}
 [data-theme=dark] .ofc-id{background:#0f3d24;color:#c9ecd6}
 [data-theme=dark] .ofc-im{background:#101a30}
+.ofc-im .cimg{width:134px;height:134px;border-radius:10px;background-color:transparent}
+.ofc-sm{position:absolute;top:8px;inset-inline-end:8px;background:#f3ecd9;color:#6b5d2e;font-size:.62rem;font-weight:800;border-radius:999px;padding:3px 8px}
+[data-theme=dark] .ofc-sm{background:#3d3620;color:#e3d8ae}
 .pg-offers .section{padding-top:5px}
 .pg-offers .department-nav{display:none}
-.ofc-iw{white-space:nowrap;font-size:.74rem;padding-inline:6px}
+.ofc-iw{white-space:nowrap;font-size:.72rem}
+.ofc-ib{padding-inline:8px}
+.ofc-ib .ofc-iw{padding:4px 4px;gap:5px}
+.ofc-ib .ofc-iw .ic{width:15px;height:15px}
 .ofc-ip{flex-wrap:nowrap}
 .ofc-ip strong,.ofc-ip del{white-space:nowrap}
