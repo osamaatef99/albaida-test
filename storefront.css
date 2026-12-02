@@ -807,3 +807,22 @@ html[dir=rtl] .pr-arr{transform:scaleX(-1)}
 .ofr-big .ofr-card img{width:100%;height:auto;display:block}
 @keyframes ofrscroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
 @media(prefers-reduced-motion:reduce){.ofr-sec .ofr-view{overflow-x:auto}.ofr-track{animation:none}}
+/* ===== v83: photo services, photo category discs, flat nav (approved mockups 2 Dec) ===== */
+.svc-row{grid-auto-columns:minmax(122px,34%)}
+@media(min-width:900px){.svc-row{grid-template-columns:repeat(5,1fr)}}
+.svc{border-radius:14px;min-height:0}
+.svc-pic{aspect-ratio:auto;margin:4px 4px 0;border-radius:10px}
+.svc-pic img{aspect-ratio:10/9;border-radius:10px}
+.svc-txt{padding:8px 10px 12px}
+.svc strong{font-size:.84rem}
+.svc small{font-size:.7rem}
+.svc-badge{position:absolute;top:8px;inset-inline-end:8px;z-index:2;background:#fff7e0;border:1px solid #d8a83c;color:#96690f;font-size:.6rem;font-weight:800;padding:2px 8px;border-radius:999px}
+.hm-circles .cc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px}
+@media(min-width:900px){.hm-circles .cc-grid{grid-template-columns:repeat(6,1fr)}}
+.cc-disc.cc-photo{background:linear-gradient(180deg,#faf3e3,#ece2c9)!important;border:2px solid #c6a24a;box-shadow:0 0 0 1px #e9d6a6,0 6px 14px rgba(150,110,40,.18);padding:4px;max-width:88px}
+.cc-disc.cc-photo::before,.cc-disc.cc-photo::after{display:none}
+.cc-disc.cc-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 2px #fffcf4}
+[data-theme=dark] .cc-disc.cc-photo{background:linear-gradient(180deg,#3a3325,#2c271c)!important}
+.bottom-nav a.cur{color:#1f9d55}
+.bottom-nav a.cur .ic{color:#1f9d55}
+.bottom-nav .bn-logo{width:26px;height:26px}
