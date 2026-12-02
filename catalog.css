@@ -1244,3 +1244,28 @@
 .shopc>*:nth-child(15){animation-delay:630ms}
 .shopc>*:nth-child(16){animation-delay:675ms}
 .shopc>*:nth-child(17){animation-delay:720ms}
+/* shop landing ad banners */
+.shop-ads{display:flex;flex-direction:column;gap:20px;margin:16px auto 2px;max-width:720px}
+.ad-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px}
+.ad-head h2{font-size:1.05rem;font-weight:800;color:#0d1836;margin:0}
+.ad-head a{font-size:.75rem;font-weight:800;color:#0f4576;text-decoration:none}
+[data-theme=dark] .ad-head h2{color:#e8eefa}
+[data-theme=dark] .ad-head a{color:#9cc7f5}
+.shop-ads .wb-slide{min-height:0;padding-bottom:32px}
+.ad-offers .wb-poster{display:block;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px rgba(13,24,54,.18)}
+.ad-offers .wb-poster img{display:block;width:100%;height:auto}
+.adc{display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;min-height:196px;border-radius:22px;padding:16px;background:linear-gradient(125deg,#14532d 20%,#1a4a86 100%);color:#fff;text-decoration:none;box-shadow:0 14px 30px rgba(13,24,54,.24)}
+.adc::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(circle,rgba(255,255,255,.55) 1.1px,transparent 1.6px);background-size:15px 15px;opacity:.15;pointer-events:none}
+.adc-img{flex:none;width:126px;height:164px;background:#fff;border-radius:16px;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 20px rgba(13,24,54,.25);position:relative;z-index:1}
+.adc-img img{max-width:92%;max-height:92%;width:auto;height:auto;object-fit:contain}
+.adc-txt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;position:relative;z-index:1}
+.adc-pill{background:#dcf0e4;color:#14532d;font-size:.68rem;font-weight:800;border-radius:999px;padding:3px 11px}
+.adc-txt b{font-size:.95rem;line-height:1.45;color:#fff}
+.adc-prices{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.adc-prices del{color:rgba(255,255,255,.65);font-size:.8rem;font-weight:700}
+.adc-prices strong{color:#fff;font-size:1.3rem}
+.adc-go{font-size:.75rem;font-weight:800;background:#fff;color:#0d1836;border-radius:999px;padding:7px 14px}
+[data-theme=dark] .adc{background:linear-gradient(125deg,#0f3d24 20%,#16304a 100%)}
+.shop-h1{font-size:1.2rem;font-weight:800;color:#0d1836;margin:20px 0 2px}
+[data-theme=dark] .shop-h1{color:#e8eefa}
+.pg-shop .department-nav{display:none}

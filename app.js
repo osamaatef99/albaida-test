@@ -462,12 +462,13 @@
     maxp.addEventListener('change', function () { shownLimit = LIMIT; applyFilters(); });
     if (minp) minp.addEventListener('change', function () { shownLimit = LIMIT; applyFilters(); });
     // two views: the section cards (entry) and one section's items (list)
-    var entryEl = $('#catEntry'), emptyEl = $('#empty'), listEls = $$('.listonly');
+    var entryEl = $('#catEntry'), emptyEl = $('#empty'), listEls = $$('.listonly'), entEls = $$('.entryonly');
     function setView(v) {
       var isList = v === 'list';
       if (entryEl) entryEl.hidden = isList; var srh = document.querySelector('.sr-h2'); if (srh) srh.hidden = isList;
       grid.hidden = !isList;
       listEls.forEach(function (e) { e.hidden = !isList; });
+      entEls.forEach(function (e) { e.hidden = isList; });
       if (!isList && emptyEl) emptyEl.hidden = true;
       if (isList && $('#more')) $('#more').hidden = true;
       grid.dataset.view = v;
