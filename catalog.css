@@ -44,6 +44,15 @@
 .grid.products .p-img{border:1px solid rgba(13,60,56,.06)}
 .sec-head{display:flex;align-items:center;gap:10px;margin:12px 0 2px;padding:11px 14px;border-radius:16px;background:#fff;border:1px solid #e2eaf2;color:#122b3f;box-shadow:0 6px 16px rgba(18,48,107,.07)}
 [data-theme=dark] .sec-head{background:linear-gradient(120deg,#121f2b,#16202c);border-color:#253c4a;color:#dfecf3}
+/* listing clean-up: search only, no filter panel */
+.fpanel .fsel,.fpanel .fsections,.fpanel .subrow,.fpanel .factions{display:none!important}
+.fpanel{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+.toolbar.fbar{display:flex}
+.sec-head{margin:10px 0 4px;padding:10px 14px}
+.sec-head .sh-txt{flex-wrap:nowrap;flex:1;min-width:0}
+.sec-head .sh-name{white-space:nowrap}
+.sec-head .sh-meta{display:none}
+#resultCount{display:none!important}
 .sec-head .sh-txt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sec-head .sh-name{font-weight:800;font-size:1.02rem}
 .sec-head .sh-meta{font-size:.8rem;opacity:.85}
