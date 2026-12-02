@@ -711,3 +711,51 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .promo-ribbon .pr-i{position:static;inset:auto;transform:none;animation:none;height:72px;flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0 2px}
 @keyframes prscroll{from{transform:translateY(0)}to{transform:translateY(-216px)}}
 @media(prefers-reduced-motion:reduce){.promo-ribbon .pr-track{animation:none}}
+
+/* v76: al-dawaa style light header - centered brand, rounded light search, cart/menu on sides */
+.demo-banner{padding:3px 12px;font-size:.72rem;line-height:1.5}
+.commerce-header{background:#fff;border-bottom:1px solid #e8eef4;box-shadow:0 2px 10px rgba(18,48,107,.05)}
+.commerce-header .bar{display:block;position:relative;padding-block:12px 14px;max-width:1320px}
+.commerce-header .logo{display:flex;margin:0 auto;width:max-content;max-width:64%;align-items:center;justify-content:center;gap:9px}
+.commerce-header .logo img{width:42px;height:auto;flex:none}
+.commerce-header .logo-text strong{font-size:1.04rem;color:#12306b;white-space:nowrap}
+.commerce-header .logo-text small{font-size:.7rem}
+.commerce-header .tools-row{position:absolute;top:12px;inset-inline-end:0;margin:0;display:flex;gap:6px;align-items:center}
+.commerce-header .menu-btn{position:absolute;top:12px;inset-inline-start:0;margin:0}
+.commerce-header .header-search{display:flex;align-items:center;order:0;flex:none;width:100%;max-width:none;margin:12px 0 0;background:#f2f5f9;border:1px solid #e3eaf2;border-radius:999px;padding:2px 8px}
+.header-search button[type=submit]{order:0;background:transparent;color:#6b7d90;padding:6px 8px}
+.header-search input{order:1;background:transparent;padding:10px 8px;font-size:.92rem}
+.header-search .mic-btn{order:2;background:transparent;color:#6b7d90;padding:6px 8px}
+.header-search button .ic{width:20px;height:20px}
+[data-theme=dark] .commerce-header{background:var(--card)}
+[data-theme=dark] .header-search{background:var(--alt);border-color:var(--line)}
+@media(min-width:1000px){
+.commerce-header .logo{max-width:none}
+.commerce-header .logo img{width:48px}
+.commerce-header .logo-text strong{font-size:1.2rem}
+.commerce-header .nav{margin-top:10px;border-top:1px solid var(--line)}
+.commerce-header .header-search{margin-top:14px}
+}
+@media(max-width:420px){
+.commerce-header .logo-text small{display:none}
+.commerce-header .logo-text strong{font-size:.95rem}
+}
+
+/* v77: vivid al-dawaa style offer strips */
+html{overflow-x:clip}
+.promo-ribbon.pr-offer.pr-vivid{padding:0;gap:0;background:#0b6cc7}
+.promo-ribbon .pr-in{height:72px}
+.promo-ribbon .pr-i[class*=pr-t]{flex-direction:row;align-items:center;justify-content:center;gap:10px;padding:0 14px;text-align:center}
+.pr-i .pr-num{font-size:2.15rem;font-weight:900;color:#ffd928;line-height:1;font-style:normal;text-shadow:0 2px 0 rgba(0,0,0,.18);flex:none}
+.pr-i .pr-txt{color:#fff;font-weight:800;font-size:1.05rem;line-height:1.3}
+.pr-i .pr-lab{background:#ffd928;color:#4a3200;font-weight:800;font-size:.68rem;padding:3px 10px;border-radius:999px;flex:none;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.pr-i.pr-t1{background:linear-gradient(90deg,#1592ec,#0b6cc7)}
+.pr-i.pr-t2{background:linear-gradient(90deg,#c026d3,#8a1cae)}
+.pr-i.pr-t3{background:linear-gradient(90deg,#17a74f,#0c7a3e)}
+@media(max-width:400px){.pr-i .pr-num{font-size:1.8rem}.pr-i .pr-txt{font-size:.92rem}}
+
+/* v77b: menu as direct child of bar; borderless light header buttons */
+.commerce-header .bar>.menu-btn{position:absolute;top:12px;inset-inline-start:0;margin:0}
+.commerce-header .icon-btn,.commerce-header .menu-btn{border:0;background:transparent}
+.commerce-header .tools-row .icon-btn{color:#12306b}
+.commerce-header .bar>.menu-btn{color:#12306b}
