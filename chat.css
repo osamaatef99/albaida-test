@@ -63,7 +63,7 @@
 [dir=rtl] .abc-send svg{transform:scaleX(-1)}
 @media(max-width:700px){.abc-fab{padding:5px;min-height:0;width:54px;height:54px;justify-content:center;gap:0;opacity:.96}.abc-fab>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 /* warm card-system restyle */
-.abc-panel{background:linear-gradient(168deg,#fdf9f2 0%,#f6f1e7 100%);border-color:#ece3d0}
+.abc-panel{background:#fff;border-color:#ece3d0}
 .abc-log{background:transparent}
 .abc-bot{background:#fffdf9;border-color:#ece3d0;color:#14213d}
 .abc-me{background:#12306b;color:#fff}
@@ -75,7 +75,7 @@
 .abc-send{background:#17803f}
 .abc-send:hover{background:#126b38}
 .abc-foot{background:transparent}
-.abc-br{border-color:#ece3d0;background:#fbf7ee}
+.abc-br{border-color:#ece3d0;background:#fff}
 .abc-add{flex:none;border:0;border-radius:999px;background:#12306b;color:#fff;font:inherit;font-weight:800;font-size:.74rem;padding:6px 14px;cursor:pointer}
 .abc-add:hover{background:#1f6fb8}
 .abc-add:disabled{background:#17803f;cursor:default}
