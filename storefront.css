@@ -836,3 +836,5 @@ html[dir=rtl] .pr-arr{transform:scaleX(-1)}
 .cc-tag{display:inline-block;margin-top:3px;font-size:.5rem;font-weight:800;padding:1px 7px;border-radius:999px;background:#e8f0f8;color:#476b8f;border:1px solid #cfdfee}
 [data-theme=dark] .cc-tag{background:#22344a;color:#a9c6e2;border-color:#33475f}
 @media(min-width:900px){.hm-circles .cc-grid{grid-template-columns:repeat(5,1fr)}.hm-circles .cc-disc.cc-photo{max-width:88px}.hm-circles .cc-name{font-size:.78rem}}
+
+a,button,input,select,summary,label,[role=button]{touch-action:manipulation}
