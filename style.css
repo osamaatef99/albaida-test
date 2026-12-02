@@ -81,7 +81,7 @@ input,select,textarea{font:inherit;color:var(--ink);padding:10px 12px;border:1px
 .open-status.on{background:#dcf5e4;color:#0a5a2a}.open-status.off{background:#fde4e4;color:#8a1111}
 .page-hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--ink);padding:28px 0;border-bottom:1px solid var(--line)}[data-theme=dark] .page-hero{background:#10141f;border-bottom:1px solid var(--line)}
 .page-hero h1{margin:0 0 4px;font-size:clamp(26px,5vw,38px)}.page-hero p{margin:0;opacity:.95}
-.cta{background:var(--hero1);color:var(--ink);text-align:center;padding:36px 0}[data-theme=dark] .cta{background:#0c0f18}.cta h2{margin-bottom:6px}
+.cta{background:#fff;color:var(--ink);text-align:center;padding:36px 0;border-block:1px solid var(--line)}[data-theme=dark] .cta{background:#0c0f18}.cta h2{margin-bottom:6px}
 .faq details{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--card)}
 .faq summary{padding:12px 16px;cursor:pointer;font-weight:700;min-height:44px}.faq details p{margin:0;padding:0 16px 14px}
 .two-col{display:grid;gap:16px}@media(min-width:860px){.two-col{grid-template-columns:1.4fr 1fr;align-items:start}}
@@ -90,7 +90,7 @@ input,select,textarea{font:inherit;color:var(--ink);padding:10px 12px;border:1px
 .radios label,.opt{display:flex;gap:8px;align-items:center;min-height:44px}.radios input,.opt input{width:auto;min-height:0}
 .result{font-weight:700;color:var(--pd)}
 .checks{list-style:none;padding:0}.checks li{padding:6px 0;display:flex;gap:8px;align-items:flex-start}.checks .ic{color:var(--p);margin-top:5px}
-.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:start;border:1px solid var(--line);padding:8px 12px}th{background:var(--alt)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:start;border:1px solid var(--line);padding:8px 12px}th{background:#fff}
 .site-footer{background:var(--foot);color:#2a3c4a;padding-top:28px;border-top:1px solid var(--line)}[data-theme=dark] .site-footer{color:#cfdbe0}
 .site-footer a{color:#143144}.site-footer h2{font-size:18px;color:#143144}[data-theme=dark] .site-footer a{color:#cfdbe0}[data-theme=dark] .site-footer h2{color:#fff}
 .foot-grid{display:grid;gap:20px}@media(min-width:760px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr 1fr}}
