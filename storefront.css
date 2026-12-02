@@ -615,11 +615,11 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 [data-theme=dark] .pk-pause{background:#4aa3ea;color:#0a1230}
 
 /* offers page v3 */
-.ofr-h1{font-size:1.2rem;font-weight:800;color:#0d1836;margin:18px 0 4px}
-.ofc-note{font-size:.75rem;color:#5b6b7c;line-height:1.7;margin:0 0 8px}
+.ofr-h1{font-size:1.2rem;font-weight:800;color:#0d1836;margin:8px 0 3px}
+.ofc-note{font-size:.75rem;color:#5b6b7c;line-height:1.7;margin:0 0 6px}
 [data-theme=dark] .ofr-h1{color:#e8eefa}
 [data-theme=dark] .ofc-note{color:#93a5bb}
-.ofc-strip{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ofc-strip{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .ofc-strip::-webkit-scrollbar{display:none}
 .ofc-c{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px;width:62px;text-decoration:none;color:#122b3f}
 .ofc-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 14px rgba(13,60,56,.14)}
@@ -667,7 +667,8 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 [data-theme=dark] .ofc-off{background:#14532d;color:#c9ecd6}
 [data-theme=dark] .ofc-id{background:#0f3d24;color:#c9ecd6}
 [data-theme=dark] .ofc-im{background:#101a30}
-.pg-offers .section{padding-top:16px}
+.pg-offers .section{padding-top:10px}
+.pg-offers .department-nav{display:none}
 .ofc-iw{white-space:nowrap;font-size:.74rem;padding-inline:6px}
 .ofc-ip{flex-wrap:nowrap}
 .ofc-ip strong,.ofc-ip del{white-space:nowrap}
