@@ -718,9 +718,10 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .commerce-header .bar{display:block;position:relative;padding-block:12px 14px;max-width:1320px}
 .commerce-header .logo{display:flex;margin:0 auto;width:max-content;max-width:64%;align-items:center;justify-content:center;gap:9px}
 .commerce-header .logo img{width:42px;height:auto;flex:none}
-.commerce-header .logo-text{display:flex;flex-direction:column;align-items:center;line-height:1.12}
+.commerce-header .logo-text{display:flex;flex-direction:row;align-items:baseline;gap:9px;line-height:1.1}
 .commerce-header .logo-text strong{font-size:1.04rem;color:#12306b;white-space:nowrap}
-.commerce-header .logo-text small{font-size:.66rem;color:#5a7396;letter-spacing:.05em;font-weight:600}
+.commerce-header .logo-text small{font-size:.8rem;color:#5a7396;letter-spacing:.04em;font-weight:600}
+.commerce-header .logo-text small::before{content:"|";margin-inline-end:9px;color:#b9c6d8;font-weight:400}
 .commerce-header .tools-row{position:absolute;top:12px;inset-inline-end:0;margin:0;display:flex;gap:6px;align-items:center}
 .commerce-header .menu-btn{position:absolute;top:12px;inset-inline-start:0;margin:0}
 .commerce-header .header-search{display:flex;align-items:center;order:0;flex:none;width:100%;max-width:none;margin:12px 0 0;background:#f2f5f9;border:1px solid #e3eaf2;border-radius:999px;padding:2px 8px}
@@ -738,8 +739,8 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .commerce-header .header-search{margin-top:14px}
 }
 @media(max-width:420px){
-.commerce-header .logo-text strong{font-size:.95rem}
-.commerce-header .logo-text small{font-size:.6rem}
+.commerce-header .logo-text strong{font-size:.92rem}
+.commerce-header .logo-text small{font-size:.7rem}
 }
 
 /* v77: vivid al-dawaa style offer strips */
@@ -793,3 +794,12 @@ html[dir=rtl] .pr-arr{transform:scaleX(-1)}
 .sk-c{background:none;box-shadow:none}
 .sk-c img{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px #1f9d55,0 8px 16px rgba(13,24,54,.28)}
 [data-theme=dark] .sk-c img{box-shadow:0 0 0 3px #0b1226,0 0 0 5px #1f9d55}
+
+/* v81: sample-offer poster cards carousel */
+.ofr-sec .ofr-view{overflow:hidden;margin-inline:-16px;padding-inline:16px}
+.ofr-track{display:flex;gap:12px;width:max-content;animation:ofrscroll 32s linear infinite}
+.ofr-card{flex:none;width:158px;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(18,48,107,.14);display:block;background:#0d1836}
+.ofr-card img{width:100%;height:auto;display:block}
+.ofr-view:hover .ofr-track,.ofr-view:focus-within .ofr-track{animation-play-state:paused}
+@keyframes ofrscroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.ofr-sec .ofr-view{overflow-x:auto}.ofr-track{animation:none}}
