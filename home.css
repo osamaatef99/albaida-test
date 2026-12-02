@@ -70,6 +70,27 @@
 .hb-txt span{font-size:3cqw;line-height:1.35;color:#dce8f6}
 .hb-txt i{font-style:normal;font-size:3.1cqw;font-weight:800;background:#e3c98f;color:#1b2a52;border-radius:999px;padding:1.3cqw 3.6cqw;margin-top:1cqw}
 .hb-lab{position:absolute;left:10px;bottom:8px;font-size:max(.62rem,1.8cqw);background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:2px 9px}
+.hb-txt i{position:relative;overflow:hidden}
+.hb-pulse{position:absolute;left:10.16%;top:25.9%;width:20.31%;height:48.15%;pointer-events:none;overflow:visible}
+.hb-pulse path{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.hb-pulse .hb-ring{fill:none;stroke:#e3c98f;stroke-width:3;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.hb-anim>img{animation:hbzoom 16s ease-in-out infinite alternate;animation-play-state:paused;will-change:transform}
+.hb-anim.vis>img{animation-play-state:running}
+@keyframes hbzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hb-anim:not(.in) .hb-txt>*{opacity:0;transform:translateX(26px)}
+.hb-anim.in .hb-txt>*{animation:hbin .7s cubic-bezier(.2,.7,.2,1) both}
+.hb-anim.in .hb-txt>b{animation-delay:.05s}.hb-anim.in .hb-txt>span{animation-delay:.2s}.hb-anim.in .hb-txt>i{animation-delay:.35s}
+@keyframes hbin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.hb-anim .hb-txt>i::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);opacity:0}
+.hb-anim.vis .hb-txt>i::after{animation:hbshine 4.5s ease-in-out 1.2s infinite}
+@keyframes hbshine{0%{left:-60%;opacity:0}8%{opacity:1}30%{left:130%;opacity:1}31%,100%{left:130%;opacity:0}}
+.hb-anim .hb-pulse path{stroke-dasharray:100;stroke-dashoffset:100}
+.hb-anim.vis .hb-pulse path{animation:hbdraw 3.2s ease-in-out infinite}
+@keyframes hbdraw{0%{stroke-dashoffset:100;opacity:1}55%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.hb-anim.vis .hb-pulse .hb-ring{transform-box:fill-box;transform-origin:center;animation:hbring 3.2s ease-out infinite}
+@keyframes hbring{0%{transform:scale(.8);opacity:.7}70%{transform:scale(1.18);opacity:0}100%{transform:scale(1.18);opacity:0}}
+}
 .cti-b978b5884a44{background-image:url("cat/img/2-sprite-02.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
 .cti-1c28fe46a4e4{background-image:url("cat/img/14-sprite-14.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
 .cti-b47aeabe888e{background-image:url("cat/img/6-sprite-06.jpg");background-size:1200.0px 1000.0px;background-position:-0px -0px}
