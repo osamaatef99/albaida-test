@@ -17,17 +17,17 @@
 #catEntry .cat-card:first-child .thumb-wrap{flex:0 0 40%;padding:16px}
 #catEntry .cat-card:first-child .sec-body{padding:14px 16px 16px 6px}
 @media(min-width:1000px){#catEntry .cat-card:first-child{grid-column:auto;flex-direction:column;align-items:stretch}#catEntry .cat-card:first-child .thumb-wrap{flex:none;padding:14px 10px 10px}#catEntry .cat-card:first-child .sec-body{padding:10px 12px 13px}}
-.sec-cold-allergy{background:linear-gradient(160deg,#eaf5ff,#dcecff)}
-.sec-analgesics{background:linear-gradient(160deg,#fff2e8,#ffe4d2)}
-.sec-skin{background:linear-gradient(160deg,#fdeef4,#fbdbe8)}
-.sec-gi-care{background:linear-gradient(160deg,#ebf8ee,#d9f0de)}
-.sec-eye{background:linear-gradient(160deg,#e9eef9,#d3dcf3)}
-.sec-kids{background:linear-gradient(160deg,#fff7e2,#ffedc7)}
-.sec-mens-health{background:linear-gradient(160deg,#ebeffc,#dae2fa)}
-.sec-intimate{background:linear-gradient(160deg,#f7edfb,#ecd9f8)}
-.sec-topical-pain{background:linear-gradient(160deg,#eff4e7,#e0ecd1)}
-.sec-smoking{background:linear-gradient(160deg,#eef8f3,#dceef0)}
-.sec-head{display:flex;align-items:center;gap:10px;margin:12px 0 2px;padding:11px 14px;border-radius:16px;background:linear-gradient(120deg,#e6f2f7,#f3f9fb);border:1px solid #cde0ea;color:#122b3f}
+.sec-cold-allergy{background:#fff}
+.sec-analgesics{background:#fff}
+.sec-skin{background:#fff}
+.sec-gi-care{background:#fff}
+.sec-eye{background:#fff}
+.sec-kids{background:#fff}
+.sec-mens-health{background:#fff}
+.sec-intimate{background:#fff}
+.sec-topical-pain{background:#fff}
+.sec-smoking{background:#fff}
+.sec-head{display:flex;align-items:center;gap:10px;margin:12px 0 2px;padding:11px 14px;border-radius:16px;background:#fff;border:1px solid #e2eaf2;color:#122b3f;box-shadow:0 6px 16px rgba(18,48,107,.07)}
 [data-theme=dark] .sec-head{background:linear-gradient(120deg,#121f2b,#16202c);border-color:#253c4a;color:#dfecf3}
 .sec-head .sh-txt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sec-head .sh-name{font-weight:800;font-size:1.02rem}
