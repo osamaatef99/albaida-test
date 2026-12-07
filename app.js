@@ -246,12 +246,19 @@
   var PC = window.__PC, PCgrid = document.getElementById('grid');
   if (!PCgrid || !PC || !PC.r) PC = null;
   var cards;
+  // v97: the card markup is built here from one template in the data file, so the data file ships fields only
+  function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;'); }
+  function pcHtml(d, ci) {
+    var t = (d.off && d.off !== '0' && PC.t[1]) ? PC.t[1] : PC.t[0], nm = escHtml(d[PC.w] || d.name);
+    return t.split('@@N@@').join(nm).split('@@C@@').join(d.cat).split('@@P@@').join(d.price)
+      .split('@@O@@').join(d.old).split('@@F@@').join(d.off).split('@@I@@').join(ci);
+  }
   if (PC) {
     cards = []; var pcFrag = document.createDocumentFragment();
     PC.r.forEach(function (r) {
       var a = document.createElement('article'); a.className = 'card product'; a.hidden = true;
       PC.k.forEach(function (k, i) { a.dataset[k] = r[i]; });
-      a._h = r[PC.k.length]; cards.push(a); pcFrag.appendChild(a);
+      a._h = pcHtml(a.dataset, r[PC.k.length]); cards.push(a); pcFrag.appendChild(a);
     });
     PCgrid.appendChild(pcFrag);
   } else cards = $$('.product');

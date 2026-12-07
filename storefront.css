@@ -100,7 +100,7 @@ main>section.section:nth-of-type(even){background:#fff}
 
 .bp-img{position:relative;height:180px;border-radius:14px;overflow:hidden;margin-bottom:14px;background:#12306b}.bp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
 /* page title band with storefront image */
-.page-hero,[data-theme=dark] .page-hero{background:linear-gradient(90deg,rgba(10,24,56,.86) 0%,rgba(10,24,56,.72) 55%,rgba(10,24,56,.5) 100%),url(hero-shop.svg) center 33%/cover no-repeat #12306b!important;color:#fff;padding:54px 0 50px;min-height:300px;display:flex;align-items:center}.page-hero>.wrap{width:100%}
+.page-hero,[data-theme=dark] .page-hero{background:linear-gradient(90deg,rgba(10,24,56,.86) 0%,rgba(10,24,56,.72) 55%,rgba(10,24,56,.5) 100%),url(hero-shop.webp) center 33%/cover no-repeat #12306b!important;color:#fff;padding:54px 0 50px;min-height:300px;display:flex;align-items:center}.page-hero>.wrap{width:100%}
 .page-hero::before{display:none}
 .page-hero::after{display:none}
 .page-hero h1,[data-theme=dark] .page-hero h1{color:#fff}
