@@ -1,19 +1,21 @@
 /* Al-Baida hero: mounts the shopfront scene at the top of <main> and opens the door once.
-   No scroll mapping, no pinning, no per-frame work: the first tap, wheel or scroll adds a
-   class, one CSS transition plays, and every listener is removed. Nothing runs while the
-   page scrolls afterwards. */
+   The shut door stands alone with its hanging plaque; the headline and button arrive when
+   it opens. No scroll mapping, no pinning, no per-frame work: the first tap, wheel or
+   scroll adds a class, one CSS transition plays, and every listener is removed. */
 (function () {
   'use strict';
   var IMG = '2-alb-hero.jpg', IMG_SM = '8-alb-hero-820.jpg', GLASS = '6-alb-hero-glass.jpg', FG = '7-alb-hero-fg.jpg';
   var AR = {
     l1: 'صيدلية البيداء', l2: 'أقرب مما تتوقع',
     p: 'فروع بمواعيد محدّثة، كتالوج بأسعار واضحة، وطلب على واتساب من غير مكالمة.',
-    cta: 'تسوّق الآن', ctaHref: 'products.html', link: 'الفروع والمواعيد', linkHref: 'branches.html'
+    cta: 'تسوّق الآن', ctaHref: 'products.html', link: 'الفروع والمواعيد', linkHref: 'branches.html',
+    sign: 'مفتوح الآن', pull: 'اسحب'
   };
   var EN = {
     l1: 'Al-Baida Pharmacy', l2: 'closer than you think',
     p: 'Live branch hours, a clear catalog with prices, and WhatsApp ordering without a call.',
-    cta: 'Shop now', ctaHref: 'en-products.html', link: 'Branches & hours', linkHref: 'en-branches.html'
+    cta: 'Shop now', ctaHref: 'en-products.html', link: 'Branches & hours', linkHref: 'en-branches.html',
+    sign: 'OPEN NOW', pull: 'PULL'
   };
   var T = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0 ? EN : AR;
 
@@ -22,10 +24,15 @@
       '<img class="alb-hero__layer ' + cls + '" src="' + IMG + '" alt="" ' + (extra || '') + '></picture>';
   }
   function leaf(side) {
+    var sign = side === 'r'
+      ? '<span class="alb-hero__sign"><i class="alb-hero__sign-c"></i><i class="alb-hero__sign-c alb-hero__sign-c--r"></i>' +
+        '<span class="alb-hero__sign-t">' + T.sign + '</span></span>' +
+        '<span class="alb-hero__pull">' + T.pull + '</span>'
+      : '';
     return '<div class="alb-hero__leaf alb-hero__leaf--' + side + '">' +
       '<img class="alb-hero__glass" src="' + GLASS + '" alt="" aria-hidden="true" decoding="async">' +
       '<span class="alb-hero__sheen"></span><span class="alb-hero__handle"></span>' +
-      '<img class="alb-hero__mark" src="logo-mark.png" alt="" aria-hidden="true"></div>';
+      '<img class="alb-hero__mark" src="logo-mark.png" alt="" aria-hidden="true">' + sign + '</div>';
   }
 
   function markup() {
