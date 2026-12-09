@@ -854,3 +854,10 @@ html:not([data-theme=dark]).nav-on-light .bottom-nav .ic{filter:drop-shadow(0 1p
 html:not([data-theme=dark]).nav-on-light .bottom-nav .bn-logo{filter:drop-shadow(0 1px 2px rgba(255,255,255,.85))}
 html:not([data-theme=dark]).nav-on-light .bottom-nav a.cur{color:#178345}
 html:not([data-theme=dark]).nav-on-light .bottom-nav a.cur .ic{color:#1f9d55}
+
+/* v95: no backdrop-filter (older Android / Firefox without the flag): fall back to a
+   near-solid veil so the labels stay readable instead of a see-through bar. */
+@supports not ((backdrop-filter:blur(4px)) or (-webkit-backdrop-filter:blur(4px))){
+  .bottom-nav{background:linear-gradient(180deg,rgba(13,24,54,.90) 0%,rgba(13,24,54,.97) 100%)}
+  [data-theme=dark] .bottom-nav{background:linear-gradient(180deg,rgba(6,12,24,.93) 0%,rgba(6,12,24,.98) 100%)}
+}
