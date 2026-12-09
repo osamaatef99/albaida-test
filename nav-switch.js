@@ -32,7 +32,8 @@
       if (e.hasAttribute('data-nav-dark') || e.classList.contains('alb-hero')) {
         seen.push(e);
         io.observe(e);
-        light[e.__i = seen.length] = e.getAttribute('data-nav-dark') === '1' ? 0 : 1;
+        /* the hero is a dark photograph: white bar text over it */
+        light[e.__i = seen.length] = e.hasAttribute('data-nav-dark') ? +e.getAttribute('data-nav-dark') : 0;
         return;
       }
       var bg = getComputedStyle(e).backgroundColor;
