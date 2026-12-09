@@ -3,7 +3,7 @@
    with one CSS transition started by the first tap or scroll, and nothing is
    computed per frame. Compositor-only properties (transform, opacity); the frosted
    glass is a pre-blurred image, so no filter runs at runtime. */
-.alb-hero{position:relative;height:calc(100svh - var(--alb-hd,0px));min-height:520px;max-height:960px;background:#0b1b33;color:#fff;margin:0;overflow:hidden}
+.alb-hero{position:relative;height:calc(100svh - var(--alb-hd,0px));min-height:520px;max-height:960px;background:#14100b;color:#fff;margin:0;overflow:hidden}
 
 .alb-hero__stage{position:relative;z-index:1;overflow:hidden;height:100%;display:block}
 
@@ -17,19 +17,19 @@
 
 .alb-hero__layer--fg{opacity:.07;will-change:opacity;transition:opacity 700ms ease-out}
 
-.alb-hero__grade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(64% 52% at 46% 30%,rgba(214,234,255,.34),rgba(214,234,255,0) 66%),linear-gradient(200deg,rgba(20,44,84,.30),rgba(4,10,22,.56))}
+.alb-hero__grade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(64% 52% at 46% 30%,rgba(255,247,235,.22),rgba(255,247,235,0) 66%),linear-gradient(200deg,rgba(62,46,28,.10),rgba(18,12,8,.30))}
 
-.alb-hero__light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(56% 44% at 50% 42%,rgba(235,246,255,.15),rgba(235,246,255,0) 62%),radial-gradient(80% 60% at 50% 0%,rgba(9,20,32,.26),rgba(9,20,32,0) 58%)}
+.alb-hero__light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(56% 44% at 50% 42%,rgba(255,250,240,.18),rgba(255,250,240,0) 62%),radial-gradient(80% 60% at 50% 0%,rgba(24,16,10,.22),rgba(24,16,10,0) 58%)}
 
-.alb-hero__vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 190px 46px rgba(2,7,14,.55)}
+.alb-hero__vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 190px 46px rgba(14,9,5,.5)}
 
-.alb-hero__scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(5,12,22,.96) 0%,rgba(5,12,22,.86) 30%,rgba(5,12,22,.34) 60%,rgba(5,12,22,.44) 100%),linear-gradient(to left,rgba(5,12,22,.55) 0%,rgba(5,12,22,.22) 34%,rgba(5,12,22,0) 58%)}
+.alb-hero__scrim{position:absolute;inset:0;pointer-events:none;transition:opacity 520ms ease-out;background:linear-gradient(to top,rgba(14,10,7,.94) 0%,rgba(14,10,7,.82) 30%,rgba(14,10,7,.30) 60%,rgba(14,10,7,.40) 100%),linear-gradient(to left,rgba(14,10,7,.52) 0%,rgba(14,10,7,.20) 34%,rgba(14,10,7,0) 58%)}
 
 
 /* ---------- the door: an aluminium-and-glass shopfront, opened once by one transition ---------- */
 .alb-hero__door{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
 
-.alb-hero__leaf{position:absolute;top:0;bottom:0;width:50.3%;overflow:hidden;background:linear-gradient(150deg,rgba(206,228,255,.16) 0%,rgba(140,178,222,.07) 42%,rgba(226,240,255,.13) 100%);will-change:transform;transition:transform 500ms cubic-bezier(.2,.85,.25,1)}
+.alb-hero__leaf{position:absolute;top:0;bottom:0;width:50.3%;overflow:hidden;background:linear-gradient(150deg,rgba(255,244,226,.16) 0%,rgba(214,196,168,.07) 42%,rgba(255,248,236,.13) 100%);will-change:transform;transition:transform 500ms cubic-bezier(.2,.85,.25,1)}
 
 .alb-hero__glass{position:absolute;top:0;height:100%;width:200%;object-fit:cover;object-position:50% 50%;opacity:.88;pointer-events:none}
 
@@ -37,7 +37,7 @@
 
 .alb-hero__leaf--r .alb-hero__glass{right:0}
 
-.alb-hero__leaf::before{content:"";position:absolute;inset:0;z-index:3;border:11px solid transparent;border-image:linear-gradient(180deg,#97aec8 0%,#55697f 34%,#28353f 78%,#161e28 100%) 1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.20),inset 0 0 46px rgba(10,20,34,.35);pointer-events:none}
+.alb-hero__leaf::before{content:"";position:absolute;inset:0;z-index:3;border:11px solid transparent;border-image:linear-gradient(180deg,#c6bcab 0%,#8d8477 34%,#4b453c 78%,#2a2520 100%) 1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.20),inset 0 0 46px rgba(10,20,34,.35);pointer-events:none}
 
 .alb-hero__leaf::after{content:"";position:absolute;left:0;right:0;top:64%;height:13px;z-index:2;background:linear-gradient(180deg,#9db3cc,#4a5c72 60%,#26323f);box-shadow:0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(0,0,0,.35);pointer-events:none}
 
@@ -47,7 +47,7 @@
 
 .alb-hero__sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.26) 0 9%,rgba(255,255,255,0) 22% 46%,rgba(255,255,255,.14) 54% 62%,rgba(255,255,255,0) 72%)}
 
-.alb-hero__handle{position:absolute;top:50%;width:8px;height:120px;margin-top:-60px;border-radius:5px;background:linear-gradient(180deg,#e6f0fb,#93a9c4 55%,#5d7288);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 3px 12px rgba(0,0,0,.45);z-index:2}
+.alb-hero__handle{position:absolute;top:50%;width:8px;height:120px;margin-top:-60px;border-radius:5px;background:linear-gradient(180deg,#f3ece1,#a89e8f 55%,#6a6157);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 3px 12px rgba(0,0,0,.45);z-index:2}
 
 .alb-hero__leaf--l .alb-hero__handle{right:18px}
 
@@ -69,19 +69,19 @@
 
 .alb-hero__sign-c--r{right:27%}
 
-.alb-hero__sign-t{display:block;padding:7px 8px;border-radius:7px;background:linear-gradient(168deg,#143f30 0%,#0c2b21 52%,#08201a 100%);border:1px solid rgba(146,210,176,.55);box-shadow:0 7px 18px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.22) inset,0 -1px 0 rgba(0,0,0,.35) inset;color:#eaf7ef;font-family:'Cairo Hero','Segoe UI',Tahoma,sans-serif;font-weight:900;font-size:clamp(10.5px,1.15vw,15px);line-height:1;letter-spacing:.01em;white-space:nowrap;text-align:center}
+.alb-hero__sign-t{display:block;padding:7px 8px;border-radius:7px;background:linear-gradient(168deg,#14402c 0%,#0d2c1e 52%,#082016 100%);border:1px solid rgba(31,157,85,.75);box-shadow:0 7px 18px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.22) inset,0 -1px 0 rgba(0,0,0,.35) inset;color:#eaf7ef;font-family:'Cairo Hero','Segoe UI',Tahoma,sans-serif;font-weight:900;font-size:clamp(10.5px,1.15vw,15px);line-height:1;letter-spacing:.01em;white-space:nowrap;text-align:center}
 
-.alb-hero__sign-t::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#57d093;box-shadow:0 0 5px rgba(87,208,147,.95);margin-inline-end:5px;vertical-align:1px}
+.alb-hero__sign-t::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#3ecf87;box-shadow:0 0 6px rgba(62,207,135,.95);margin-inline-end:5px;vertical-align:1px}
 
 @keyframes alb-sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
 
 /* the small "pull" plate beside the handle, same material, quieter */
-.alb-hero__pull{position:absolute;z-index:3;top:50%;margin-top:50px;left:36px;padding:4px 9px;border-radius:5px;background:linear-gradient(168deg,#143f30 0%,#0a231a 100%);border:1px solid rgba(146,210,176,.45);box-shadow:0 4px 10px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.18) inset;color:#ddf2e6;font-family:'Cairo Hero','Segoe UI',Tahoma,sans-serif;font-weight:900;font-size:clamp(9px,.75vw,11px);line-height:1;letter-spacing:.02em;white-space:nowrap;opacity:.95;pointer-events:none}
+.alb-hero__pull{position:absolute;z-index:3;top:50%;margin-top:50px;left:36px;padding:4px 9px;border-radius:5px;background:linear-gradient(168deg,#14402c 0%,#0a231a 100%);border:1px solid rgba(31,157,85,.6);box-shadow:0 4px 10px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.18) inset;color:#ddf2e6;font-family:'Cairo Hero','Segoe UI',Tahoma,sans-serif;font-weight:900;font-size:clamp(9px,.75vw,11px);line-height:1;letter-spacing:.02em;white-space:nowrap;opacity:.95;pointer-events:none}
 
 
-.alb-hero__jamb{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 12px rgba(20,28,40,.95),inset 0 0 110px rgba(4,10,20,.85);opacity:1;transition:opacity 500ms ease-out}
+.alb-hero__jamb{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 12px rgba(30,25,19,.95),inset 0 0 110px rgba(10,7,4,.85);opacity:1;transition:opacity 500ms ease-out}
 
-.alb-hero__jamb::before{content:"";position:absolute;inset:0;box-shadow:inset 0 14px 0 rgba(150,172,198,.20)}
+.alb-hero__jamb::before{content:"";position:absolute;inset:0;box-shadow:inset 0 14px 0 rgba(206,196,180,.20)}
 
 /* the one-shot open state, added once by the script */
 .alb-hero--open .alb-hero__leaf--l{transform:translate3d(-64%,0,0)}
@@ -94,7 +94,9 @@
 
 .alb-hero--open .alb-hero__layer--near{transform:scale(1.12) translate3d(0,-2.2%,0)}
 
-.alb-hero--open .alb-hero__layer--fg{opacity:.24}
+.alb-hero--open .alb-hero__layer--fg{opacity:.12}
+
+.alb-hero--open .alb-hero__scrim{opacity:.74}
 
 .alb-hero__sign{transition:opacity 320ms ease-out}
 
@@ -158,9 +160,9 @@
 
   .alb-hero__pull{left:26px;margin-top:40px;font-size:9px;padding:3px 6px}
 
-  .alb-hero__jamb{box-shadow:inset 0 0 0 8px rgba(20,28,40,.95),inset 0 0 80px rgba(4,10,20,.8)}
+  .alb-hero__jamb{box-shadow:inset 0 0 0 8px rgba(30,25,19,.95),inset 0 0 80px rgba(10,7,4,.8)}
 
-  .alb-hero__scrim{background:linear-gradient(to top,rgba(5,12,22,.93) 0%,rgba(5,12,22,.74) 30%,rgba(5,12,22,.22) 58%,rgba(5,12,22,.20) 100%)}
+  .alb-hero__scrim{background:linear-gradient(to top,rgba(14,10,7,.92) 0%,rgba(14,10,7,.72) 30%,rgba(14,10,7,.20) 58%,rgba(14,10,7,.18) 100%)}
 
   .alb-hero__copy{position:absolute;top:auto;left:0;right:0;bottom:0;max-width:none;margin:0;padding:0 22px calc(var(--alb-bn,54px) + 14px)}
 
