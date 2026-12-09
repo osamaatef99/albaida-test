@@ -1,6 +1,7 @@
-/* Al-Baida hero: builds the walk-in scene at the top of <main>, then drives it from scroll.
-   Perf: transform/opacity only, no filters or backdrop-filter at runtime, no layout reads
-   inside the scroll handler (geometry is measured on load and on resize). */
+/* Al-Baida hero: mounts the shopfront scene at the top of <main> and opens the door once.
+   No scroll mapping, no pinning, no per-frame work: the first tap, wheel or scroll adds a
+   class, one CSS transition plays, and every listener is removed. Nothing runs while the
+   page scrolls afterwards. */
 (function () {
   'use strict';
   var IMG = '2-alb-hero.jpg', IMG_SM = '8-alb-hero-820.jpg', GLASS = '6-alb-hero-glass.jpg', FG = '7-alb-hero-fg.jpg';
@@ -47,65 +48,39 @@
             '<a class="alb-link" href="' + T.linkHref + '">' + T.link + ' \u2190</a>' +
           '</div>' +
         '</div>' +
-        '<div class="alb-hero__bar"><i></i></div>' +
       '</div></section>';
   }
 
-  var el = null, stage = null, copy = null, reduced = null;
-  var geo = { top: 0, travel: 1, liftK: 0, lastLift: -1 };
-  var target = 0, cur = 0, ticking = false, rafId = 0;
+  var el = null, opened = false, fallback = 0, reduced = null;
 
   if (window.matchMedia) reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* geometry is read once here (not in the scroll handler) */
+  /* measured on load and on resize only, never while scrolling */
   function measure() {
     var hd = document.querySelector('.site-header');
     var bn = document.querySelector('.bottom-nav');
-    var hdH = hd ? hd.offsetHeight : 64;
-    var bnH = bn ? bn.offsetHeight : 0;
-    document.documentElement.style.setProperty('--alb-hd', hdH + 'px');
-    document.documentElement.style.setProperty('--alb-bn', bnH + 'px');
-    var r = el.getBoundingClientRect();
-    geo.top = r.top + (window.pageYOffset || 0);
-    geo.travel = Math.max(1, el.offsetHeight - stage.offsetHeight);
-    var pad = parseFloat(getComputedStyle(copy).paddingBottom) || 0;
-    /* while the header is on screen the sticky stage starts below the fold, so lift the copy
-       by exactly that much: the button stays visible from the first moment. */
-    geo.liftK = Math.max(0, hdH - pad + bnH + 16);
-    geo.lastLift = -1;
-    applyLift();
+    document.documentElement.style.setProperty('--alb-hd', (hd ? hd.offsetHeight : 64) + 'px');
+    document.documentElement.style.setProperty('--alb-bn', (bn ? bn.offsetHeight : 0) + 'px');
   }
 
-  function applyLift() {
-    if (reduced && reduced.matches) return;
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var l = geo.liftK - y;
-    if (l < 0) l = 0;
-    if (Math.abs(l - geo.lastLift) < 0.5) return;
-    geo.lastLift = l;
-    el.style.setProperty('--alb-lift', l.toFixed(1) + 'px');
+  function detach() {
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('wheel', open);
+    window.removeEventListener('touchmove', open);
+    if (el) el.removeEventListener('pointerdown', open);
+    clearTimeout(fallback);
   }
 
-  function read() {
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var t = (y - geo.top) / geo.travel;
-    target = t < 0 ? 0 : (t > 1 ? 1 : t);
-    applyLift();
-  }
-
-  function paint() {
-    var d = target - cur;
-    cur += d * 0.085;
-    if (Math.abs(d) < 0.0003) cur = target;
-    el.style.setProperty('--alb-p', cur.toFixed(4));
-    rafId = (cur !== target) ? requestAnimationFrame(paint) : 0;
-    ticking = false;
+  /* the single moment of work: add the class, let CSS play the transition, then stop */
+  function open() {
+    if (opened || !el) return;
+    opened = true;
+    el.classList.add('alb-hero--open');
+    detach();
   }
 
   function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { read(); if (!rafId) rafId = requestAnimationFrame(paint); });
+    if ((window.pageYOffset || document.documentElement.scrollTop || 0) > 0) open();
   }
 
   function pointerLight() {
@@ -128,15 +103,17 @@
     host.innerHTML = markup();
     el = host.firstChild;
     main.insertBefore(el, main.firstChild);
-    stage = el.querySelector('.alb-hero__stage');
-    copy = el.querySelector('.alb-hero__copy');
     measure();
     pointerLight();
     window.addEventListener('resize', measure, { passive: true });
     window.addEventListener('orientationchange', measure, { passive: true });
-    if (reduced && reduced.matches) { el.style.setProperty('--alb-p', '0'); return; }
+    if (reduced && reduced.matches) { el.classList.add('alb-hero--open'); return; }
+    /* opens on the first touch, wheel or scroll; the listeners are gone right after */
     window.addEventListener('scroll', onScroll, { passive: true });
-    read(); cur = target; el.style.setProperty('--alb-p', cur.toFixed(4));
+    window.addEventListener('wheel', open, { passive: true });
+    window.addEventListener('touchmove', open, { passive: true });
+    el.addEventListener('pointerdown', open, { passive: true });
+    fallback = setTimeout(open, 1400);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
