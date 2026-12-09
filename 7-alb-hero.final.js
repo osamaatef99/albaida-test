@@ -34,7 +34,7 @@
         '<span class="alb-hero__pull">' + T.pull + '</span>'
       : '';
     return '<div class="alb-hero__leaf alb-hero__leaf--' + side + '">' +
-      '<img class="alb-hero__glass" src="' + GLASS + '" alt="" aria-hidden="true" decoding="async">' +
+      '<picture><source media="(max-width:900px)" srcset="g-m-392-392.webp 392w, g-m-392-784.webp 784w, g-m-392-1176.webp 1176w" sizes="392px"><img class="alb-hero__glass" src="g-d-720-720.webp" srcset="g-d-720-720.webp 720w, g-d-720-1440.webp 1440w, g-d-720-2160.webp 2160w" sizes="724px" alt="" aria-hidden="true" decoding="async"></picture>' +
       '<span class="alb-hero__sheen"></span><span class="alb-hero__handle"></span>' +
       '<img class="alb-hero__mark" src="logo-mark.png" alt="" aria-hidden="true">' + sign + '</div>';
   }
