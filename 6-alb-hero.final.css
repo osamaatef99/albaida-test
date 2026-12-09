@@ -1,9 +1,11 @@
+:root{--alb-hd:204px}
+@media (max-width:900px){:root{--alb-hd:132px}}
 /* Al-Baida hero: a glass shopfront with a hanging "open now" plaque, opening once.
    No pinning, no artificial scroll length, no JS in the scroll path: the door opens
    with one CSS transition started by the first tap or scroll, and nothing is
    computed per frame. Compositor-only properties (transform, opacity); the frosted
    glass is a pre-blurred image, so no filter runs at runtime. */
-.alb-hero{position:relative;height:calc(100svh - var(--alb-hd,0px));min-height:520px;max-height:960px;background:#14100b;color:#fff;margin:0;overflow:hidden}
+.alb-hero{position:relative;height:calc(100svh - var(--alb-hd));min-height:520px;max-height:960px;background:#14100b;color:#fff;margin:0;overflow:hidden}
 
 .alb-hero__stage{position:relative;z-index:1;overflow:hidden;height:100%;display:block}
 
@@ -187,8 +189,6 @@
 }
 
 /* ---------- first paint: the hero's space is reserved before the script mounts it ---------- */
-html:not(.alb-ready) main::before{content:"";display:block;height:calc(100svh - var(--alb-hd,132px));min-height:520px;max-height:960px;background:#14100b url("3-6-alb-hero-glass.jpg") 50% 50%/cover no-repeat}
 
-@media (min-width:901px){
-  html:not(.alb-ready) main::before{height:calc(100svh - var(--alb-hd,204px))}
-}
+
+

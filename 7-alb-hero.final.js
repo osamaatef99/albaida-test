@@ -68,7 +68,6 @@
   function measure() {
     var hd = document.querySelector('.site-header');
     var bn = document.querySelector('.bottom-nav');
-    document.documentElement.style.setProperty('--alb-hd', (hd ? hd.offsetHeight : 64) + 'px');
     document.documentElement.style.setProperty('--alb-bn', (bn ? bn.offsetHeight : 0) + 'px');
   }
 
@@ -105,13 +104,15 @@
   }
 
   function init() {
-    if (document.querySelector('[data-alb-hero]')) return;
-    var main = document.getElementById('main') || document.querySelector('main');
-    if (!main) return;
-    var host = document.createElement('div');
-    host.innerHTML = markup();
-    el = host.firstChild;
-    main.insertBefore(el, main.firstChild);
+    el = document.querySelector('[data-alb-hero]');
+    if (!el) {
+      var main = document.getElementById('main') || document.querySelector('main');
+      if (!main) return;
+      var host = document.createElement('div');
+      host.innerHTML = markup();
+      el = host.firstChild;
+      main.insertBefore(el, main.firstChild);
+    }
     document.documentElement.classList.add('alb-ready');
     measure();
     pointerLight();
