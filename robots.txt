@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://osamaatef99.github.io/albaida-test/sitemap.xml
+Sitemap: https://albaida-test.pages.dev/sitemap.xml
