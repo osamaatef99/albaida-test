@@ -317,17 +317,17 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .to-top[hidden]{display:none}.to-top .ic{width:26px;height:26px}
 @media(max-width:760px){
  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
- .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:45;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(9px) saturate(115%);backdrop-filter:blur(9px) saturate(115%);border-top:1px solid rgba(255,255,255,.55);box-shadow:0 -8px 22px rgba(13,24,54,.10);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
- .bottom-nav a,.bottom-nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#4a5a76;font:inherit;font-size:.68rem;font-weight:700;text-decoration:none;padding:4px 2px;cursor:pointer}
- .bottom-nav .ic{width:24px;height:24px}
- .bottom-nav a[aria-current=page],.bottom-nav a.cur{color:#0d1836}.bottom-nav a.cur .ic{color:#1f9d55}
+ .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:45;background:linear-gradient(180deg,rgba(13,24,54,.20) 0%,rgba(13,24,54,.34) 100%);-webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px) saturate(125%);border-top:1px solid rgba(255,255,255,.18);box-shadow:none;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ .bottom-nav a,.bottom-nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#fff;font:inherit;font-size:.68rem;font-weight:700;text-decoration:none;padding:4px 2px;cursor:pointer;text-shadow:0 1px 3px rgba(6,12,24,.85),0 0 3px rgba(6,12,24,.7)}
+ .bottom-nav .ic{width:24px;height:24px;filter:drop-shadow(0 1px 2px rgba(6,12,24,.8))}
+ .bottom-nav a[aria-current=page],.bottom-nav a.cur{color:#0d1836}.bottom-nav a.cur .ic{color:#2bb673}
  .bn-count{position:absolute;top:0;inset-inline-end:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:#1f9d55;color:#fff;font-size:.65rem;display:grid;place-items:center;padding:0 4px}
  .bn-count[hidden]{display:none}
  .to-top{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
  .abc-fab{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
  .toast{bottom:84px}
 }
-[data-theme=dark] .bottom-nav{background:rgba(15,26,54,.80);border-top-color:rgba(255,255,255,.12)}[data-theme=dark] .bottom-nav a,[data-theme=dark] .bottom-nav button{color:#9db0d2}[data-theme=dark] .bottom-nav a.cur{color:#fff}
+[data-theme=dark] .bottom-nav{background:linear-gradient(180deg,rgba(6,12,24,.55) 0%,rgba(6,12,24,.70) 100%);border-top-color:rgba(255,255,255,.10)}[data-theme=dark] .bottom-nav a,[data-theme=dark] .bottom-nav button{color:#9db0d2}[data-theme=dark] .bottom-nav a.cur{color:#fff}
 
 .svc-pic{position:relative;display:block;aspect-ratio:16/11;overflow:hidden;background:#dbe8f6}
 .svc-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
@@ -823,9 +823,9 @@ html[dir=rtl] .pr-arr{transform:scaleX(-1)}
 .cc-disc.cc-photo::before,.cc-disc.cc-photo::after{display:none}
 .cc-disc.cc-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 2px #fffcf4}
 [data-theme=dark] .cc-disc.cc-photo{background:linear-gradient(180deg,#3a3325,#2c271c)!important}
-.bottom-nav a.cur{color:#1f9d55}
-.bottom-nav a.cur .ic{color:#1f9d55}
-.bottom-nav .bn-logo{width:26px;height:26px}
+.bottom-nav a.cur{color:#2bb673;text-shadow:0 1px 3px rgba(6,12,24,.85),0 0 3px rgba(6,12,24,.6)}
+.bottom-nav a.cur .ic{color:#2bb673}
+.bottom-nav .bn-logo{width:26px;height:26px;filter:drop-shadow(0 1px 2px rgba(6,12,24,.7))}
 /* v84 all-14 category circles: 7x2 grid, short names, soon tags */
 .hm-circles .cc-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 4px}
 .hm-circles .cc-full .cc{min-width:0}
@@ -843,3 +843,12 @@ a,button,input,select,summary,label,[role=button]{touch-action:manipulation}
 @keyframes ofrscroll-ltr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 html[dir=ltr] .ofr-track{animation-name:ofrscroll-ltr}
 @media(prefers-reduced-motion:reduce){html[dir=ltr] .ofr-track{animation:none}}
+
+/* TEMPORARY preview variant (?nav=clear): fully transparent bar, no blur, no border.
+   Remove this block together with nav-switch.js to go back to glass only. */
+.nav-clear .bottom-nav{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:0;box-shadow:none}
+.nav-clear .bottom-nav a,.nav-clear .bottom-nav button{color:#fff;text-shadow:0 1px 3px rgba(6,12,24,.9),0 0 4px rgba(6,12,24,.75),0 0 1px rgba(6,12,24,.9)}
+.nav-clear .bottom-nav .ic{filter:drop-shadow(0 1px 2px rgba(6,12,24,.85)) drop-shadow(0 0 3px rgba(6,12,24,.6))}
+.nav-clear .bottom-nav .bn-logo{filter:drop-shadow(0 1px 2px rgba(6,12,24,.75))}
+.nav-clear .bottom-nav a.cur{color:#2bb673}
+.nav-clear .bottom-nav a.cur .ic{color:#2bb673}
