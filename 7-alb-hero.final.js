@@ -19,8 +19,12 @@
   };
   var T = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0 ? EN : AR;
 
+  var IMG_W = '2-1-2-alb-hero.webp', IMG_SMW = '1-2-8-alb-hero-820.webp';
   function pic(cls, extra) {
-    return '<picture><source media="(max-width:900px)" srcset="' + IMG_SM + '">' +
+    return '<picture>' +
+      '<source type="image/webp" media="(max-width:900px)" srcset="' + IMG_SMW + '">' +
+      '<source type="image/webp" srcset="' + IMG_W + '">' +
+      '<source media="(max-width:900px)" srcset="' + IMG_SM + '">' +
       '<img class="alb-hero__layer ' + cls + '" src="' + IMG + '" alt="" ' + (extra || '') + '></picture>';
   }
   function leaf(side) {
