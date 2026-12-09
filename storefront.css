@@ -317,7 +317,7 @@ html[lang=en] .page-hero .wrap::after{content:"Illustrative image"}
 .to-top[hidden]{display:none}.to-top .ic{width:26px;height:26px}
 @media(max-width:760px){
  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
- .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:45;background:linear-gradient(180deg,rgba(13,24,54,.20) 0%,rgba(13,24,54,.34) 100%);-webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px) saturate(125%);border-top:1px solid rgba(255,255,255,.18);box-shadow:none;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:45;background:linear-gradient(180deg,rgba(13,24,54,.20) 0%,rgba(13,24,54,.46) 100%);-webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px) saturate(125%);border-top:1px solid rgba(255,255,255,.18);box-shadow:none;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
  .bottom-nav a,.bottom-nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#fff;font:inherit;font-size:.68rem;font-weight:700;text-decoration:none;padding:4px 2px;cursor:pointer;text-shadow:0 1px 3px rgba(6,12,24,.85),0 0 3px rgba(6,12,24,.7)}
  .bottom-nav .ic{width:24px;height:24px;filter:drop-shadow(0 1px 2px rgba(6,12,24,.8))}
  .bottom-nav a[aria-current=page],.bottom-nav a.cur{color:#0d1836}.bottom-nav a.cur .ic{color:#2bb673}
@@ -844,20 +844,13 @@ a,button,input,select,summary,label,[role=button]{touch-action:manipulation}
 html[dir=ltr] .ofr-track{animation-name:ofrscroll-ltr}
 @media(prefers-reduced-motion:reduce){html[dir=ltr] .ofr-track{animation:none}}
 
-/* TEMPORARY preview variant (?nav=clear): fully transparent bar, no blur, no border.
-   Remove this block together with nav-switch.js to go back to glass only. */
-.nav-clear .bottom-nav{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:0;box-shadow:none}
-.nav-clear .bottom-nav a,.nav-clear .bottom-nav button{color:#fff;text-shadow:0 1px 3px rgba(6,12,24,.9),0 0 4px rgba(6,12,24,.75),0 0 1px rgba(6,12,24,.9)}
-.nav-clear .bottom-nav .ic{filter:drop-shadow(0 1px 2px rgba(6,12,24,.85)) drop-shadow(0 0 3px rgba(6,12,24,.6))}
-.nav-clear .bottom-nav .bn-logo{filter:drop-shadow(0 1px 2px rgba(6,12,24,.75))}
-.nav-clear .bottom-nav a.cur{color:#2bb673}
-.nav-clear .bottom-nav a.cur .ic{color:#2bb673}
-
-/* TEMPORARY preview variant (?nav=glass2): deeper bottom stop, text flips to dark
-   over light sections. Remove with nav-switch.js. */
-.nav-glass2 .bottom-nav{background:linear-gradient(180deg,rgba(13,24,54,.20) 0%,rgba(13,24,54,.52) 100%)}
-.nav-glass2.nav-on-light .bottom-nav a,.nav-glass2.nav-on-light .bottom-nav button{color:#1b2740;text-shadow:0 1px 2px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.85)}
-.nav-glass2.nav-on-light .bottom-nav .ic{filter:drop-shadow(0 1px 2px rgba(255,255,255,.95))}
-.nav-glass2.nav-on-light .bottom-nav .bn-logo{filter:drop-shadow(0 1px 2px rgba(255,255,255,.85))}
-.nav-glass2.nav-on-light .bottom-nav a.cur{color:#178345}
-.nav-glass2.nav-on-light .bottom-nav a.cur .ic{color:#1f9d55}
+/* v94: final bottom bar = "fade" glass: navy veil 20% -> 46%, blur 12px, and the
+   labels/icons flip to dark automatically over light sections (nav-contrast.js).
+   Light theme only: in dark mode the veil is the darker .55/.70 navy and the
+   light labels stay. */
+html:not([data-theme=dark]).nav-on-light .bottom-nav a,
+html:not([data-theme=dark]).nav-on-light .bottom-nav button{color:#1b2740;text-shadow:0 1px 2px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.85)}
+html:not([data-theme=dark]).nav-on-light .bottom-nav .ic{filter:drop-shadow(0 1px 2px rgba(255,255,255,.95))}
+html:not([data-theme=dark]).nav-on-light .bottom-nav .bn-logo{filter:drop-shadow(0 1px 2px rgba(255,255,255,.85))}
+html:not([data-theme=dark]).nav-on-light .bottom-nav a.cur{color:#178345}
+html:not([data-theme=dark]).nav-on-light .bottom-nav a.cur .ic{color:#1f9d55}
