@@ -185,3 +185,10 @@
 
   .alb-hero__copy{opacity:1;transform:none;pointer-events:auto;transition:none}
 }
+
+/* ---------- first paint: the hero's space is reserved before the script mounts it ---------- */
+html:not(.alb-ready) main::before{content:"";display:block;height:calc(100svh - var(--alb-hd,132px));min-height:520px;max-height:960px}
+
+@media (min-width:901px){
+  html:not(.alb-ready) main::before{height:calc(100svh - var(--alb-hd,204px))}
+}
