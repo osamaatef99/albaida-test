@@ -187,7 +187,7 @@
 }
 
 /* ---------- first paint: the hero's space is reserved before the script mounts it ---------- */
-html:not(.alb-ready) main::before{content:"";display:block;height:calc(100svh - var(--alb-hd,132px));min-height:520px;max-height:960px}
+html:not(.alb-ready) main::before{content:"";display:block;height:calc(100svh - var(--alb-hd,132px));min-height:520px;max-height:960px;background:#14100b url("3-6-alb-hero-glass.jpg") 50% 50%/cover no-repeat}
 
 @media (min-width:901px){
   html:not(.alb-ready) main::before{height:calc(100svh - var(--alb-hd,204px))}
