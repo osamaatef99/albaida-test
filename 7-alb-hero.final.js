@@ -108,6 +108,7 @@
     host.innerHTML = markup();
     el = host.firstChild;
     main.insertBefore(el, main.firstChild);
+    document.documentElement.classList.add('alb-ready');
     measure();
     pointerLight();
     window.addEventListener('resize', measure, { passive: true });
