@@ -4,7 +4,7 @@
    scroll adds a class, one CSS transition plays, and every listener is removed. */
 (function () {
   'use strict';
-  var IMG = '2-alb-hero.jpg', IMG_SM = '8-alb-hero-820.jpg', GLASS = '6-alb-hero-glass.jpg', FG = '7-alb-hero-fg.jpg';
+  var IMG = '1-2-alb-hero.jpg', IMG_SM = '2-8-alb-hero-820.jpg', GLASS = '3-6-alb-hero-glass.jpg', FG = '4-7-alb-hero-fg.jpg';
   var AR = {
     l1: 'صيدلية البيداء', l2: 'أقرب مما تتوقع',
     p: 'فروع بمواعيد محدّثة، كتالوج بأسعار واضحة، وطلب على واتساب من غير مكالمة.',
@@ -49,10 +49,8 @@
         '<div class="alb-hero__scrim"></div>' +
         '<div class="wrap alb-hero__copy">' +
           '<h1><span>' + T.l1 + '</span> <span>' + T.l2 + '</span></h1>' +
-          '<p>' + T.p + '</p>' +
           '<div class="alb-hero__cta">' +
             '<a class="alb-btn" href="' + T.ctaHref + '">' + T.cta + '</a>' +
-            '<a class="alb-link" href="' + T.linkHref + '">' + T.link + ' \u2190</a>' +
           '</div>' +
         '</div>' +
       '</div></section>';
