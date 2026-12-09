@@ -19,7 +19,7 @@ a{color:var(--link)}a:hover{color:var(--p)}
 .logo-text{display:flex;flex-direction:column;line-height:1.2}.logo-text small{color:var(--muted);font-size:12px}
 .tools-row{display:flex;gap:6px;align-items:center}
 .menu-btn,.icon-btn{background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;display:grid;place-items:center;color:var(--ink);cursor:pointer;position:relative}
-.cart-btn .count{position:absolute;inset-block-start:-6px;inset-inline-end:-6px;background:var(--p);color:#061d30}
+.cart-btn .count{position:absolute;inset-block-start:-6px;inset-inline-end:0;background:var(--p);color:#061d30}
 .icon-btn[aria-pressed=true]{background:var(--alt)}
 .nav{display:none;position:absolute;inset-inline:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px 16px;box-shadow:var(--sh)}
 .nav.open{display:block}.nav ul{list-style:none;margin:0;padding:0}
