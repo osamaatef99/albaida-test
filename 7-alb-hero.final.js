@@ -1,7 +1,9 @@
-/* Al-Baida hero: builds the walk-in scene at the top of <main>, then drives it from scroll. */
+/* Al-Baida hero: builds the walk-in scene at the top of <main>, then drives it from scroll.
+   Perf: transform/opacity only, no filters or backdrop-filter at runtime, no layout reads
+   inside the scroll handler (geometry is measured on load and on resize). */
 (function () {
   'use strict';
-  var IMG = '2-alb-hero.jpg', IMG_SM = '3-alb-hero-sm.jpg';
+  var IMG = '2-alb-hero.jpg', IMG_SM = '8-alb-hero-820.jpg', GLASS = '6-alb-hero-glass.jpg', FG = '7-alb-hero-fg.jpg';
   var AR = {
     l1: 'صيدلية البيداء', l2: 'أقرب مما تتوقع',
     p: 'فروع بمواعيد محدّثة، كتالوج بأسعار واضحة، وطلب على واتساب من غير مكالمة.',
@@ -18,6 +20,12 @@
     return '<picture><source media="(max-width:900px)" srcset="' + IMG_SM + '">' +
       '<img class="alb-hero__layer ' + cls + '" src="' + IMG + '" alt="" ' + (extra || '') + '></picture>';
   }
+  function leaf(side) {
+    return '<div class="alb-hero__leaf alb-hero__leaf--' + side + '">' +
+      '<img class="alb-hero__glass" src="' + GLASS + '" alt="" aria-hidden="true" decoding="async">' +
+      '<span class="alb-hero__sheen"></span><span class="alb-hero__handle"></span>' +
+      '<img class="alb-hero__mark" src="logo-mark.png" alt="" aria-hidden="true"></div>';
+  }
 
   function markup() {
     return '<section class="alb-hero" data-alb-hero>' +
@@ -25,14 +33,10 @@
         '<div class="alb-hero__scene">' +
           pic('alb-hero__layer--far', 'fetchpriority="high" decoding="async"') +
           pic('alb-hero__layer--near', 'decoding="async"') +
-          pic('alb-hero__layer--fg', 'aria-hidden="true" decoding="async"') +
-          '<div class="alb-hero__grade"></div><div class="alb-hero__light"></div>' +
-          '<div class="alb-hero__grain"></div><div class="alb-hero__vig"></div>' +
+          '<img class="alb-hero__layer alb-hero__layer--fg" src="' + FG + '" alt="" aria-hidden="true" decoding="async">' +
+          '<div class="alb-hero__grade"></div><div class="alb-hero__light"></div><div class="alb-hero__vig"></div>' +
         '</div>' +
-        '<div class="alb-hero__door" aria-hidden="true">' +
-          '<div class="alb-hero__leaf alb-hero__leaf--l"><span class="alb-hero__sheen"></span><span class="alb-hero__handle"></span><img class="alb-hero__mark" src="logo-mark.png" alt=""></div>' +
-          '<div class="alb-hero__leaf alb-hero__leaf--r"><span class="alb-hero__sheen"></span><span class="alb-hero__handle"></span><img class="alb-hero__mark" src="logo-mark.png" alt=""></div>' +
-        '</div>' +
+        '<div class="alb-hero__door" aria-hidden="true">' + leaf('l') + leaf('r') + '</div>' +
         '<div class="alb-hero__jamb"></div>' +
         '<div class="alb-hero__scrim"></div>' +
         '<div class="wrap alb-hero__copy">' +
@@ -47,37 +51,48 @@
       '</div></section>';
   }
 
-  var el = null, stage = null, copy = null, liftK = 0, target = 0, cur = 0, ticking = false, rafId = 0;
-  var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var el = null, stage = null, copy = null, reduced = null;
+  var geo = { top: 0, travel: 1, liftK: 0, lastLift: -1 };
+  var target = 0, cur = 0, ticking = false, rafId = 0;
 
-  function headerH() {
-    var hd = document.querySelector('.site-header');
-    var h = hd ? hd.offsetHeight : 64;
-    document.documentElement.style.setProperty('--alb-hd', h + 'px');
-  }
+  if (window.matchMedia) reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* geometry is read once here (not in the scroll handler) */
   function measure() {
-    headerH();
-    if (!copy || window.innerWidth <= 900) { liftK = 0; el.style.setProperty('--alb-lift', '0px'); return; }
+    var hd = document.querySelector('.site-header');
+    var bn = document.querySelector('.bottom-nav');
+    var hdH = hd ? hd.offsetHeight : 64;
+    var bnH = bn ? bn.offsetHeight : 0;
+    document.documentElement.style.setProperty('--alb-hd', hdH + 'px');
+    document.documentElement.style.setProperty('--alb-bn', bnH + 'px');
+    var r = el.getBoundingClientRect();
+    geo.top = r.top + (window.pageYOffset || 0);
+    geo.travel = Math.max(1, el.offsetHeight - stage.offsetHeight);
     var pad = parseFloat(getComputedStyle(copy).paddingBottom) || 0;
-    var hd = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--alb-hd')) || 0;
-    liftK = Math.max(0, hd - pad + 16);
+    /* while the header is on screen the sticky stage starts below the fold, so lift the copy
+       by exactly that much: the button stays visible from the first moment. */
+    geo.liftK = Math.max(0, hdH - pad + bnH + 16);
+    geo.lastLift = -1;
+    applyLift();
   }
-  /* the site header pushes the sticky stage below the fold, so lift the copy by exactly that
-     much while the header is on screen: the button stays visible from the first moment. */
+
   function applyLift() {
     if (reduced && reduced.matches) return;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var l = liftK - y;
+    var l = geo.liftK - y;
     if (l < 0) l = 0;
+    if (Math.abs(l - geo.lastLift) < 0.5) return;
+    geo.lastLift = l;
     el.style.setProperty('--alb-lift', l.toFixed(1) + 'px');
   }
-  function span() { return Math.max(1, el.offsetHeight - stage.offsetHeight); }
+
   function read() {
-    var r = el.getBoundingClientRect();
-    var t = -r.top / span();
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var t = (y - geo.top) / geo.travel;
     target = t < 0 ? 0 : (t > 1 ? 1 : t);
     applyLift();
   }
+
   function paint() {
     var d = target - cur;
     cur += d * 0.085;
@@ -86,11 +101,13 @@
     rafId = (cur !== target) ? requestAnimationFrame(paint) : 0;
     ticking = false;
   }
+
   function onScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () { read(); if (!rafId) rafId = requestAnimationFrame(paint); });
   }
+
   function pointerLight() {
     var cta = el.querySelector('.alb-hero__cta');
     if (!cta) return;
@@ -115,7 +132,8 @@
     copy = el.querySelector('.alb-hero__copy');
     measure();
     pointerLight();
-    window.addEventListener('resize', function () { measure(); read(); }, { passive: true });
+    window.addEventListener('resize', measure, { passive: true });
+    window.addEventListener('orientationchange', measure, { passive: true });
     if (reduced && reduced.matches) { el.style.setProperty('--alb-p', '0'); return; }
     window.addEventListener('scroll', onScroll, { passive: true });
     read(); cur = target; el.style.setProperty('--alb-p', cur.toFixed(4));
