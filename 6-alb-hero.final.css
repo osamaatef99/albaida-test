@@ -21,7 +21,7 @@
 
 .alb-hero__light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(56% 44% at 50% 42%,rgba(255,250,240,.18),rgba(255,250,240,0) 62%),radial-gradient(80% 60% at 50% 0%,rgba(24,16,10,.22),rgba(24,16,10,0) 58%)}
 
-.alb-hero__vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 190px 46px rgba(14,9,5,.5)}
+.alb-hero__vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 190px 46px rgba(14,9,5,.34)}
 
 .alb-hero__scrim{position:absolute;inset:0;pointer-events:none;transition:opacity 520ms ease-out;background:linear-gradient(to top,rgba(14,10,7,.94) 0%,rgba(14,10,7,.82) 30%,rgba(14,10,7,.30) 60%,rgba(14,10,7,.40) 100%),linear-gradient(to left,rgba(14,10,7,.52) 0%,rgba(14,10,7,.20) 34%,rgba(14,10,7,0) 58%)}
 
@@ -31,7 +31,7 @@
 
 .alb-hero__leaf{position:absolute;top:0;bottom:0;width:50.3%;overflow:hidden;background:linear-gradient(150deg,rgba(255,244,226,.16) 0%,rgba(214,196,168,.07) 42%,rgba(255,248,236,.13) 100%);will-change:transform;transition:transform 500ms cubic-bezier(.2,.85,.25,1)}
 
-.alb-hero__glass{position:absolute;top:0;height:100%;width:200%;object-fit:cover;object-position:50% 50%;opacity:.88;pointer-events:none}
+.alb-hero__glass{position:absolute;top:0;height:100%;width:200%;object-fit:cover;object-position:50% 50%;opacity:.84;pointer-events:none}
 
 .alb-hero__leaf--l .alb-hero__glass{left:0}
 
@@ -76,7 +76,7 @@
 @keyframes alb-sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
 
 /* the small "pull" plate beside the handle, same material, quieter */
-.alb-hero__pull{position:absolute;z-index:3;top:50%;margin-top:50px;left:36px;padding:4px 9px;border-radius:5px;background:linear-gradient(168deg,#14402c 0%,#0a231a 100%);border:1px solid rgba(31,157,85,.6);box-shadow:0 4px 10px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.18) inset;color:#ddf2e6;font-family:'Cairo Hero','Segoe UI',Tahoma,sans-serif;font-weight:900;font-size:clamp(9px,.75vw,11px);line-height:1;letter-spacing:.02em;white-space:nowrap;opacity:.95;pointer-events:none}
+.alb-hero__pull{position:absolute;z-index:3;top:50%;margin-top:50px;left:36px;padding:4px 9px;border-radius:5px;background:linear-gradient(168deg,#14402c 0%,#0a231a 100%);border:1px solid rgba(31,157,85,.6);box-shadow:0 4px 10px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.18) inset;color:#ddf2e6;font-family:'Cairo Hero','Segoe UI',Tahoma,sans-serif;font-weight:900;font-size:clamp(9px,.75vw,11px);line-height:1;letter-spacing:.02em;white-space:nowrap;opacity:.95;pointer-events:none;transition:opacity 320ms ease-out}
 
 
 .alb-hero__jamb{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 12px rgba(30,25,19,.95),inset 0 0 110px rgba(10,7,4,.85);opacity:1;transition:opacity 500ms ease-out}
@@ -102,6 +102,8 @@
 
 .alb-hero--open .alb-hero__sign{opacity:0}
 
+.alb-hero--open .alb-hero__pull{opacity:0}
+
 .alb-hero__scrim{z-index:3}
 
 .alb-hero__copy{z-index:4}
@@ -117,9 +119,9 @@
 
 .alb-hero__cta{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,2vh,20px)}
 
-.alb-btn{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:12px 28px;border-radius:999px;background:#1a73c0;color:#fff!important;font-weight:700;font-size:16px;text-decoration:none;overflow:hidden;isolation:isolate;box-shadow:0 10px 30px rgba(6,26,54,.45);transition:transform .25s ease,background .25s ease}
+.alb-btn{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:12px 28px;border-radius:999px;background:linear-gradient(168deg,#25b366,#1f9d55 52%,#178345);color:#fff!important;font-weight:700;font-size:16px;text-decoration:none;overflow:hidden;isolation:isolate;box-shadow:0 10px 30px rgba(10,60,32,.42),0 1px 0 rgba(255,255,255,.22) inset;transition:transform .25s ease,filter .25s ease}
 
-.alb-btn:hover{background:#1667ad;transform:translateY(-1px)}
+.alb-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
 
 .alb-btn::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s ease;background:radial-gradient(140px 140px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.32),rgba(255,255,255,0) 72%)}
 
