@@ -47,7 +47,7 @@
       '</div></section>';
   }
 
-  var el = null, stage = null, target = 0, cur = 0, ticking = false, rafId = 0;
+  var el = null, stage = null, copy = null, liftK = 0, target = 0, cur = 0, ticking = false, rafId = 0;
   var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
   function headerH() {
@@ -55,11 +55,28 @@
     var h = hd ? hd.offsetHeight : 64;
     document.documentElement.style.setProperty('--alb-hd', h + 'px');
   }
+  function measure() {
+    headerH();
+    if (!copy || window.innerWidth <= 900) { liftK = 0; el.style.setProperty('--alb-lift', '0px'); return; }
+    var pad = parseFloat(getComputedStyle(copy).paddingBottom) || 0;
+    var hd = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--alb-hd')) || 0;
+    liftK = Math.max(0, hd - pad + 16);
+  }
+  /* the site header pushes the sticky stage below the fold, so lift the copy by exactly that
+     much while the header is on screen: the button stays visible from the first moment. */
+  function applyLift() {
+    if (reduced && reduced.matches) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var l = liftK - y;
+    if (l < 0) l = 0;
+    el.style.setProperty('--alb-lift', l.toFixed(1) + 'px');
+  }
   function span() { return Math.max(1, el.offsetHeight - stage.offsetHeight); }
   function read() {
     var r = el.getBoundingClientRect();
     var t = -r.top / span();
     target = t < 0 ? 0 : (t > 1 ? 1 : t);
+    applyLift();
   }
   function paint() {
     var d = target - cur;
@@ -95,9 +112,10 @@
     el = host.firstChild;
     main.insertBefore(el, main.firstChild);
     stage = el.querySelector('.alb-hero__stage');
-    headerH();
+    copy = el.querySelector('.alb-hero__copy');
+    measure();
     pointerLight();
-    window.addEventListener('resize', function () { headerH(); read(); }, { passive: true });
+    window.addEventListener('resize', function () { measure(); read(); }, { passive: true });
     if (reduced && reduced.matches) { el.style.setProperty('--alb-p', '0'); return; }
     window.addEventListener('scroll', onScroll, { passive: true });
     read(); cur = target; el.style.setProperty('--alb-p', cur.toFixed(4));
