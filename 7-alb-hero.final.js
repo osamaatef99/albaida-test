@@ -118,7 +118,7 @@
     window.addEventListener('wheel', open, { passive: true });
     window.addEventListener('touchmove', open, { passive: true });
     el.addEventListener('pointerdown', open, { passive: true });
-    fallback = setTimeout(open, 1400);
+    fallback = setTimeout(open, 3000);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
