@@ -189,3 +189,12 @@
 .rx-chip{background:rgba(255,255,255,.62)!important;border-color:rgba(13,24,54,.14)!important}
 .rx-page main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 @media(max-width:720px){.rx-hero{padding-top:100px!important}}
+
+/* v108: kill any chip behind nav labels (max specificity) */
+.bottom-nav a>span,.bottom-nav button>span,.bottom-nav a span,.bottom-nav a::before,.bottom-nav a::after,
+.bottom-nav button::before,.bottom-nav button::after{background:transparent!important;background-image:none!important;
+ box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;color:#fff!important}
+.bottom-nav a,.bottom-nav button{background:transparent!important;border:0!important;box-shadow:none!important}
+.bottom-nav{background:linear-gradient(180deg,rgba(13,24,54,.18) 0%,rgba(13,24,54,.26) 100%)!important;
+ -webkit-backdrop-filter:blur(15px) saturate(135%);backdrop-filter:blur(15px) saturate(135%);
+ border-top:1px solid rgba(255,255,255,.30)!important;box-shadow:0 -8px 22px rgba(6,18,36,.12)!important}
