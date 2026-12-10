@@ -441,3 +441,75 @@ html[dir=ltr] .ps-tk{animation-name:psmoveL}
 .promo-strip:hover .ps-tk{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.ps-tk{animation:none!important}}
 @media(max-width:760px){.promo-strip .ps-in{height:32px}.ps-half{gap:8px;padding-inline-end:8px}}
+
+/* ==== stage1 polish: top strip (same look as the rest of the site) ==== */
+.promo-strip{background:linear-gradient(90deg,#0d1836 0%,#0f4576 58%,#14793f 100%);color:#fff;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.12)}
+.promo-strip .ps-i{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;color:#fff;font-size:.78rem;font-weight:700}
+.promo-strip .ic{width:15px;height:15px;flex:none;color:#bfe3ff}
+.promo-strip .ps-dot{flex:none;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.45)}
+.promo-strip a{color:#fff;text-decoration:none;font-weight:800}
+@media(max-width:760px){.promo-strip .ps-i{font-size:.72rem}.promo-strip .ps-opt{display:none}}
+
+/* ==== stage1 polish: offer rails - desktop arrows, even cards, full names ==== */
+.ofc-rw{position:relative}
+.ofc-ar{position:absolute;top:91px;transform:translateY(-50%);z-index:4;width:38px;height:38px;border-radius:50%;
+ border:1px solid rgba(13,24,54,.10);background:#fff;color:#0d1836;box-shadow:0 6px 18px rgba(9,24,44,.18);
+ display:none;place-items:center;cursor:pointer;padding:0}
+.ofc-ar[hidden]{display:none!important}
+.ofc-ar--prev{inset-inline-start:-7px}
+.ofc-ar--next{inset-inline-end:-7px}
+.ofc-ar:hover{background:#f2f7fd}
+.ofc-ar:focus-visible{outline:2px solid #14532d;outline-offset:2px}
+@media(min-width:900px){.ofc-ar.on{display:grid}}
+.ofc-rail{align-items:stretch}
+.ofc-in{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:2.9em}
+
+/* ==== stage1 polish: mobile ==== */
+@media(max-width:430px){
+ .ofc-strip{gap:6px;padding-inline:2px}
+ .ofc-c{width:calc((100% - 36px)/7)}
+ .ofc-ic{width:46px;height:46px}
+ .ofc-ic svg{width:24px;height:24px}
+ .ofc-cl{font-size:.58rem;line-height:1.3}
+}
+@media(max-width:600px){
+ .ofc-promo{flex-wrap:wrap;gap:10px;padding:14px;border-radius:18px}
+ .ofc-ptx{flex:1 1 calc(100% - 56px)}
+ .ofc-ptx b{font-size:.84rem;line-height:1.6}
+ .ofc-ptx span{font-size:.72rem;line-height:1.5}
+ .ofc-ptx [dir=ltr]{white-space:nowrap;display:inline-block}
+ .ofc-pwa{flex:1 1 100%;justify-content:center}
+}
+
+/* ==== stage2: offer cards = the site's own product card (.card.product) ==== */
+.ofc-rail .card.product{flex:none;width:min(46%,216px);scroll-snap-align:start;display:flex;flex-direction:column;
+ background:#fff;border:0;border-radius:15px;padding:12px;box-shadow:0 8px 22px rgba(18,48,107,.09);
+ transition:transform .2s,box-shadow .2s}
+.ofc-rail .card.product:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(18,48,107,.13)}
+.ofc-rail .card.product .p-img{position:relative;display:grid;place-items:center;height:158px;border-radius:10px;background:#fff;overflow:hidden}
+.ofc-rail .card.product .p-img .cimg{width:134px;height:134px;border-radius:0;background-color:transparent}
+.ofc-rail .card.product .p-img .ofr-poster{max-width:100%;max-height:150px;width:auto;height:auto;object-fit:contain;border-radius:10px}
+.ofc-rail .card.product h3{font-size:.88rem!important;line-height:1.5!important;margin-block:10px!important;min-height:2.9em;
+ color:#12306b;font-weight:800;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.ofc-rail .card.product .p-price{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.ofc-rail .card.product .p-price .price{margin:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.ofc-rail .card.product .p-price .price strong{font-size:1.16rem;color:#12306b;font-weight:800}
+.ofc-rail .card.product .p-price .price small{font-size:.72rem;color:#7b8aa1;font-weight:400}
+.ofc-rail .card.product .p-price del{color:#8a97a8;font-weight:400;font-size:.8rem}
+.ofc-rail .card.product .buy-row{display:flex;gap:8px;align-items:center;justify-content:space-between;
+ margin-top:8px;padding-top:8px;border-top:1px solid rgba(13,24,54,.07)}
+.ofr-lbl{flex:1;min-width:0;font-size:.76rem;font-weight:800;color:#12306b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ofc-rail .card.product .btn-add-ic{width:38px;height:38px;border-radius:50%;border:1.5px solid #12306b;background:#fff;
+ color:#12306b;display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.ofc-rail .card.product .btn-add-ic:hover{background:#12306b;color:#fff}
+.ofr-off{position:absolute;top:8px;inset-inline-start:8px;z-index:2;background:#dcf0e4;color:#14532d;
+ font-size:.66rem;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.ofr-sm{position:absolute;top:8px;inset-inline-end:8px;z-index:2;background:#f3ecd9;color:#6b5d2e;
+ font-size:.62rem;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.ofr-note{margin:0 0 6px;font-size:.72rem;font-weight:700;color:#14532d;background:#eef7f1;border-radius:8px;padding:5px 8px}
+@media(max-width:760px){
+ .ofc-rail .card.product{width:min(47%,206px);padding:10px}
+ .ofc-rail .card.product .p-img{height:150px}
+ .ofc-rail .card.product h3{font-size:.8rem!important;min-height:2.8em}
+ .ofc-rail .card.product .p-price .price strong{font-size:1.06rem}
+}
