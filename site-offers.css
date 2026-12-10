@@ -417,3 +417,13 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 .ci-805817332587{background-image:url("cat/s/9-sprite-09.webp");background-size:1210.0px 302.5px;background-position:-756.25px -0.0px}
 .ci-91b3aeb99c40{background-image:url("cat/s/9-sprite-09.webp");background-size:1210.0px 302.5px;background-position:-0.0px -151.25px}
 .ci-fbbe04f2c7e0{background-image:url("cat/s/9-sprite-09.webp");background-size:1210.0px 302.5px;background-position:-151.25px -0.0px}
+
+/* unified bottom tab: light fume base, dark navy labels (navy fume ratio untouched) */
+.bottom-nav{background:linear-gradient(180deg,rgba(13,24,54,.15) 0%,rgba(13,24,54,.21) 100%),
+ linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.95) 100%)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(140%)!important;backdrop-filter:blur(26px) saturate(140%)!important}
+.bottom-nav a,.bottom-nav button,.bottom-nav a span,.bottom-nav button span{color:#0d1836!important;text-shadow:0 1px 0 rgba(255,255,255,.75)!important;background:none!important;box-shadow:none!important}
+.bottom-nav a .ic,.bottom-nav button .ic{color:#0d1836!important;filter:none!important}
+.bottom-nav a.cur,.bottom-nav a[aria-current=page],.bottom-nav a.cur span,.bottom-nav button.cur span{color:#0f6b3c!important}
+.bottom-nav a.cur .ic,.bottom-nav a[aria-current=page] .ic,.bottom-nav button.cur .ic{color:#1f9d55!important}
+.bottom-nav .bn-count{background:#1f9d55!important;color:#fff!important}
