@@ -145,3 +145,29 @@
 @media(prefers-reduced-motion:reduce){
  .rx-track line,.rx-dot,.rx-cyc-i,.rx-js .rx-step.rx-in,.rx-step.rx-in .rx-art svg,.rx-step.rx-in .rx-num{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
 }
+/* hero: animated prescription sheet behind the headline */
+.rx-copy{position:relative;isolation:isolate}
+.rx-copy>*{position:relative;z-index:1}
+.rx-sheet{position:absolute;inset-inline-start:-26px;top:-30px;width:420px;max-width:74%;height:auto;z-index:0;
+ opacity:.10;pointer-events:none;transform:rotate(-7deg);transform-origin:60% 45%}
+.rx-sheet rect{fill:#fff;stroke:var(--navy);stroke-width:2;opacity:.5}
+.rx-l,.rx-sig{fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;
+ animation:rxwrite 13s cubic-bezier(.22,.8,.24,1) infinite}
+.rx-sheet path:nth-of-type(2){animation-delay:.45s}
+.rx-sheet path:nth-of-type(3){animation-delay:.9s}
+.rx-sheet path:nth-of-type(4){animation-delay:1.35s}
+.rx-sheet path:nth-of-type(5){animation-delay:1.8s}
+.rx-sheet path:nth-of-type(6){animation-delay:2.25s}
+.rx-sheet path:nth-of-type(7){animation-delay:2.6s}
+.rx-sheet .rx-sig{animation-delay:3.15s;stroke-width:3.4}
+.rx-sheet-g{animation:rxglide 13s cubic-bezier(.22,.8,.24,1) infinite}
+@keyframes rxwrite{0%,3%{stroke-dashoffset:320}17%,88%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:320}}
+@keyframes rxglide{0%,52%{transform:translateY(0)}62%,100%{transform:translateY(-10px)}}
+@media(max-width:900px){
+ .rx-sheet{width:300px;max-width:90%;top:-14px;inset-inline-start:-16px;opacity:.085}
+ .rx-sheet path:nth-of-type(n+4){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .rx-sheet,.rx-sheet-g,.rx-l,.rx-sig{animation:none!important}
+ .rx-l,.rx-sig{stroke-dashoffset:0!important}
+}
