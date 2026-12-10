@@ -552,10 +552,19 @@ body.br-page .br-two-l .micro{color:#a07b3c}
  -webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);
  border:1px solid rgba(255,255,255,.62)!important;
  box-shadow:0 10px 26px rgba(9,24,44,.10),inset 0 1px 0 rgba(255,255,255,.55)!important}
-.hm-services .svc h3,.hm-services .svc b,.hm-services .svc strong{color:#0b1e38!important;font-weight:900!important;text-shadow:0 1px 0 rgba(255,255,255,.45)}
-.hm-services .svc p,.hm-services .svc span{color:#16324f!important;font-weight:700!important;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.hm-services .svc h3,.hm-services .svc b,.hm-services .svc strong{color:#0b1e38!important;text-shadow:0 1px 0 rgba(255,255,255,.45);overflow-wrap:anywhere}
+.hm-services .svc p,.hm-services .svc span{color:#16324f!important;font-weight:700!important;text-shadow:0 1px 0 rgba(255,255,255,.35);overflow-wrap:anywhere}
 .hm-pills .info-pills a{background:linear-gradient(180deg,rgba(13,24,54,.10) 0%,rgba(13,24,54,.16) 100%)!important;
  -webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);
  border:1px solid rgba(255,255,255,.62)!important;
  box-shadow:0 8px 20px rgba(9,24,44,.09),inset 0 1px 0 rgba(255,255,255,.5)!important;
  color:#0b1e38!important;font-weight:900!important;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+
+/* v108: kill any chip behind nav labels (max specificity) */
+.bottom-nav a>span,.bottom-nav button>span,.bottom-nav a span,.bottom-nav a::before,.bottom-nav a::after,
+.bottom-nav button::before,.bottom-nav button::after{background:transparent!important;background-image:none!important;
+ box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;color:#fff!important}
+.bottom-nav a,.bottom-nav button{background:transparent!important;border:0!important;box-shadow:none!important}
+.bottom-nav{background:linear-gradient(180deg,rgba(13,24,54,.18) 0%,rgba(13,24,54,.26) 100%)!important;
+ -webkit-backdrop-filter:blur(15px) saturate(135%);backdrop-filter:blur(15px) saturate(135%);
+ border-top:1px solid rgba(255,255,255,.30)!important;box-shadow:0 -8px 22px rgba(6,18,36,.12)!important}
