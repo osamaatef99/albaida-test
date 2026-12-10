@@ -640,3 +640,49 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 @media(max-width:760px){
   .alb-hero__copy{padding-bottom:calc(var(--alb-bn,54px) + 64px)}
 }
+
+/* takeover-dep2: departments row in the al-dawaa shape (photo inside the circle, one-line name,
+   swipe on mobile, arrow buttons on desktop). Nothing is removed: all 10 items stay. */
+.hm-circles .cc-grid{display:flex!important;flex-wrap:nowrap!important;gap:12px!important;
+  overflow-x:auto!important;overflow-y:hidden;padding:6px 2px 14px!important;
+  scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.hm-circles .cc-grid::-webkit-scrollbar{display:none}
+.hm-circles .cc{flex:0 0 auto!important;width:96px!important;min-width:0!important;scroll-snap-align:start;
+  display:block!important;text-align:center;text-decoration:none}
+.hm-circles .cc-disc,.hm-circles .cc-disc.cc-photo{width:96px!important;height:96px!important;max-width:none!important;
+  padding:0!important;margin:0 auto!important;border:0!important;aspect-ratio:auto!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.95))!important;
+  box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 20px rgba(9,24,44,.09)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%)}
+.hm-circles .cc-disc.cc-photo::before,.hm-circles .cc-disc.cc-photo::after{display:none!important}
+.hm-circles .cc-disc img{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%!important;
+  box-shadow:none!important;transform:none!important;position:static!important;display:block}
+.hm-circles .cc-name{font-size:15px!important;line-height:1.35!important;font-weight:800!important;color:#0d1836!important;
+  white-space:nowrap!important;max-width:none!important;margin-top:9px!important;display:block;text-align:center;overflow:visible}
+.hm-circles .cc-tag{margin-top:3px!important}
+@media(min-width:900px){
+  .hm-circles .cc{width:120px!important}
+  .hm-circles .cc-disc,.hm-circles .cc-disc.cc-photo{width:120px!important;height:120px!important}
+  .hm-circles .cc-grid{width:calc(100% + 24px);margin-inline:-12px;padding-inline:0;
+    -webkit-mask-image:none;mask-image:none}
+}
+.hm-circles .wrap{position:relative}
+.hm-arr{position:absolute;top:calc(50% - 30px);z-index:4;width:40px;height:40px;border-radius:50%;border:0;
+  background:#fff;color:#0d1836;box-shadow:0 6px 18px rgba(9,24,44,.2);display:none;place-items:center;cursor:pointer;padding:0}
+.hm-arr[hidden]{display:none!important}
+.hm-arr--prev{inset-inline-start:-4px}
+.hm-arr--next{inset-inline-end:-4px}
+@media(min-width:900px){.hm-arr.on{display:grid}}
+
+/* takeover-tk1: top strip becomes a smooth one-line ticker (RTL-aware, pauses for reduced motion) */
+.promo-strip .ps-in{display:block!important;overflow:hidden!important;height:34px}
+.ps-tk{display:flex;width:max-content;will-change:transform;animation:psmove 40s linear infinite}
+.ps-half{display:flex;align-items:center;gap:10px;padding-inline-end:10px;flex:none}
+html[dir=ltr] .ps-tk{animation-name:psmoveL}
+@keyframes psmove{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes psmoveL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.promo-strip:hover .ps-tk{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ps-tk{animation:none!important}}
+@media(max-width:760px){.promo-strip .ps-in{height:32px}.ps-half{gap:8px;padding-inline-end:8px}}
