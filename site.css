@@ -465,3 +465,68 @@ html[dir=ltr] .ps-tk{animation-name:psmoveL}
 .promo-strip:hover .ps-tk{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.ps-tk{animation:none!important}}
 @media(max-width:760px){.promo-strip .ps-in{height:32px}.ps-half{gap:8px;padding-inline-end:8px}}
+
+/* br hero: the dark backdrop was lost — the light hero text sat on the beige page */
+body.br-page .br-top{background:linear-gradient(180deg,#0b1226 0%,#0d1836 55%,#123a2c 135%)}
+body.br-page .br-top h1{color:#fff}
+body.br-page .br-top .crumbs,body.br-page .br-top .crumbs a,body.br-page .br-top .crumbs span{color:#c3d5e8}
+body.br-page .br-top .br-shop-head b{color:#fff}
+body.br-page .br-top .br-shop-head span{color:#9db4cc}
+body.br-page .br-top .br-pane{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.30);color:#eaf2ff}
+body.br-page .br-top .br-pane b{color:#fff}
+body.br-page .br-top .br-pane .bc-ic{color:#7fd3a5}
+body.br-page .br-top .br-pane:hover{background:rgba(255,255,255,.18)}
+
+/* ==== branches page: unify with the site's cards, spacing and type ==== */
+/* kept: white alternation from the site */
+body.br-page .br-sec{padding-block:44px}
+body.br-page .br-sec .sec-head{margin:0 0 8px}
+body.br-page .br-sec .sec-head h2{font-size:clamp(1.25rem,2.1vw,1.6rem);color:#12306b;margin:0 0 4px;line-height:1.25}
+body.br-page .br-sec .sec-head .micro{color:#1f9d55;font-size:.78rem;letter-spacing:.04em}
+body.br-page .br-lead{color:#5b6b85;font-size:.92rem;line-height:1.7;margin:0 0 16px;max-width:58ch}
+body.br-page #branchGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+body.br-page .br3{background:#fff;border:1px solid #e8ecf4;border-radius:15px;box-shadow:0 8px 22px rgba(18,48,107,.09);padding:18px;display:flex;flex-direction:column;gap:14px}
+body.br-page .br3-top{display:flex;align-items:center;gap:10px;border:0;padding:0;margin:0}
+body.br-page .br3-num{width:26px;height:26px;flex:none;border-radius:50%;background:#eef4ff;color:#12306b;font-weight:900;font-size:.78rem;display:grid;place-items:center}
+body.br-page .br3-id{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+body.br-page .br3-name{font-size:1.05rem;color:#12306b;margin:0;line-height:1.3}
+body.br-page .br3-addr{font-size:.88rem;color:#5b6b85;display:flex;gap:6px;align-items:flex-start;margin:0 0 10px;line-height:1.6}
+body.br-page .br3-addr .ic{flex:none;margin-top:2px;color:#1f9d55}
+body.br-page .br3-facts{display:grid;gap:0;margin:0;padding:0}
+body.br-page .br3-facts>div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.85rem;border-top:1px solid #eef2f8;padding:9px 0 0;margin:0 0 9px}
+body.br-page .br3-facts dt{color:#8494ab;font-size:.78rem;font-weight:700}
+body.br-page .br3-facts dd{margin:0;color:#12306b;display:flex;gap:6px;align-items:center;font-weight:700}
+body.br-page .br3-act{display:flex;gap:8px;margin-top:auto}
+body.br-page .br3-act .btn{flex:1;justify-content:center;font-size:.84rem;padding:9px 10px;border-radius:11px}
+body.br-page .br-table-wrap{background:#fff;border:1px solid #e8ecf4;border-radius:15px;box-shadow:0 8px 22px rgba(18,48,107,.09);overflow:hidden}
+body.br-page .br-table{width:100%;border-collapse:collapse;font-size:.88rem}
+body.br-page .br-table th{background:#f4f7fc;color:#12306b;font-weight:800;padding:12px 10px;font-size:.82rem}
+body.br-page .br-table td{padding:11px 10px;border-top:1px solid #eef2f8;color:#33425c}
+@media(max-width:1000px){body.br-page #branchGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){body.br-page #branchGrid{grid-template-columns:1fr;gap:14px}body.br-page .br3{padding:15px}body.br-page .br-sec{padding-block:32px}}
+
+/* branches hero: the scene layers were spilling past the hero into the next section */
+body.br-page .br-top{position:relative;overflow:hidden;box-shadow:none}
+
+/* branches: no 1/2/3 chips on the cards */
+body.br-page .br3-num{display:none}
+
+/* branches cards: compact pass (client: too crowded) */
+body.br-page .br3{padding:14px 15px;gap:0;border-radius:14px}
+body.br-page .br3-top{margin:0 0 10px}
+body.br-page .br3-id{gap:8px;flex-wrap:nowrap;align-items:center}
+body.br-page .br3-name{font-size:1rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.br-page .br3 .open-status{font-size:.68rem;padding:2px 8px;border-radius:999px;line-height:1.5;flex:none}
+body.br-page .br3-body{display:block}
+body.br-page .br3-addr{font-size:.82rem;margin:0 0 8px;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.br-page .br3-addr span{overflow:hidden;text-overflow:ellipsis}
+body.br-page .br3-facts>div:has(dd span[dir="ltr"]) { display:flex }
+body.br-page .br3-facts>div:last-child{margin-bottom:14px}
+body.br-page .br3-facts>div{border-top:0;padding:0;margin:0 0 12px;justify-content:flex-start;gap:6px;font-size:.82rem}
+body.br-page .br3-facts dt{font-size:.74rem;color:#8494ab;font-weight:700}
+body.br-page .br3-facts dd{font-weight:700;font-size:.82rem}
+body.br-page .br3-facts dt:after{content:" :";font-weight:700}
+body.br-page .br3-act{gap:8px;margin-top:4px}
+body.br-page .br3-act .btn{font-size:.78rem;padding:7px 10px;border-radius:10px;gap:5px}
+body.br-page .br3-act .btn .ic{width:15px;height:15px}
+@media(max-width:640px){body.br-page .br3-addr{white-space:normal}body.br-page .br3-name{white-space:normal}}
