@@ -8,6 +8,10 @@
   var list = $('#cpList'), empty = $('#cpEmpty');
   var waBtn = $('#cpWa'), clearBtn = $('#cpClear'), coBtn = $('#cpCheckout'), coNote = $('#cpCheckoutNote');
   var WA = '966559222161';
+  var BKEY = 'albaida_demo_branch_v1';
+  var branchSel = document.getElementById('cpBranch');
+  try { var bs = localStorage.getItem(BKEY); if (bs && branchSel) branchSel.value = bs; } catch (e) {}
+  if (branchSel) branchSel.addEventListener('change', function () { try { localStorage.setItem(BKEY, branchSel.value); } catch (e) {} });
 
   function render() {
     var ids = Object.keys(cart).filter(function (id) { return cart[id] && cart[id].q > 0; });
@@ -49,6 +53,8 @@
   function waText() {
     var ids = Object.keys(cart), lines = ['قائمة طلب من موقع البيداء (نسخة تجريبية):'];
     ids.forEach(function (id, i) { lines.push((i + 1) + ') ' + (cart[id].ar || id) + ' × ' + cart[id].q + (typeof cart[id].p === 'number' ? ' — ' + money(cart[id].p * cart[id].q) + ' ر.س' : '')); });
+    var BN = { '1': 'فرع السادة', '2': 'فرع الحزم', '3': 'فرع السلمان' };
+    lines.push('فرع الاستلام: ' + (BN[branchSel ? branchSel.value : '1'] || BN['1']));
     lines.push('الإجمالي (نموذجي): ' + money(Object.keys(cart).reduce(function (s, id) { return s + (typeof cart[id].p === 'number' ? cart[id].p * cart[id].q : 0); }, 0)) + ' ر.س');
     return lines.join('\n');
   }
