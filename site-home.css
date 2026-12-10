@@ -633,3 +633,10 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 .subchips .chip.soon .ic{color:#b3a98f!important}
 .subchips .chip.soon .cl{color:#8f8672}
 .subchips .chip .soon-tag{display:block;width:100%;text-align:center;font-size:.7rem;line-height:1.3;color:#a89a7d}
+
+/* takeover-fix1: mobile hero copy clears the fixed bottom tab bar.
+   The hero starts below the top strip + header but its height subtracts only the header,
+   so its bottom edge lands ~33px below the viewport and the CTA slid under the tab bar. */
+@media(max-width:760px){
+  .alb-hero__copy{padding-bottom:calc(var(--alb-bn,54px) + 64px)}
+}
