@@ -1,0 +1,56 @@
+/* rx: prescription page (روشتتك) */
+
+/* ---------- v104: prescription page (روشتتك) ---------- */
+.rx-top{position:relative;overflow:hidden;isolation:isolate;padding:26px 0 0;
+  background:radial-gradient(130% 130% at 50% -30%,#fffdf8 0%,#fff4dd 44%,#f8efdc 100%)}
+.rx-top .scene-glow{background:radial-gradient(58% 58% at 50% 100%,rgba(242,193,78,.34),rgba(242,193,78,0) 72%);animation:none;top:auto;bottom:-30%;height:90%}
+.rx-top .scene-floor{top:auto;bottom:0;background:linear-gradient(90deg,rgba(23,50,77,0),rgba(23,50,77,.15) 18%,rgba(23,50,77,.15) 82%,rgba(23,50,77,0))}
+.rx-top .scene-haze{top:auto;bottom:0;height:38%;background:linear-gradient(180deg,rgba(247,242,232,0),rgba(247,242,232,.92))}
+.rx-top-in{position:relative;z-index:2}
+.rx-top-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
+.rx-top .micro{color:var(--green-d)}
+.rx-top h1{margin:0 0 14px;font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.03em;font-weight:900;color:var(--navy)}
+.rx-top .rx-sub{max-width:46ch;color:#4a5b70;font-size:1.02rem;line-height:1.75;margin:0 0 18px}
+.rx-top .br-stats{margin-top:22px}
+/* form card */
+.rx-card{background:#fff;border:1px solid var(--warm-line);border-radius:22px;padding:20px;box-shadow:0 30px 64px -46px rgba(23,50,77,.7),inset 0 1px 0 #fff}
+.rx-card h2{margin:0 0 4px;font-size:1.12rem;font-weight:900;color:var(--navy);letter-spacing:-.01em}
+.rx-card .rx-hint{margin:0 0 14px;font-size:.82rem;color:var(--warm-mut);line-height:1.6}
+.rx-field{display:block;margin-bottom:12px}
+.rx-field>span{display:block;font-size:.78rem;font-weight:800;color:var(--navy);margin-bottom:5px}
+.rx-field textarea,.rx-field select,.rx-field input{width:100%;font:inherit;font-size:.92rem;color:var(--warm-ink);
+  background:#fffdf8;border:1px solid #e2d9c4;border-radius:14px;padding:11px 13px;line-height:1.6}
+.rx-field textarea{min-height:104px;resize:vertical}
+.rx-field textarea:focus,.rx-field select:focus{outline:2px solid var(--green);outline-offset:1px;background:#fff}
+.rx-send{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:999px;
+  background:var(--green-d);color:#fff;font:inherit;font-weight:900;font-size:.95rem;cursor:pointer;transition:background .2s}
+.rx-send:hover{background:#126b38}
+.rx-send .ic{width:20px;height:20px}
+.rx-note{margin:12px 0 0;font-size:.76rem;line-height:1.65;color:var(--warm-mut);border-top:1px dashed #eae1cf;padding-top:10px}
+.rx-note strong{color:var(--navy)}
+.rx-err{margin:8px 0 0;font-size:.78rem;font-weight:800;color:#b3261e;display:none}
+.rx-err.on{display:block}
+/* steps */
+.rx-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.rx-step{background:#fff;border:1px solid var(--warm-line);border-radius:20px;padding:20px;box-shadow:0 18px 40px -36px rgba(23,50,77,.5)}
+.rx-step b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--navy);color:var(--gold);font-size:1rem;font-weight:900;margin-bottom:12px}
+.rx-step h3{margin:0 0 6px;font-size:1.02rem;font-weight:900;color:var(--navy)}
+.rx-step p{margin:0;font-size:.9rem;line-height:1.7;color:#4a5b70}
+@media(max-width:900px){
+  .rx-top-grid{grid-template-columns:1fr;gap:20px}
+  .rx-top{padding-top:20px}
+  .rx-top h1{font-size:clamp(28px,8.2vw,40px)}
+  .rx-card{padding:16px;border-radius:18px}
+  .rx-steps{grid-template-columns:1fr}
+}
+.rx-top .br-stat b{color:var(--navy)}
+.rx-top .br-stat span{color:var(--warm-mut)}
+.rx-top .br-stats{border-top-color:rgba(23,50,77,.13)}
+.rx-top .br-stat+.br-stat{border-inline-start-color:rgba(23,50,77,.13)}
+.rx-top{padding:26px 0 44px}
+.rx-tips{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px;max-width:54ch}
+.rx-tips li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--warm-line);border-radius:16px;padding:12px 14px;box-shadow:0 14px 30px -28px rgba(23,50,77,.6)}
+.rx-tips .ic{width:20px;height:20px;padding:8px;box-sizing:content-box;border-radius:12px;background:rgba(31,157,85,.1);color:var(--green-d)}
+.rx-tips b{display:block;font-size:.9rem;font-weight:900;color:var(--navy);line-height:1.5}
+.rx-tips span{display:block;margin-top:2px;font-size:.8rem;line-height:1.6;color:var(--warm-mut)}
+@media(max-width:900px){.rx-top{padding:20px 0 34px}}
