@@ -172,7 +172,7 @@
 }
 
 /* v2 tune: calmer hero card + matching form surfaces */
-.rx-hero{padding-top:104px!important}
+.rx-hero{padding-top:76px!important}
 .rx-copy{margin-top:0!important;padding:18px 18px 16px!important;border-radius:18px!important;
  background:linear-gradient(135deg,rgba(15,36,62,.62) 0%,rgba(23,54,66,.54) 100%)!important;
  -webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);
@@ -188,7 +188,7 @@
 .rx-field textarea,.rx-field input[type=text]{background:rgba(255,255,255,.80)!important;border-color:rgba(13,24,54,.14)!important}
 .rx-chip{background:rgba(255,255,255,.62)!important;border-color:rgba(13,24,54,.14)!important}
 .rx-page main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
-@media(max-width:720px){.rx-hero{padding-top:100px!important}}
+@media(max-width:720px){.rx-hero{padding-top:44px!important}}
 
 /* v108: kill any chip behind nav labels (max specificity) */
 .bottom-nav a>span,.bottom-nav button>span,.bottom-nav a span,.bottom-nav a::before,.bottom-nav a::after,
