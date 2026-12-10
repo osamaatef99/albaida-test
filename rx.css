@@ -2,7 +2,7 @@
 /* rx v2: prescription page (روشتتك) */
 .rx-hero{position:relative;overflow:hidden;padding:26px 0 44px;
  background:linear-gradient(180deg,#fffdf8 0%,#fff6e2 55%,#f9f1de 100%)}
-.rx-hero .wrap{position:relative;z-index:1}
+.rx-hero .wrap{position:relative;z-index:2}
 .rx-grid{display:grid;grid-template-columns:1fr 1.04fr;gap:30px;align-items:center}
 .rx-copy h1{margin:6px 0 0;font-size:clamp(30px,4.1vw,50px);line-height:1.07;letter-spacing:-.03em;font-weight:900;color:var(--navy)}
 .rx-lead{margin:12px 0 0;max-width:42ch;color:#4a5b70;font-size:1.01rem;line-height:1.7}
@@ -145,29 +145,28 @@
 @media(prefers-reduced-motion:reduce){
  .rx-track line,.rx-dot,.rx-cyc-i,.rx-js .rx-step.rx-in,.rx-step.rx-in .rx-art svg,.rx-step.rx-in .rx-num{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
 }
-/* hero: animated prescription sheet behind the headline */
-.rx-copy{position:relative;isolation:isolate}
-.rx-copy>*{position:relative;z-index:1}
-.rx-sheet{position:absolute;inset-inline-start:-26px;top:-30px;width:420px;max-width:74%;height:auto;z-index:0;
- opacity:.10;pointer-events:none;transform:rotate(-7deg);transform-origin:60% 45%}
-.rx-sheet rect{fill:#fff;stroke:var(--navy);stroke-width:2;opacity:.5}
-.rx-l,.rx-sig{fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;
- animation:rxwrite 13s cubic-bezier(.22,.8,.24,1) infinite}
-.rx-sheet path:nth-of-type(2){animation-delay:.45s}
-.rx-sheet path:nth-of-type(3){animation-delay:.9s}
-.rx-sheet path:nth-of-type(4){animation-delay:1.35s}
-.rx-sheet path:nth-of-type(5){animation-delay:1.8s}
-.rx-sheet path:nth-of-type(6){animation-delay:2.25s}
-.rx-sheet path:nth-of-type(7){animation-delay:2.6s}
-.rx-sheet .rx-sig{animation-delay:3.15s;stroke-width:3.4}
-.rx-sheet-g{animation:rxglide 13s cubic-bezier(.22,.8,.24,1) infinite}
-@keyframes rxwrite{0%,3%{stroke-dashoffset:320}17%,88%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:320}}
-@keyframes rxglide{0%,52%{transform:translateY(0)}62%,100%{transform:translateY(-10px)}}
+/* hero: real prescription photo + pen-writing lines */
+.rx-hero{position:relative;overflow:hidden;padding:22px 0 46px;background:#efe6d4;
+ background-image:linear-gradient(100deg,rgba(255,250,240,.30) 0%,rgba(255,250,240,.14) 40%,rgba(255,250,240,.02) 66%,rgba(255,250,240,0) 86%),url(rx-hero.webp);
+ background-position:center,center 58%;background-size:cover,cover;background-repeat:no-repeat,no-repeat}
+.rx-write{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:.42}
+.rx-w{fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;
+ animation:rxpen 12s cubic-bezier(.22,.8,.24,1) infinite both}
+@keyframes rxpen{0%{stroke-dashoffset:1}4%{stroke-dashoffset:1}15%{stroke-dashoffset:0}86%{stroke-dashoffset:0}86.4%{stroke-dashoffset:1}100%{stroke-dashoffset:1}}
+.rx-hero .crumbs{display:inline-flex;align-items:center;gap:6px;background:rgba(255,251,242,.86);border-radius:999px;padding:5px 12px;font-size:.76rem;color:rgba(23,50,77,.8)}
+.rx-copy{position:relative;z-index:2;background:rgba(255,251,242,.9);border:1px solid rgba(23,50,77,.1);
+ border-radius:20px;padding:16px 20px;max-width:420px;box-shadow:0 26px 54px -42px rgba(23,50,77,.85)}
+.rx-copy .micro{margin:0 0 4px;font-size:.72rem;font-weight:800;color:var(--green-d)}
+.rx-copy h1.rx-line{margin:0;font-size:clamp(22px,2.6vw,32px);line-height:1.16;letter-spacing:-.02em;font-weight:900;color:var(--navy)}
+.rx-sub{margin:6px 0 0;font-size:.9rem;line-height:1.55;color:#4a5b70}
 @media(max-width:900px){
- .rx-sheet{width:300px;max-width:90%;top:-14px;inset-inline-start:-16px;opacity:.085}
- .rx-sheet path:nth-of-type(n+4){display:none}
+ .rx-hero{padding:126px 0 26px}
+ .rx-hero{background-image:linear-gradient(180deg,rgba(255,250,240,.46) 0%,rgba(255,250,240,.28) 40%,rgba(255,250,240,.08) 74%,rgba(255,250,240,0) 100%),url(rx-hero-m.webp);background-position:center,center bottom;background-size:cover,cover}
+ .rx-copy{max-width:none;padding:14px 16px;border-radius:16px;background:rgba(255,251,242,.86)}
+ .rx-copy h1.rx-line{font-size:clamp(21px,6.2vw,27px)}
+ .rx-write{opacity:.34}
 }
 @media(prefers-reduced-motion:reduce){
- .rx-sheet,.rx-sheet-g,.rx-l,.rx-sig{animation:none!important}
- .rx-l,.rx-sig{stroke-dashoffset:0!important}
+ .rx-w{animation:none!important}
+ .rx-w{stroke-dashoffset:0!important}
 }
