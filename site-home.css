@@ -611,3 +611,22 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 .subchips{gap:12px!important;padding:6px 2px 14px!important;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .subchips::-webkit-scrollbar{display:none}
 .subchips .chip{flex:0 0 auto!important;scroll-snap-align:start}
+
+/* category circles: al-dawaa layout (circle + name under it), our icons and colours */
+.subchips{align-items:flex-start;padding:10px 2px 18px!important}
+.subchips .chip{display:flex!important;flex-direction:column!important;align-items:center;gap:9px;
+ width:100px!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;
+ box-shadow:none!important;border-radius:0!important;white-space:normal!important;text-align:center;
+ font-size:.74rem!important;line-height:1.45!important;font-weight:600!important;color:#0d1836!important}
+.subchips .chip .ic{width:100px!important;height:100px!important;padding:27px!important;box-sizing:border-box;
+ border-radius:50%!important;margin:0;color:#17803f!important;
+ background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.95)),
+  linear-gradient(180deg,rgba(13,24,54,.15),rgba(13,24,54,.21))!important;
+ -webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);
+ box-shadow:0 8px 20px rgba(9,24,44,.09)}
+@media(min-width:900px){
+ .subchips .chip{width:120px!important;font-size:.8rem!important}
+ .subchips .chip .ic{width:120px!important;height:120px!important;padding:33px!important}
+}
+.subchips .chip .cl{display:block;width:100%;text-align:center;overflow-wrap:break-word}
+@media(min-width:900px){.subchips{justify-content:space-between;gap:16px!important}.subchips .chip{font-size:.85rem!important;width:128px!important}.subchips .chip .ic{width:128px!important;height:128px!important;padding:36px!important}}
