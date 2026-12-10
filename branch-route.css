@@ -75,3 +75,21 @@
 @media(max-width:760px){.alb-route .ar-hint{right:0;left:0;justify-content:center;text-align:center;pointer-events:none}}
 /* Contain the original hero decoration after moving its section below the route and branch list. */
 body.br-page #scene{position:relative;isolation:isolate;overflow:hidden}
+
+/* short viewports: keep the district label clear of the branch card */
+@media (max-width:760px) and (min-height:621px) and (max-height:779px) and (prefers-reduced-motion:no-preference){
+  .alb-route .ar-pathwrap{top:16%;height:33%}
+  .alb-route .ar-bcard-stack{top:62%}
+  .alb-route .ar-bcard-stack .ar-bcard{padding:10px 12px}
+  .alb-route .ar-bcard h3{font-size:1rem;margin-bottom:6px}
+  .alb-route .ar-bcard .ar-row{margin-bottom:3px}
+}
+@media (max-width:760px) and (min-height:621px) and (max-height:700px) and (prefers-reduced-motion:no-preference){
+  .alb-route .ar-pathwrap{top:12%}
+  .alb-route .ar-bcard-stack{top:60%}
+  .alb-route .ar-bcard-stack .ar-bcard{padding:8px 11px}
+  .alb-route .ar-bcard h3{font-size:.92rem;margin-bottom:4px}
+  .alb-route .ar-bcard .ar-row{font-size:.7rem;margin-bottom:1px}
+  .alb-route .ar-bcard .ar-row svg{min-width:13px}
+  .alb-route .ar-bcard .btn{min-height:30px;font-size:.7rem}
+}
