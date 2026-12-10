@@ -717,6 +717,18 @@
     '<div class="abc-foot">' + X.note + '</div>';
   document.body.appendChild(fab); document.body.appendChild(panel);
 
+  // ---- never sit on the footer copyright line: tuck the launcher away while the legal block is on screen
+  (function () {
+    try {
+      var legal = document.querySelector('.site-footer .legal') || document.querySelector('.site-footer');
+      if (!legal || !window.IntersectionObserver) return;
+      var tuck = function (on) { fab.style.opacity = on ? '0' : ''; fab.style.pointerEvents = on ? 'none' : ''; };
+      new IntersectionObserver(function (es) {
+        for (var i = 0; i < es.length; i++) tuck(!!es[i].isIntersecting);
+      }, { threshold: 0.01 }).observe(legal);
+    } catch (e) {}
+  })();
+
   // ---- draggable launcher: free placement, remembered. iOS Safari needs explicit touch handlers.
   (function () {
     var KEY = 'albaida_botpos_v1', moved = false, suppress = false, active = false, sx = 0, sy = 0, fx = 0, fy = 0, safeTop = 0, usingTouch = false;
