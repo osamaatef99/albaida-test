@@ -454,3 +454,14 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 /* prescription upload: pdf file name + success line */
 .rx-prev .rx-fname{font-size:.8rem;font-weight:800;color:#0d1836;align-self:center;max-width:100%;word-break:break-all}
 .rx-ok{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#e6f7ee;border:1px solid #a9dcb9;color:#0a5a2a;font-weight:800;font-size:.9rem}
+
+/* takeover-tk1 (site.css): top strip becomes a smooth one-line ticker (RTL-aware, pauses for reduced motion) */
+.promo-strip .ps-in{display:block!important;overflow:hidden!important;height:34px}
+.ps-tk{display:flex;width:max-content;will-change:transform;animation:psmove 40s linear infinite}
+.ps-half{display:flex;align-items:center;gap:10px;padding-inline-end:10px;flex:none}
+html[dir=ltr] .ps-tk{animation-name:psmoveL}
+@keyframes psmove{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes psmoveL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.promo-strip:hover .ps-tk{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ps-tk{animation:none!important}}
+@media(max-width:760px){.promo-strip .ps-in{height:32px}.ps-half{gap:8px;padding-inline-end:8px}}
