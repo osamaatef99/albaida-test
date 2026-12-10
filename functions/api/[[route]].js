@@ -5,7 +5,12 @@
 // GET  /api/order/:code -> order + items
 export async function onRequest(context) {
   const { request, env } = context;
-  const url = new URL(request.url);
+  let url;
+  try { url = new URL(request.url); }
+  catch (e) {
+    return new Response(JSON.stringify({ error: 'bad request url', code: 'bad_url' }),
+      { status: 400, headers: { 'content-type': 'application/json; charset=utf-8' } });
+  }
   const path = url.pathname.replace(/^\/api\/?/, '').replace(/\/$/, '');
   const DB = env.DB;
   const method = request.method;
@@ -50,9 +55,19 @@ export async function onRequest(context) {
 
     if (method !== 'GET') return json({ error: 'method not allowed' }, 405);
 
+    const langParam = url.searchParams.get('lang');
+    if (langParam !== null && langParam !== 'ar' && langParam !== 'en') {
+      return json({ error: 'unsupported lang', code: 'bad_lang', allowed: ['ar', 'en'] }, 400);
+    }
+
     if (path === '' || path === 'products') {
       const page = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10) || 1);
-      const size = Math.min(96, Math.max(1, parseInt(url.searchParams.get('size') || '24', 10) || 24));
+      const sizeRaw = url.searchParams.get('size') || url.searchParams.get('limit') || '24';
+      const sizeNum = parseInt(sizeRaw, 10);
+      if (!isFinite(sizeNum) || sizeNum < 1) {
+        return json({ error: 'bad size', code: 'bad_size', message: 'size/limit must be a positive integer (max 96)' }, 400);
+      }
+      const size = Math.min(96, Math.max(1, sizeNum));
       const cat = url.searchParams.get('cat');
       const q = url.searchParams.get('q');
       const where = [];
