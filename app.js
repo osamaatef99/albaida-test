@@ -275,6 +275,11 @@
       $('[data-dec]', st).addEventListener('click', function () { var id = c.dataset.id; if (!cart[id]) return; if (cart[id].q <= 1) delete cart[id]; else cart[id].q--; save(); });
     }
     var v = $('[data-view]', c); if (v) v.addEventListener('click', function () { openProduct(c); });
+    var pim = $('.p-img', c);
+    if (pim && PC) pim.addEventListener('click', function (e) {
+      if (e.target.closest('button,a')) return;
+      openProduct(c);
+    });
   }
   if (!PC) cards.forEach(wire);
   function ensure(c) {
@@ -310,8 +315,17 @@
     $('#pmOld').textContent = (+d.old > 0) ? d.old : ''; $('#pmOld').style.textDecoration = 'line-through';
     $('#pmDesc').textContent = isAr ? 'وصف نموذجي للمنتج في قسم ' + d.catlabel + '. سيُستبدل بالبيانات الحقيقية من العميل.' : 'Sample product description in ' + d.catlabel + '. To be replaced with real data from the client.';
     var im = $('#pmImg'); im.className = 'p-img cat-' + d.cat; im.setAttribute('aria-label', d.catlabel);
-    im.textContent = ''; var src = $('.p-img > svg', c); if (src) im.appendChild(src.cloneNode(true));
+    im.textContent = '';
+    var ci = $('.cimg', c);
+    if (ci) im.appendChild(ci.cloneNode(true));
+    else { var src = $('.p-img > svg', c); if (src) im.appendChild(src.cloneNode(true)); }
     recent = [d.id].concat(recent.filter(function (x) { return x !== d.id; })).slice(0, 6); lsSet(RKEY, recent); renderRecent();
+    var act = pm.querySelector('.actions'), lnk = document.getElementById('pmOpen');
+    if (!lnk && act) { lnk = document.createElement('a'); lnk.id = 'pmOpen'; lnk.className = 'btn ghost'; act.appendChild(lnk); }
+    if (lnk) {
+      lnk.textContent = isAr ? 'افتح الصفحة' : 'Open page';
+      lnk.setAttribute('href', (isAr ? 'product.html' : 'en-product.html') + '?id=' + encodeURIComponent(d.id || ''));
+    }
     openDrawer(pm);
   }
   function trapTab(e, el) {
