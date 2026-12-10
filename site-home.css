@@ -568,3 +568,9 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 .bottom-nav{background:linear-gradient(180deg,rgba(13,24,54,.18) 0%,rgba(13,24,54,.26) 100%)!important;
  -webkit-backdrop-filter:blur(15px) saturate(135%);backdrop-filter:blur(15px) saturate(135%);
  border-top:1px solid rgba(255,255,255,.30)!important;box-shadow:0 -8px 22px rgba(6,18,36,.12)!important}
+
+/* v109: service cards hug their content (no empty grey body) + readable pill labels */
+.hm-services .svc-row>*,.hm-services .svc-row .svc{height:auto!important;min-height:0!important;align-self:start!important}
+.hm-services .svc{display:flex!important;flex-direction:column;gap:0}
+.hm-services .svc img,.hm-services .svc .svc-img{flex:0 0 auto}
+.hm-pills .info-pills a span,.hm-pills .info-pills a b,.hm-pills .info-pills a strong{color:#0b1e38!important;font-weight:900!important;text-shadow:0 1px 0 rgba(255,255,255,.4)!important}
