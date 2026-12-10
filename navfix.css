@@ -33,3 +33,7 @@ html[dir=ltr] .ps-tk{animation-name:psmoveL}
 .promo-strip:hover .ps-tk{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.ps-tk{animation:none!important}}
 @media(max-width:760px){.promo-strip .ps-in{height:32px}.ps-half{gap:8px;padding-inline-end:8px}}
+
+/* focus ring: brand blue instead of amber */
+:focus-visible{outline-color:#0d5694}
+[data-theme=dark] :focus-visible{outline-color:#8fd8ff}
