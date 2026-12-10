@@ -686,3 +686,7 @@ html[dir=ltr] .ps-tk{animation-name:psmoveL}
 .promo-strip:hover .ps-tk{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.ps-tk{animation:none!important}}
 @media(max-width:760px){.promo-strip .ps-in{height:32px}.ps-half{gap:8px;padding-inline-end:8px}}
+
+/* Keep the home section canvas white; the existing v107 smoked glass stays on cards and pills. */
+.hm-services,.hm-circles,.hm-pills,.hm-brands,.how{background:#fff!important}
+main .section.cat-block{background-color:#fff}
