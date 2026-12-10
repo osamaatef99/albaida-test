@@ -1229,3 +1229,17 @@ if(window.requestIdleCallback)window.addEventListener('load',function(){setTimeo
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patch); else patch();
   setTimeout(patch, 600); setTimeout(patch, 1800);
 })();
+
+/* ---- bottom tab: the order-list item uses the cart icon (matches the header cart) */
+(function () {
+  function swap() {
+    var u = document.querySelector('#navCart use');
+    if (!u) return;
+    var h = u.getAttribute('href') || u.getAttribute('xlink:href') || '';
+    if (h === '#i-cart') return;
+    u.setAttribute('href', '#i-cart');
+    try { u.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#i-cart'); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap); else swap();
+  setTimeout(swap, 500);
+})();
