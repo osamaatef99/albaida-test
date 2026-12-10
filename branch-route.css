@@ -93,3 +93,114 @@ body.br-page #scene{position:relative;isolation:isolate;overflow:hidden}
   .alb-route .ar-bcard .ar-row svg{min-width:13px}
   .alb-route .ar-bcard .btn{min-height:30px;font-size:.7rem}
 }
+
+/* ==== branches page: lower half polish (client: the part under the street needs tidying) ==== */
+/* 1) the leftover hero block at the bottom: readable, calm, no muddy scene layers */
+body.br-page #scene{background:#fff;border-top:1px solid #eef2f8;padding:46px 0 54px}
+body.br-page #scene .scene{display:none!important}
+body.br-page #scene .crumbs{font-size:.82rem;color:#7b8aa3;margin:0 0 18px}
+body.br-page #scene .crumbs a,body.br-page #scene .crumbs span{color:#7b8aa3}
+body.br-page #scene .crumbs a:hover{color:#12306b}
+body.br-page #scene .micro{color:#a07b3c;font-size:.76rem;letter-spacing:.05em;margin:0 0 6px}
+body.br-page #scene h2{color:#0f2544;font-size:clamp(1.55rem,4.4vw,2.5rem);line-height:1.25;letter-spacing:-.01em;margin:0 0 12px}
+body.br-page #scene .br-sub{color:#55657c;font-size:.95rem;line-height:1.85;max-width:60ch;margin:0 0 22px}
+body.br-page #scene .br-shop{background:#f8fafd;border:1px solid #e8ecf4;border-radius:16px;padding:16px 18px}
+body.br-page #scene .br-shop-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px}
+body.br-page #scene .br-shop-head b{color:#0f2544;font-size:.95rem;font-weight:800}
+body.br-page #scene .br-shop-head span{color:#7b8aa3;font-size:.78rem}
+body.br-page #scene .br-panes{display:flex;flex-wrap:wrap;gap:10px}
+body.br-page #scene .br-pane{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #dfe6f0;border-radius:12px;color:#12306b;padding:9px 13px;font-size:.85rem;font-weight:700;text-decoration:none}
+body.br-page #scene .br-pane:hover{border-color:#12306b}
+body.br-page #scene .br-pane b{color:#12306b;font-weight:800}
+body.br-page #scene .br-pane .bc-ic{color:#1f9d55}
+body.br-page #scene .br-pane .open-status{background:#e7f6ec;color:#17703c;border:0;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+body.br-page #scene .br-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #eef2f8;margin:22px 0 0}
+body.br-page #scene .br-stat{padding:16px 0 0;padding-inline-end:14px}
+body.br-page #scene .br-stat+.br-stat{padding-inline-start:16px;border-inline-start:1px solid #eef2f8}
+body.br-page #scene .br-stat b{display:block;color:#0f2544;font-size:.92rem;font-weight:900}
+body.br-page #scene .br-stat span{display:block;margin-top:3px;color:#6b7c93;font-size:.76rem}
+
+/* 2) hours table: airy rows, single-line pills, stacked cards on phones */
+body.br-page .br-hours{background:#fbfcfe;border-top:1px solid #eef2f8;border-bottom:1px solid #eef2f8;padding:44px 0 48px}
+body.br-page .br-hours .sec-head{margin:0 0 18px}
+body.br-page .br-hours .sec-head h2{color:#0f2544;font-size:clamp(1.3rem,3.4vw,1.8rem);margin:0 0 4px}
+body.br-page .br-hours .sec-head .micro{color:#1f9d55}
+body.br-page .br-hours .sec-all{color:#12306b;font-weight:700;font-size:.85rem}
+body.br-page .br-table-wrap{background:#fff;border:1px solid #e8ecf4;border-radius:16px;box-shadow:0 10px 30px -18px rgba(18,48,107,.28);overflow:hidden}
+body.br-page .br-table{width:100%;border-collapse:collapse}
+body.br-page .br-table thead th{background:#f6f9fd;color:#12306b;font-size:.8rem;font-weight:800;padding:13px 16px;text-align:right;border:0}
+body.br-page .br-table tbody th{text-align:right;color:#0f2544;font-weight:800;font-size:.9rem;padding:16px}
+body.br-page .br-table td{padding:16px;border-top:1px solid #eef2f8;color:#33425c;font-size:.86rem;vertical-align:middle}
+body.br-page .br-table tbody tr:hover{background:#fafcff}
+body.br-page .br-table .open-status{display:inline-block;white-space:nowrap;background:#e7f6ec;color:#17703c;border:0;border-radius:999px;padding:4px 12px;font-size:.74rem;font-weight:800}
+body.br-page .br-table .open-status.off{background:#f6ece9;color:#8a4632}
+body.br-page .br-hours .br-note{color:#6b7c93;font-size:.82rem;line-height:1.8;margin:14px 0 0}
+@media(max-width:640px){
+  body.br-page .br-hours{padding:34px 0 38px}
+  body.br-page .br-table-wrap{background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}
+  body.br-page .br-table thead{display:none}
+  body.br-page .br-table,body.br-page .br-table tbody{display:block}
+  body.br-page .br-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;background:#fff;border:1px solid #e8ecf4;border-radius:16px;box-shadow:0 10px 26px -20px rgba(18,48,107,.35);padding:16px 16px 14px;margin:0 0 12px}
+  body.br-page .br-table tbody th[scope="row"]{grid-column:1/-1;padding:0;font-size:1rem;border:0}
+  body.br-page .br-table tbody td{border:0;padding:0;font-size:.88rem}
+  body.br-page .br-table tbody td:nth-child(2)::before,body.br-page .br-table tbody td:nth-child(3)::before{display:block;color:#8494ab;font-size:.72rem;font-weight:700;margin-bottom:2px}
+  body.br-page .br-table tbody td:nth-child(2)::before{content:"يفتح"}
+  body.br-page .br-table tbody td:nth-child(3)::before{content:"يغلق"}
+  body.br-page .br-table tbody td:nth-child(4){grid-column:1/-1;margin-top:2px}
+}
+
+/* 3) "في كل فرع" features: tidy rows, tinted icon chips */
+body.br-page .br-what{background:linear-gradient(180deg,#f7f9fc,#fff 70%);border-top:1px solid #eef2f8;border-bottom:1px solid #eef2f8;padding:44px 0 48px}
+body.br-page .br-two-l h2{color:#0f2544}
+body.br-page .br-two-r{border-top:0;gap:0}
+body.br-page .br-feat{gap:14px;padding:18px 0;border-bottom:1px solid #eaeff7}
+body.br-page .br-feat .ic{width:22px;height:22px;color:#1f9d55;margin-top:4px}
+body.br-page .br-feat h3{color:#0f2544;font-size:.98rem}
+body.br-page .br-feat p{color:#5b6b85;font-size:.88rem}
+
+/* 4) closing CTA band: balanced, not a wide empty gap */
+body.br-page .br-band-cta{padding:52px 0}
+body.br-page .br-band-in{gap:20px}
+@media(min-width:760px){body.br-page .br-band-in{gap:40px}body.br-page .br-band-in h2{max-width:22ch}}
+
+/* 5) footer: tighter on phones, readable blocks, room for the bottom bar */
+body.br-page .site-footer{padding-bottom:18px}
+body.br-page .foot-grid{gap:18px}
+body.br-page .site-footer h2{font-size:1rem;margin:0 0 6px}
+body.br-page .site-footer li{padding:2px 0}
+body.br-page .site-footer li a{font-size:.9rem;text-decoration:none}
+body.br-page .foot-logo img{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:4px}
+@media(max-width:759px){
+  body.br-page .foot-grid{grid-template-columns:1fr 1fr;gap:20px 16px}
+  body.br-page .foot-grid>div:first-child{grid-column:1/-1}
+  body.br-page .site-footer{padding-bottom:104px}
+}
+
+/* ==== polish pass 2: table heading bar, closing section rhythm, footer balance ==== */
+body.br-page .br-table tbody th{background:transparent!important}
+body.br-page #scene{padding-bottom:40px}
+@media(max-width:759px){
+  body.br-page .foot-grid>div:nth-child(4){grid-column:1/-1}
+  body.br-page .foot-grid>div:nth-child(4) ul{display:flex;flex-wrap:wrap;gap:6px 18px}
+  body.br-page .site-footer{padding-bottom:96px}
+}
+
+/* ==== polish pass 3: CTA band balance on wide screens ==== */
+@media(min-width:760px){
+  body.br-page .br-band-in{max-width:1020px;margin-inline:auto}
+  body.br-page #scene .br-shop{max-width:1020px}
+}
+
+/* ==== polish pass 4: the leftover hero on the English page uses .br-hero, not .br-top ==== */
+body.br-page #scene.br-hero{background:#fff;border-top:1px solid #eef2f8;padding:46px 0 54px;min-height:0;display:block;color:inherit;overflow:visible}
+body.br-page #scene.br-hero::before,body.br-page #scene.br-hero::after{content:none;display:none}
+body.br-page #scene.br-hero .br-hero-in{padding:0}
+body.br-page #scene.br-hero .scene-names{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:16px 18px;background:#f8fafd;border:1px solid #e8ecf4;border-radius:16px}
+body.br-page #scene.br-hero .sn{flex:0 0 auto;flex-direction:row;align-items:center;gap:8px;background:#fff;border:1px solid #dfe6f0;border-radius:12px;color:#12306b;padding:9px 13px;font-size:.85rem;font-weight:700;transform:none!important}
+body.br-page #scene.br-hero .sn b{color:#12306b;font-weight:800}
+body.br-page #scene.br-hero .sn .lt{display:none}
+body.br-page #scene.br-hero .sn .open-status{background:#e7f6ec;color:#17703c;border:0;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+body.br-page #scene.br-hero .sn:hover{border-color:#12306b}
+body.br-page #scene.br-hero .br-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #eef2f8;margin:22px 0 0}
+@media(max-width:520px){body.br-page #scene.br-hero .sn{flex:1 1 100%;justify-content:space-between}}
+@media(min-width:760px){body.br-page #scene.br-hero .scene-names{max-width:1020px}}
