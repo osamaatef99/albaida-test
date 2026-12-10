@@ -450,3 +450,7 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 
 /* keep the footer copyright line clear of the scroll-to-top button on mobile */
 @media(max-width:900px){.site-footer .legal p:last-child{padding-right:64px}}
+
+/* prescription upload: pdf file name + success line */
+.rx-prev .rx-fname{font-size:.8rem;font-weight:800;color:#0d1836;align-self:center;max-width:100%;word-break:break-all}
+.rx-ok{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#e6f7ee;border:1px solid #a9dcb9;color:#0a5a2a;font-weight:800;font-size:.9rem}
