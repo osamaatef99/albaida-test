@@ -1076,7 +1076,11 @@
     });
   }
   var nc = document.getElementById('navCart'), cb = document.getElementById('cartBtn'), cnt = document.getElementById('cartCount'), nn = document.getElementById('navCartCount');
-  if (nc && cb) nc.addEventListener('click', function () { cb.click(); });
+  if (nc && cb) nc.addEventListener('click', function () {
+    var here0 = location.pathname.split('/').pop() || 'index.html';
+    if (here0 === 'cart.html') { cb.click(); return; }
+    location.href = 'cart.html';
+  });
   function sync() { if (cnt && nn) { var n = parseInt(cnt.textContent, 10) || 0; nn.textContent = n; nn.hidden = n < 1; } }
   if (cnt) { sync(); new MutationObserver(sync).observe(cnt, { childList: true, characterData: true, subtree: true }); }
   var here = location.pathname.split('/').pop() || 'index.html';
@@ -1194,7 +1198,7 @@
 })();
 
 /* v79: shortcuts "My list" circle opens the cart drawer */
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-open-cart]');if(b){e.preventDefault();var n=document.getElementById('navCart')||document.getElementById('cartBtn');if(n)n.click();}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-open-cart]');if(b){e.preventDefault();var n=document.getElementById('cartBtn');if(n)n.click();}});
 
 /* v91: home rails load their product images only when near the screen */
 (function(){var bs=document.querySelectorAll('.cat-block');if(!bs.length)return;
