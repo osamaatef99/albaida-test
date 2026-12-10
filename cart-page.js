@@ -22,7 +22,7 @@
       orderNo: 'رقم الطلب', wa: 'إرسال الطلب على واتساب', newOrder: 'طلب جديد', status: 'الحالة', statusNew: 'جديد',
       pickupAt: 'الاستلام من', deliveryFrom: 'التوصيل من', itemsLabel: 'الأصناف', totalLabel: 'الإجمالي',
       error: 'حصل خطأ، جرّب تاني.', network: 'مش قادر أوصل للخادم. جرّب تاني.',
-      stockLeft: 'المتاح', outOfStock: 'غير متاح', priceNow: 'السعر الحالي', copy: 'نسخ رقم الطلب', copied: 'تم النسخ'
+      stockLeft: 'المتاح', outOfStock: 'غير متاح', priceNow: 'السعر الحالي', copy: 'نسخ رقم الطلب', copied: 'تم النسخ', removeUnavailable: 'احذف الأصناف غير المتاحة', pricesUpdated: 'الأسعار اتحدثت'
     },
     en: {
       unit: 'SAR each', cur: 'SAR', unknown: 'Price confirmed by branch',
@@ -41,7 +41,7 @@
       orderNo: 'Order number', wa: 'Send the order on WhatsApp', newOrder: 'New order', status: 'Status', statusNew: 'New',
       pickupAt: 'Pick up from', deliveryFrom: 'Delivery from', itemsLabel: 'Items', totalLabel: 'Total',
       error: 'Something went wrong, please try again.', network: 'Could not reach the server. Please try again.',
-      stockLeft: 'Available', outOfStock: 'Unavailable', priceNow: 'Current price', copy: 'Copy order number', copied: 'Copied'
+      stockLeft: 'Available', outOfStock: 'Unavailable', priceNow: 'Current price', copy: 'Copy order number', copied: 'Copied', removeUnavailable: 'Remove unavailable items', pricesUpdated: 'Prices updated'
     }
   }[lang];
 
@@ -80,6 +80,9 @@
   var selectedBranch = 1;
   var priceWarned = false;
   var lastOrder = null;
+  var hasUnavailable = false;
+  var unavailableIds = [];
+  var noticeBox = $('#cpNotice');
 
   function ids() { return Object.keys(cart).filter(function (id) { return cart[id] && cart[id].q > 0; }); }
   function totals() {
@@ -100,7 +103,7 @@
     var badge = document.querySelector('#cartCount'); if (badge) badge.textContent = t.n;
     list.textContent = '';
     empty.hidden = ids().length > 0;
-    [waBtn, clearBtn, coBtn].forEach(function (b) { if (b) b.disabled = ids().length === 0; });
+    [waBtn, clearBtn, coBtn].forEach(function (b) { if (b) b.disabled = ids().length === 0 || (b === coBtn && hasUnavailable); });
     ids().forEach(function (id) {
       var it = cart[id], li = el('li', 'cp-item');
       var th = el('span', 'cp-thumb');
@@ -137,6 +140,71 @@
   }
   function openWa(text, phone) {
     window.open('https://wa.me/' + (phone || '966559222161') + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  }
+
+
+  // ---- on-open validation (prices + availability, before the customer confirms) ----
+  function clearNotice() { if (noticeBox) noticeBox.textContent = ''; }
+  function removeUnavailable() {
+    unavailableIds.forEach(function (id) { delete cart[id]; });
+    save(cart); unavailableIds = []; hasUnavailable = false;
+    clearNotice(); render(); preflight();
+  }
+  function showNotice(blocks) {
+    if (!noticeBox) return;
+    noticeBox.textContent = '';
+    blocks.forEach(function (b) {
+      var box = el('div', 'co-warn');
+      box.appendChild(el('strong', null, b.title));
+      box.appendChild(el('p', null, b.body));
+      if (b.items && b.items.length) {
+        var ul = el('ul', 'co-warn-list');
+        b.items.forEach(function (x) { ul.appendChild(el('li', null, x)); });
+        box.appendChild(ul);
+      }
+      if (b.action) {
+        var btn = el('button', 'btn ghost', b.action.label); btn.type = 'button';
+        btn.addEventListener('click', b.action.fn);
+        box.appendChild(btn);
+      }
+      noticeBox.appendChild(box);
+    });
+  }
+  function preflight() {
+    if (!ids().length) { hasUnavailable = false; unavailableIds = []; clearNotice(); return; }
+    var payload = { branch: selectedBranch, items: ids().map(function (id) { return { id: id, q: cart[id].q, p: cart[id].p }; }) };
+    api('cart/check', payload).then(function (res) {
+      if (res.__status !== 200) return;
+      var blocks = [];
+      var changed = (res.lines || []).filter(function (l) { return l.price_changed; });
+      if (changed.length) {
+        applyLines(res.lines || []);
+        blocks.push({
+          title: S.pricesUpdated, body: S.changedBody,
+          items: changed.map(function (l) { return l.name + ': ' + money(l.expected) + ' → ' + money(l.price) + ' ' + S.cur; })
+        });
+      }
+      var missing = res.missing || [];
+      var rx = res.rx || [];
+      if (missing.length) {
+        hasUnavailable = true;
+        unavailableIds = missing.map(function (m) { return m.id; });
+        blocks.push({
+          title: S.unTitle, body: S.unBody,
+          items: missing.map(function (m) {
+            var n = m.name || (cart[m.id] && cart[m.id].ar) || m.id;
+            return n + (m.reason === 'stock' ? ' — ' + S.stockLeft + ': ' + (m.available || 0) : ' — ' + S.outOfStock);
+          }),
+          action: { label: S.removeUnavailable, fn: removeUnavailable }
+        });
+      }
+      if (rx.length) {
+        hasUnavailable = true;
+        blocks.push({ title: S.rxTitle, body: S.rxBody, items: rx.map(function (x) { return x.name || x.id; }) });
+      }
+      showNotice(blocks);
+      render();
+    }).catch(function () {});
   }
 
   // ---- checkout form ----
@@ -372,6 +440,7 @@
     var saved = null; try { saved = localStorage.getItem(BKEY); } catch (e) {}
     selectedBranch = parseInt(saved || (branches[0] && branches[0].id) || 1, 10);
     if (branchSel) branchSel.value = String(selectedBranch);
+    preflight();
   }).catch(function () {});
 
   render();
