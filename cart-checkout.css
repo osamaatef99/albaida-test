@@ -1,0 +1,29 @@
+/* checkout + confirmation — matches cart-page.css language */
+.co-card{margin-top:14px}
+.co-field{display:grid;gap:6px;margin:10px 0}
+.co-field>span,.co-label{font-size:.86rem;font-weight:900;color:#0d1836}
+.co-label{margin:14px 0 6px;display:block}
+.co-field input,.co-field select,.co-field textarea{width:100%;box-sizing:border-box;border:1px solid rgba(13,24,54,.14);
+  border-radius:12px;padding:11px 12px;font:inherit;font-size:.95rem;color:#0d1836;background:#fff}
+.co-field input:focus,.co-field select:focus,.co-field textarea:focus{outline:2px solid #178a4c;outline-offset:1px;border-color:#178a4c}
+.co-field textarea{resize:vertical;min-height:56px}
+.co-radios{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+@media(max-width:420px){.co-radios{grid-template-columns:1fr}}
+.co-radio{display:flex;align-items:center;gap:8px;border:1px solid rgba(13,24,54,.14);border-radius:12px;
+  padding:10px 12px;font-size:.92rem;font-weight:800;color:#0d1836;cursor:pointer;background:#fff}
+.co-radio input{width:18px;height:18px;accent-color:#178a4c;margin:0}
+.co-radio:has(input:checked){border-color:#178a4c;background:#f1faf4}
+.co-errors{display:grid;gap:4px;margin:10px 0;background:#fff4f4;border:1px solid #f2c7c7;border-radius:12px;padding:10px 12px}
+.co-errors p{margin:0;color:#8a1111;font-size:.86rem;font-weight:800;line-height:1.5}
+.co-warn{display:grid;gap:6px;background:#fff8e6;border:1px solid #f0d79a;border-radius:16px;padding:14px;margin-bottom:12px}
+.co-warn strong{color:#7a4a00;font-size:.98rem}
+.co-warn p{margin:0;color:#6b5320;font-size:.9rem;line-height:1.6}
+.co-warn-list{margin:4px 0 0;padding-inline-start:18px;color:#6b5320;font-size:.9rem;line-height:1.7}
+.co-code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 12px;background:#f1faf4;
+  border:1px solid #bfe6cd;border-radius:14px;padding:12px 14px}
+.co-code span{font-size:.82rem;font-weight:800;color:#3f6b52}
+.co-code strong{font-size:1.35rem;font-weight:900;color:#0d1836;letter-spacing:.5px}
+.co-done-items{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.co-done-items li{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;color:#33415c;
+  border-bottom:1px dashed rgba(13,24,54,.1);padding-bottom:6px}
+.co-done .btn{margin-top:8px}
