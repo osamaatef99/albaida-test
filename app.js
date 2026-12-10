@@ -527,14 +527,16 @@
     setView(startView);
     applyFilters();
     window.addEventListener('hashchange', function () {
-      var h2 = location.hash.replace(/^#/, ''), ns2 = null, nb2 = 'all';
+      var h2 = location.hash.replace(/^#/, ''), ns2 = null, nb2 = 'all', qh2 = null;
       h2.split('&').forEach(function (kv) {
         var i = kv.indexOf('='); if (i < 0) return; var k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
         if (k === 'cat' && SLUG2SEC[v]) { ns2 = SLUG2SEC[v]; nb2 = 'cat:' + v; }
         if (k === 'sec' && SEC[v]) { ns2 = v; nb2 = 'all'; }
         if (k === 'sub') { nb2 = v; }
+        if (k === 'q') { qh2 = v; }
       });
-      if (ns2) { setSec(ns2, nb2); setView('list'); applyFilters(); }
+      if (qh2 !== null) { q.value = String(qh2).slice(0, 60); setSec('all'); setView('list'); applyFilters(); }
+      else if (ns2) { setSec(ns2, nb2); setView('list'); applyFilters(); }
     });
     // ---- filter panel: grouped layout, active count and reset
     (function () {
