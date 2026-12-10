@@ -581,6 +581,7 @@ body.br-page .br-two-l .micro{color:#a07b3c}
  border:1px solid rgba(255,255,255,.66)!important;
  box-shadow:inset 0 0 0 2px rgba(255,255,255,.72),0 10px 22px rgba(9,24,44,.14)!important}
 .hm-circles .cc-name,.hm-circles .cc b,.hm-circles .cc strong{color:#0b1e38!important;font-weight:900!important;text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.hm-circles .cc-soon,.hm-circles .cc em{background:linear-gradient(180deg,rgba(13,24,54,.12),rgba(13,24,54,.18))!important;
- color:#0b1e38!important;font-weight:900!important;border:1px solid rgba(255,255,255,.6)!important;
+.hm-circles .cc-soon{background:none!important;border:0!important;box-shadow:none!important}
+.hm-circles .cc-tag{background:linear-gradient(180deg,rgba(13,24,54,.10),rgba(13,24,54,.16))!important;
+ color:#0b1e38!important;font-weight:900!important;border:1px solid rgba(255,255,255,.62)!important;
  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
