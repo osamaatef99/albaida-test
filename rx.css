@@ -170,3 +170,22 @@
  .rx-w{animation:none!important}
  .rx-w{stroke-dashoffset:0!important}
 }
+
+/* v2 tune: calmer hero card + matching form surfaces */
+.rx-hero{padding-top:104px!important}
+.rx-copy{margin-top:0!important;padding:18px 18px 16px!important;border-radius:18px!important;
+ background:linear-gradient(135deg,rgba(15,36,62,.62) 0%,rgba(23,54,66,.54) 100%)!important;
+ -webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);
+ border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 16px 40px rgba(6,18,36,.26)!important}
+.rx-copy .micro{color:#bcd9c8!important}
+.rx-copy .rx-line{color:#fff!important;text-shadow:0 1px 2px rgba(6,18,36,.35)}
+.rx-copy .rx-sub{color:rgba(255,255,255,.9)!important}
+.rx-card{background:linear-gradient(180deg,rgba(226,235,233,.82) 0%,rgba(214,227,227,.76) 100%)!important;
+ border:1px solid rgba(255,255,255,.55)!important;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ box-shadow:0 14px 34px rgba(9,24,44,.10)!important}
+.rx-card h2{color:#0d2a3f!important}
+.rx-field textarea,.rx-field input[type=text]{background:rgba(255,255,255,.80)!important;border-color:rgba(13,24,54,.14)!important}
+.rx-chip{background:rgba(255,255,255,.62)!important;border-color:rgba(13,24,54,.14)!important}
+.rx-page main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+@media(max-width:720px){.rx-hero{padding-top:100px!important}}
