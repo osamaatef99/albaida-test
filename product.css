@@ -48,7 +48,7 @@
  .pd-sec{padding-top:8px}
 }
 
-@media(max-width:900px){.site-footer{padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))!important}}
+@media(max-width:900px){.site-footer{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}}
 
 /* tab bar: always-light fume base + dark labels so it reads over any content */
 .bottom-nav{background:linear-gradient(180deg,rgba(13,24,54,.15) 0%,rgba(13,24,54,.21) 100%),
