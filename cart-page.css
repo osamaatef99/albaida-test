@@ -55,6 +55,9 @@
   .cp-side-col{grid-area:side;grid-auto-flow:column;justify-content:space-between;align-items:center;justify-items:start}
 }
 
+.cp-branch{display:grid;gap:4px;margin:0 0 12px;font-size:.85rem;font-weight:800;color:#0d1836}
+.cp-branch select{width:100%;min-height:42px;border:1px solid rgba(13,24,54,.16);border-radius:12px;padding:8px 12px;font:inherit;font-size:.9rem;background:#fff;color:#0d1836}
+
 /* bottom tab: same light fume base as the product page (navy fume ratio untouched) */
 .bottom-nav{background:linear-gradient(180deg,rgba(13,24,54,.15) 0%,rgba(13,24,54,.21) 100%),
  linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.95) 100%)!important;
