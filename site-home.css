@@ -574,3 +574,13 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 .hm-services .svc{display:flex!important;flex-direction:column;gap:0}
 .hm-services .svc img,.hm-services .svc .svc-img{flex:0 0 auto}
 .hm-pills .info-pills a span,.hm-pills .info-pills a b,.hm-pills .info-pills a strong{color:#0b1e38!important;font-weight:900!important;text-shadow:0 1px 0 rgba(255,255,255,.4)!important}
+
+/* v110: category circles in the same fume glass (photos untouched) */
+.hm-circles .cc-disc{background:linear-gradient(180deg,rgba(13,24,54,.10) 0%,rgba(13,24,54,.18) 100%)!important;
+ -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+ border:1px solid rgba(255,255,255,.66)!important;
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.72),0 10px 22px rgba(9,24,44,.14)!important}
+.hm-circles .cc-name,.hm-circles .cc b,.hm-circles .cc strong{color:#0b1e38!important;font-weight:900!important;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.hm-circles .cc-soon,.hm-circles .cc em{background:linear-gradient(180deg,rgba(13,24,54,.12),rgba(13,24,54,.18))!important;
+ color:#0b1e38!important;font-weight:900!important;border:1px solid rgba(255,255,255,.6)!important;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
