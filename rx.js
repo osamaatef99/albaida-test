@@ -43,9 +43,18 @@
     });
   }
 
+  var prevName = document.getElementById('rxPrevName');
   function showPrev(file) {
     if (!prev || !prevImg) return;
-    if (!file) { prev.hidden = true; prevImg.removeAttribute('src'); return; }
+    if (!file) { prev.hidden = true; prevImg.removeAttribute('src'); if (prevName) prevName.textContent = ''; prevImg.style.display = ''; return; }
+    var isPdf = /pdf/i.test(file.type || '') || /\.pdf$/i.test(file.name || '');
+    if (isPdf) {
+      prevImg.removeAttribute('src'); prevImg.style.display = 'none';
+      if (prevName) prevName.textContent = file.name || 'ملف PDF';
+      prev.hidden = false; return;
+    }
+    prevImg.style.display = '';
+    if (prevName) prevName.textContent = '';
     try { prevImg.src = URL.createObjectURL(file); } catch (e) { return; }
     prev.hidden = false;
   }
@@ -125,14 +134,18 @@
       } catch (x) { share = null; }
     }
     if (share) {
-      navigator.share({ files: [share], text: msg }).catch(function () {
+      navigator.share({ files: [share], text: msg }).then(function () {
+        var ok2 = document.getElementById('rxOk'); if (ok2) ok2.hidden = false;
+      }).catch(function () {
         window.open(url, '_blank');
         if (fb) fb.hidden = false;
+        var ok3 = document.getElementById('rxOk'); if (ok3) ok3.hidden = false;
       });
       return;
     }
     window.open(url, '_blank');
     if (picked && fb) fb.hidden = false;
+    var ok = document.getElementById('rxOk'); if (ok) ok.hidden = false;
   });
 
   /* entrance motion */
