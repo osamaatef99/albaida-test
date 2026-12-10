@@ -1243,3 +1243,26 @@ if(window.requestIdleCallback)window.addEventListener('load',function(){setTimeo
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap); else swap();
   setTimeout(swap, 500);
 })();
+
+/* ---- category circles: wrap the chip label so it centres under the circle */
+(function () {
+  function wrap() {
+    var chips = document.querySelectorAll('.subchips .chip');
+    for (var i = 0; i < chips.length; i++) {
+      var c = chips[i];
+      if (c.querySelector('.cl')) continue;
+      var nodes = [].slice.call(c.childNodes);
+      for (var j = 0; j < nodes.length; j++) {
+        var n = nodes[j];
+        if (n.nodeType === 3 && n.textContent.replace(/\s+/g, '')) {
+          var s = document.createElement('span');
+          s.className = 'cl';
+          s.textContent = n.textContent.trim();
+          c.replaceChild(s, n);
+        }
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wrap); else wrap();
+  setTimeout(wrap, 500);
+})();
