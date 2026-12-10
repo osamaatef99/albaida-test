@@ -1214,3 +1214,18 @@ bs.forEach(function(b){io.observe(b);});})();
 var run=function(){var seen={},here=location.pathname.split('/').pop()||'index.html',n=0;
 document.querySelectorAll('header a[href],.nav a[href]').forEach(function(a){var h=a.getAttribute('href')||'';if(/^(https?:|mailto:|tel:|#)/.test(h))return;var f=h.split('#')[0].split('?')[0];if(!/\.html$/.test(f)||f===here||seen[f]||n>=4)return;seen[f]=1;n++;fetch(f,{credentials:'same-origin'}).catch(function(){});});};
 if(window.requestIdleCallback)window.addEventListener('load',function(){setTimeout(function(){requestIdleCallback(run,{timeout:4000});},1500);});}catch(e){}})();
+
+/* ---- footer: official numbers (sample values, clearly marked as demo) */
+(function () {
+  function patch() {
+    var tp = document.querySelector('.site-footer .trust p');
+    if (!tp) return;
+    if (!/يقدمه العميل|to be provided by client/.test(tp.textContent)) return;
+    var ar = (document.documentElement.lang || 'ar').slice(0, 2) !== 'en';
+    tp.innerHTML = ar
+      ? '<strong>بيانات المؤسسة الرسمية</strong>: السجل التجاري: <em>1010123456 (نموذجي)</em> · الرقم الضريبي: <em>300000000000003 (نموذجي)</em> · ترخيص المنشأة: <em>يقدمه العميل</em>'
+      : '<strong>Official details</strong>: Commercial registration: <em>1010123456 (sample)</em> · VAT number: <em>300000000000003 (sample)</em> · Facility licence: <em>to be provided by client</em>';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patch); else patch();
+  setTimeout(patch, 600); setTimeout(patch, 1800);
+})();
