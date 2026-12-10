@@ -45,51 +45,6 @@ export async function onRequest(context) {
         return json(r.body, r.status);
       }
 
-      // TEMPORARY: one-shot schema migration for phase 6. Removed after running.
-      if (path === '_migrate' && url.searchParams.get('token') === 'albaida-mig-6') {
-        const stmts = [
-          "ALTER TABLE orders ADD COLUMN mode TEXT NOT NULL DEFAULT 'pickup'",
-          'ALTER TABLE orders ADD COLUMN customer_name TEXT',
-          'ALTER TABLE orders ADD COLUMN customer_phone TEXT',
-          'ALTER TABLE orders ADD COLUMN idem_key TEXT',
-          'CREATE UNIQUE INDEX IF NOT EXISTS ux_orders_idem ON orders(idem_key) WHERE idem_key IS NOT NULL',
-          'ALTER TABLE branches ADD COLUMN code TEXT',
-          "UPDATE branches SET code = 'SD' WHERE id = 1",
-          "UPDATE branches SET code = 'HZ' WHERE id = 2",
-          "UPDATE branches SET code = 'SL' WHERE id = 3",
-          'CREATE TABLE IF NOT EXISTS order_counters (branch_id INTEGER PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)'
-        ];
-        const log = [];
-        for (const s of stmts) {
-          try { const r = await DB.prepare(s).run(); log.push({ sql: s, ok: true, changes: r.meta && r.meta.changes }); }
-          catch (e) { log.push({ sql: s, ok: false, err: String((e && e.message) || e) }); }
-        }
-        try { await DB.prepare('ALTER TABLE inventory ADD COLUMN tracked INTEGER NOT NULL DEFAULT 0').run(); } catch (e) {}
-        const stock = url.searchParams.get('stock');
-        if (stock) {
-          const [pid, qty, br] = stock.split(':');
-          await DB.prepare('UPDATE inventory SET qty = ?, tracked = 1, updated_at = datetime(\'now\') WHERE branch_id = ? AND product_id = ?')
-            .bind(parseInt(qty, 10) || 0, parseInt(br, 10) || 1, pid).run();
-        }
-        const untrack = url.searchParams.get('untrack');
-        if (untrack) {
-          await DB.prepare('UPDATE inventory SET qty = 0, tracked = 0, updated_at = datetime(\'now\') WHERE product_id = ?').bind(untrack).run();
-        }
-        if (url.searchParams.get('reset') === '1') {
-          await DB.batch([
-            DB.prepare('DELETE FROM order_items'),
-            DB.prepare('DELETE FROM order_status_history'),
-            DB.prepare('DELETE FROM orders'),
-            DB.prepare('DELETE FROM order_counters')
-          ]);
-        }
-        const cols = await DB.prepare('PRAGMA table_info(orders)').all();
-        const brs = await DB.prepare('SELECT id, code, name_ar FROM branches ORDER BY id').all();
-        const inv = await DB.prepare('SELECT product_id, branch_id, qty, tracked FROM inventory WHERE tracked = 1').all();
-        const oc = await DB.prepare('SELECT count(*) AS n FROM orders').first();
-        return json({ log, orders_cols: cols.results.map((c) => c.name), branches: brs.results, tracked_rows: inv.results, orders_count: oc.n });
-      }
-
       return json({ error: 'method not allowed' }, 405);
     }
 
