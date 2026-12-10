@@ -531,4 +531,9 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 .cc-name{color:#0d1836!important;font-weight:900}
 @media(max-width:760px){
  .svc,.cc-disc.cc-photo{-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
-          }
+}
+
+/* v105: force the wash on the categories section too */
+.hm-circles{background:radial-gradient(58% 68% at 12% 0%,rgba(31,157,85,.13),transparent 62%),
+ radial-gradient(52% 62% at 92% 100%,rgba(15,69,118,.13),transparent 62%),
+ linear-gradient(180deg,#fbf7ee 0%,#f3ead9 100%)!important}
