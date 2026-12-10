@@ -416,3 +416,9 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 .bottom-nav .ic{color:#fff!important;filter:drop-shadow(0 1px 3px rgba(4,10,22,.7))}
 @media(max-width:900px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
 .bottom-nav a,.bottom-nav button{white-space:nowrap!important;font-size:.62rem!important;letter-spacing:.1px}
+
+/* v111: nav blur strong enough that text behind is unreadable; assistant bubble clear of the bar */
+.bottom-nav{-webkit-backdrop-filter:blur(26px) saturate(140%)!important;backdrop-filter:blur(26px) saturate(140%)!important}
+@media(max-width:900px){
+ .abc-fab{bottom:calc(104px + env(safe-area-inset-bottom,0px))!important;transform:scale(.72);transform-origin:bottom left;opacity:.94}
+}
