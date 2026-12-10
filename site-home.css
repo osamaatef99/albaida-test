@@ -481,3 +481,34 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 .bottom-nav a>span,.bottom-nav button>span{background:rgba(6,12,24,.34);border-radius:7px;padding:1px 6px;
  -webkit-box-decoration-break:clone;box-decoration-break:clone}
 .bottom-nav .bn-count{background:#1f9d55!important;color:#fff!important}
+
+/* v102: frosted glass — service cards + category circles */
+.svc{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,253,248,.32));
+ border:1px solid rgba(255,255,255,.6);
+ box-shadow:0 14px 30px -22px rgba(13,24,54,.55),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(13,24,54,.05);
+ -webkit-backdrop-filter:blur(8px) saturate(120%);backdrop-filter:blur(8px) saturate(120%)}
+.svc strong{color:#0d1836;font-weight:900}
+.svc small{color:#33415c}
+.cc-disc.cc-photo{background:linear-gradient(160deg,rgba(255,255,255,.52),rgba(255,253,248,.30))!important;
+ border:1px solid rgba(255,255,255,.62);
+ box-shadow:0 0 0 1px rgba(255,255,255,.45),0 10px 20px -14px rgba(13,24,54,.5),inset 0 1px 0 rgba(255,255,255,.8);
+ -webkit-backdrop-filter:blur(7px) saturate(120%);backdrop-filter:blur(7px) saturate(120%)}
+.cc-name{color:#0d1836;font-weight:900}
+@media(max-width:760px){
+ .svc,.cc-disc.cc-photo{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+}
+@media(prefers-reduced-motion:reduce){.svc,.cc-disc.cc-photo{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* v103: restore the navy promo strip (single line, no overlap) */
+.promo-strip{background:linear-gradient(90deg,#0d1836 0%,#0f4576 58%,#14793f 100%);color:#fff;overflow:hidden;
+ border-bottom:1px solid rgba(255,255,255,.12)}
+.promo-strip .ps-in{display:flex;align-items:center;gap:10px;height:34px;white-space:nowrap;overflow:hidden}
+.promo-strip .ps-i{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;color:#fff;font-size:.78rem;font-weight:700}
+.promo-strip .ic{width:15px;height:15px;flex:none;color:#bfe3ff}
+.promo-strip .ps-dot{flex:none;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.45)}
+.promo-strip a{color:#fff;text-decoration:none;font-weight:800}
+@media(max-width:760px){
+ .promo-strip .ps-in{height:32px;font-size:.72rem;gap:8px}
+ .promo-strip .ps-i{font-size:.72rem}
+ .promo-strip .ps-opt{display:none}
+          }
