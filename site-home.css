@@ -630,3 +630,6 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 }
 .subchips .chip .cl{display:block;width:100%;text-align:center;overflow-wrap:break-word}
 @media(min-width:900px){.subchips{justify-content:space-between;gap:16px!important}.subchips .chip{font-size:.85rem!important;width:128px!important}.subchips .chip .ic{width:128px!important;height:128px!important;padding:36px!important}}
+.subchips .chip.soon .ic{color:#b3a98f!important}
+.subchips .chip.soon .cl{color:#8f8672}
+.subchips .chip .soon-tag{display:block;width:100%;text-align:center;font-size:.7rem;line-height:1.3;color:#a89a7d}
