@@ -147,7 +147,7 @@
 }
 /* hero: real prescription photo + pen-writing lines */
 .rx-hero{position:relative;overflow:hidden;padding:22px 0 46px;background:#efe6d4;
- background-image:linear-gradient(100deg,rgba(255,250,240,.30) 0%,rgba(255,250,240,.14) 40%,rgba(255,250,240,.02) 66%,rgba(255,250,240,0) 86%),url(rx-hero.webp);
+ background-image:linear-gradient(100deg,rgba(255,250,240,.30) 0%,rgba(255,250,240,.14) 40%,rgba(255,250,240,.02) 66%,rgba(255,250,240,0) 86%),url('https://images.unsplash.com/photo-1678940805259-e2be79fa33e4?w=1800&q=85&fm=webp');
  background-position:center,center 58%;background-size:cover,cover;background-repeat:no-repeat,no-repeat}
 .rx-write{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:.42}
 .rx-w{fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;
@@ -161,7 +161,7 @@
 .rx-sub{margin:6px 0 0;font-size:.9rem;line-height:1.55;color:#4a5b70}
 @media(max-width:900px){
  .rx-hero{padding:126px 0 26px}
- .rx-hero{background-image:linear-gradient(180deg,rgba(255,250,240,.46) 0%,rgba(255,250,240,.28) 40%,rgba(255,250,240,.08) 74%,rgba(255,250,240,0) 100%),url(rx-hero-m.webp);background-position:center,center bottom;background-size:cover,cover}
+ .rx-hero{background-image:linear-gradient(180deg,rgba(255,250,240,.46) 0%,rgba(255,250,240,.28) 40%,rgba(255,250,240,.08) 74%,rgba(255,250,240,0) 100%),url('https://images.unsplash.com/photo-1678940805259-e2be79fa33e4?w=900&q=85&fm=webp');background-position:center,center bottom;background-size:cover,cover}
  .rx-copy{max-width:none;padding:14px 16px;border-radius:16px;background:rgba(255,251,242,.86)}
  .rx-copy h1.rx-line{font-size:clamp(21px,6.2vw,27px)}
  .rx-write{opacity:.34}
