@@ -145,7 +145,7 @@
     }
     window.open(url, '_blank');
     if (picked && fb) fb.hidden = false;
-    var ok = document.getElementById('rxOk'); if (ok) ok.hidden = false;
+    var ok = document.getElementById('rxOk'); if (ok) { ok.hidden = false; try { ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e2) {} }
   });
 
   /* entrance motion */
