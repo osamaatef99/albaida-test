@@ -55,6 +55,10 @@ export async function onRequest(context) {
 
     if (method !== 'GET') return json({ error: 'method not allowed' }, 405);
 
+    if (/%(?![0-9A-Fa-f]{2})/.test(url.search)) {
+      return json({ error: 'malformed query', code: 'bad_query', message: 'percent-encoding in the query string is invalid' }, 400);
+    }
+
     const langParam = url.searchParams.get('lang');
     if (langParam !== null && langParam !== 'ar' && langParam !== 'en') {
       return json({ error: 'unsupported lang', code: 'bad_lang', allowed: ['ar', 'en'] }, 400);
