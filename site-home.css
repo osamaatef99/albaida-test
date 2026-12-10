@@ -607,3 +607,7 @@ body.br-page .br-two-l .micro{color:#a07b3c}
  border:1px solid rgba(255,255,255,.8)!important;color:#0d1836!important;box-shadow:0 6px 16px rgba(9,24,44,.07)!important}
 .subchips .chip .ic{color:#17803f!important}
 .subchips .chip b{color:#0f6b3c!important}
+/* chips row spacing follows the same logic as al-dawaa: fixed-width items, 12px gaps, snap scroll, no scrollbar (shadow untouched) */
+.subchips{gap:12px!important;padding:6px 2px 14px!important;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.subchips::-webkit-scrollbar{display:none}
+.subchips .chip{flex:0 0 auto!important;scroll-snap-align:start}
