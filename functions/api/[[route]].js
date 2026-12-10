@@ -48,6 +48,24 @@ export async function onRequest(context) {
       return json({ product: row });
     }
 
+    if (path === 'dump') {
+      const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'ar';
+      const rows = await DB.prepare(
+        'SELECT p.id, p.cat_slug, p.name_ar, p.name_en, p.tar_ar, p.ten_ar, p.price, p.old_price, p.off_pct, ' +
+        'p.icon, p.sprite_ci, c.name_ar AS cat_ar, c.name_en AS cat_en ' +
+        'FROM products p LEFT JOIN categories c ON c.slug = p.cat_slug ORDER BY p.id'
+      ).all();
+      const out = rows.results.map(function (p) {
+        const name = lang === 'en' ? (p.name_en || p.name_ar) : p.name_ar;
+        const label = lang === 'en' ? (p.cat_en || p.cat_ar) : p.cat_ar;
+        return [p.id, p.cat_slug, '', '', String(p.off_pct || 0), Number(p.price).toFixed(2),
+                Number(p.old_price || 0).toFixed(2), name, p.tar_ar || name, p.ten_ar || name, label, p.icon, p.sprite_ci];
+      });
+      return new Response(JSON.stringify({ count: out.length, r: out }), {
+        headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=120' }
+      });
+    }
+
     if (path === 'categories') {
       const rows = await DB.prepare(
         'SELECT c.slug, c.name_ar, c.name_en, count(p.id) AS n FROM categories c ' +
