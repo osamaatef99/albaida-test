@@ -206,7 +206,7 @@ async function priceCart(DB, branchId, items) {
   for (const p of prods.results) byId[p.id] = p;
   const inv = branchId
     ? await DB.prepare(
-        'SELECT product_id, qty, reserved, min_qty FROM inventory WHERE branch_id = ? AND product_id IN (' + ph + ')'
+        'SELECT product_id, qty, reserved, min_qty, tracked FROM inventory WHERE branch_id = ? AND product_id IN (' + ph + ')'
       ).bind(branchId, ...ids).all()
     : { results: [] };
   const invById = {};
