@@ -10,15 +10,15 @@ export async function onRequest(context) {
   const DB = env.DB;
   const method = request.method;
 
-  const json = (obj, status = 200, cache = 'no-store') =>
-    new Response(JSON.stringify(obj), {
-      status,
-      headers: {
-        'content-type': 'application/json; charset=utf-8',
-        'cache-control': cache,
-        'access-control-allow-origin': '*'
-      }
-    });
+  const json = (obj, status = 200, cache = 'no-store') => {
+    const headers = {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': cache
+    };
+    // Reads are public; writes stay same-origin (no wildcard CORS on mutations).
+    if (method === 'GET') headers['access-control-allow-origin'] = '*';
+    return new Response(JSON.stringify(obj), { status, headers });
+  };
 
   if (!DB) return json({ error: 'DB binding missing' }, 500);
 
@@ -31,12 +31,16 @@ export async function onRequest(context) {
       let body = {};
       try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
 
+      const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+
       if (path === 'cart/check') {
+        if (!(await rateOk(DB, 'check:' + ip, 60, 10))) return json({ error: 'too many requests', code: 'rate_limited' }, 429);
         const r = await checkCart(DB, body);
         return json(r.body, r.status);
       }
 
       if (path === 'order') {
+        if (!(await rateOk(DB, 'order:' + ip, 8, 10))) return json({ error: 'too many requests', code: 'rate_limited' }, 429);
         const r = await createOrder(DB, body, { money, pad });
         return json(r.body, r.status);
       }
@@ -247,6 +251,22 @@ async function priceCart(DB, branchId, items) {
   const vat = Math.round((total - total / 1.15) * 100) / 100;
   const subtotal = Math.round((total - vat) * 100) / 100;
   return { lines, missing, rx, subtotal, vat, total };
+}
+
+async function rateOk(DB, key, max, mins) {
+  try { await DB.prepare('CREATE TABLE IF NOT EXISTS rate_hits (k TEXT NOT NULL, ts TEXT NOT NULL)').run(); } catch (e) {}
+  const row = await DB.prepare(
+    "SELECT count(*) AS n FROM rate_hits WHERE k = ? AND ts >= datetime('now', '-" + mins + " minutes')"
+  ).bind(key).first();
+  const n = (row && row.n) || 0;
+  if (n >= max) return false;
+  try {
+    await DB.batch([
+      DB.prepare("INSERT INTO rate_hits (k, ts) VALUES (?, datetime('now'))").bind(key),
+      DB.prepare("DELETE FROM rate_hits WHERE ts < datetime('now', '-1 day')")
+    ]);
+  } catch (e) {}
+  return true;
 }
 
 async function checkCart(DB, body) {
