@@ -60,9 +60,30 @@ export async function onRequest(context) {
           try { const r = await DB.prepare(s).run(); log.push({ sql: s, ok: true, changes: r.meta && r.meta.changes }); }
           catch (e) { log.push({ sql: s, ok: false, err: String((e && e.message) || e) }); }
         }
+        try { await DB.prepare('ALTER TABLE inventory ADD COLUMN tracked INTEGER NOT NULL DEFAULT 0').run(); } catch (e) {}
+        const stock = url.searchParams.get('stock');
+        if (stock) {
+          const [pid, qty, br] = stock.split(':');
+          await DB.prepare('UPDATE inventory SET qty = ?, tracked = 1, updated_at = datetime(\'now\') WHERE branch_id = ? AND product_id = ?')
+            .bind(parseInt(qty, 10) || 0, parseInt(br, 10) || 1, pid).run();
+        }
+        const untrack = url.searchParams.get('untrack');
+        if (untrack) {
+          await DB.prepare('UPDATE inventory SET qty = 0, tracked = 0, updated_at = datetime(\'now\') WHERE product_id = ?').bind(untrack).run();
+        }
+        if (url.searchParams.get('reset') === '1') {
+          await DB.batch([
+            DB.prepare('DELETE FROM order_items'),
+            DB.prepare('DELETE FROM order_status_history'),
+            DB.prepare('DELETE FROM orders'),
+            DB.prepare('DELETE FROM order_counters')
+          ]);
+        }
         const cols = await DB.prepare('PRAGMA table_info(orders)').all();
         const brs = await DB.prepare('SELECT id, code, name_ar FROM branches ORDER BY id').all();
-        return json({ log, orders_cols: cols.results.map((c) => c.name), branches: brs.results });
+        const inv = await DB.prepare('SELECT product_id, branch_id, qty, tracked FROM inventory WHERE tracked = 1').all();
+        const oc = await DB.prepare('SELECT count(*) AS n FROM orders').first();
+        return json({ log, orders_cols: cols.results.map((c) => c.name), branches: brs.results, tracked_rows: inv.results, orders_count: oc.n });
       }
 
       return json({ error: 'method not allowed' }, 405);
@@ -202,7 +223,7 @@ async function priceCart(DB, branchId, items) {
     const price = Math.round((+p.price || 0) * 100) / 100;
     const invRow = invById[it.id];
     // Stock is enforced only for products the pharmacy actually tracks (qty or min_qty set).
-    const tracked = !!invRow && (+invRow.qty > 0 || +invRow.min_qty > 0);
+    const tracked = !!invRow && +invRow.tracked === 1;
     const available = tracked ? Math.max(0, (+invRow.qty || 0) - (+invRow.reserved || 0)) : null;
     if (tracked && it.q > available) {
       missing.push({ id: it.id, reason: 'stock', available, name: p.name_ar });
