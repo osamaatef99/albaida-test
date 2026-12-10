@@ -537,3 +537,12 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 .hm-circles{background:radial-gradient(58% 68% at 12% 0%,rgba(31,157,85,.13),transparent 62%),
  radial-gradient(52% 62% at 92% 100%,rgba(15,69,118,.13),transparent 62%),
  linear-gradient(180deg,#fbf7ee 0%,#f3ead9 100%)!important}
+
+/* v106: frosted quick-info pills row */
+.hm-pills{background:radial-gradient(60% 70% at 88% 0%,rgba(31,157,85,.10),transparent 62%),
+ linear-gradient(180deg,#fbf7ee 0%,#f5eee0 100%)!important}
+.hm-pills .info-pills a{background:rgba(255,255,255,.66)!important;
+ -webkit-backdrop-filter:blur(8px) saturate(1.1);backdrop-filter:blur(8px) saturate(1.1);
+ border:1px solid rgba(255,255,255,.88)!important;
+ box-shadow:0 6px 18px rgba(13,24,54,.07),inset 0 1px 0 rgba(255,255,255,.9)!important;
+ color:#0d1836!important}
