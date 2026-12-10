@@ -595,3 +595,6 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 .bottom-nav a.cur,.bottom-nav a[aria-current=page],.bottom-nav a.cur span,.bottom-nav button.cur span{color:#0f6b3c!important}
 .bottom-nav a.cur .ic,.bottom-nav a[aria-current=page] .ic,.bottom-nav button.cur .ic{color:#1f9d55!important}
 .bottom-nav .bn-count{background:#1f9d55!important;color:#fff!important}
+
+/* keep the footer copyright line clear of the scroll-to-top button on mobile */
+@media(max-width:900px){.site-footer .legal p:last-child{padding-right:64px}}
