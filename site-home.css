@@ -607,8 +607,3 @@ body.br-page .br-two-l .micro{color:#a07b3c}
  border:1px solid rgba(255,255,255,.8)!important;color:#0d1836!important;box-shadow:0 6px 16px rgba(9,24,44,.07)!important}
 .subchips .chip .ic{color:#17803f!important}
 .subchips .chip b{color:#0f6b3c!important}
-/* same white glass on the quick-info pills */
-.info-pills a{background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.95) 100%),
- linear-gradient(180deg,rgba(13,24,54,.15) 0%,rgba(13,24,54,.21) 100%)!important;
- -webkit-backdrop-filter:blur(26px) saturate(140%)!important;backdrop-filter:blur(26px) saturate(140%)!important;
- border-color:rgba(255,255,255,.8)!important}
