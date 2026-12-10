@@ -1331,3 +1331,56 @@ if(window.requestIdleCallback)window.addEventListener('load',function(){setTimeo
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ticker); else ticker();
   setTimeout(ticker, 400);
 })();
+
+/* ---- offers page: desktop arrows on each offer rail + full names on hover ---- */
+(function () {
+  function init() {
+    var rails = document.querySelectorAll('.ofc-rail');
+    if (!rails.length) return;
+    var rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+    var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    for (var i = 0; i < rails.length; i++) {
+      (function (rail) {
+        var names = rail.querySelectorAll('.ofc-in');
+        for (var k = 0; k < names.length; k++) {
+          if (!names[k].getAttribute('title')) names[k].setAttribute('title', names[k].textContent.trim());
+        }
+        if (rail.dataset.arr) return;
+        rail.dataset.arr = '1';
+        var rw = document.createElement('div');
+        rw.className = 'ofc-rw';
+        rail.parentNode.insertBefore(rw, rail);
+        rw.appendChild(rail);
+        var mk = function (cls, d) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ofc-ar ofc-ar--' + cls;
+          b.setAttribute('aria-label', en ? (d > 0 ? 'Previous' : 'Next') : (d > 0 ? 'السابق' : 'التالي'));
+          b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (d > 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+          b.addEventListener('click', function () {
+            var card = rail.querySelector('.ofc-item');
+            var step = card ? (card.getBoundingClientRect().width + 12) * 2 : 380;
+            rail.scrollBy({ left: (rtl ? -d : d) * step, behavior: 'smooth' });
+          });
+          rw.appendChild(b);
+          return b;
+        };
+        var prev = mk('prev', 1), next = mk('next', -1);
+        function upd() {
+          var max = rail.scrollWidth - rail.clientWidth;
+          var x = Math.abs(rail.scrollLeft);
+          var canPrev = x > 20;
+          var canNext = max > 20 && x < max - 20;
+          prev.classList.toggle('on', canPrev); prev.hidden = !canPrev;
+          next.classList.toggle('on', canNext); next.hidden = !canNext;
+        }
+        rail.addEventListener('scroll', function () { window.requestAnimationFrame(upd); }, { passive: true });
+        window.addEventListener('resize', upd);
+        upd();
+        setTimeout(upd, 500);
+      })(rails[i]);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  setTimeout(init, 600);
+})();
