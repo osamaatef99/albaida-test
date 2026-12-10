@@ -58,3 +58,10 @@
 .bottom-nav a .ic,.bottom-nav button .ic{color:#0d1836!important;filter:none!important}
 .bottom-nav a.cur,.bottom-nav a[aria-current=page],.bottom-nav a.cur span{color:#0f6b3c!important}
 .bottom-nav a.cur .ic,.bottom-nav a[aria-current=page] .ic{color:#1f9d55!important}
+
+/* real product shot */
+.pd-shot{width:100%;aspect-ratio:1;border-radius:16px;background-color:#fff;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(13,24,54,.06)}
+.pd-shot.is-empty{background:linear-gradient(160deg,#eef1f6,#e2e7ef);position:relative}
+.pd-shot.is-empty::after{content:"";position:absolute;inset:34%;border-radius:22px;background:#c9d2df;opacity:.9}
+.pd-rel .cimg{display:block;width:150px;height:150px;margin:0 auto;background-repeat:no-repeat;border-radius:10px;background-color:#fff}
+.pd-rel-noimg{display:block;width:150px;height:150px;margin:0 auto;border-radius:10px;background:linear-gradient(160deg,#eef1f6,#e2e7ef)}
