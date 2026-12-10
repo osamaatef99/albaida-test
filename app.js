@@ -512,6 +512,8 @@
       syncSubs();
     }
     function goSection(key, subTo) {
+      // picking a section clears the search box so the two filters never fight each other
+      if (q && q.value) { q.value = ''; }
       setSec(key, subTo); shownLimit = LIMIT;
       setView('list'); applyFilters();
       if (history.replaceState) history.replaceState(null, '', sec === 'all' ? location.pathname + location.search : '#sec=' + sec);
