@@ -422,3 +422,18 @@ body.br-page .br-two-l .micro{color:#a07b3c}
 @media(max-width:900px){
  .abc-fab{bottom:calc(104px + env(safe-area-inset-bottom,0px))!important;transform:scale(.72);transform-origin:bottom left;opacity:.94}
 }
+
+/* v112: tab labels/icons always light over any background (fume ratio unchanged) */
+.bottom-nav a,.bottom-nav button,.bottom-nav a span,.bottom-nav button span,
+.bottom-nav a .ic,.bottom-nav button .ic{color:#fff!important;text-shadow:0 1px 3px rgba(4,10,22,.8),0 0 8px rgba(4,10,22,.5)!important}
+.bottom-nav a .ic,.bottom-nav button .ic{filter:drop-shadow(0 1px 3px rgba(4,10,22,.75))!important}
+.bottom-nav a.cur,.bottom-nav a[aria-current=page],.bottom-nav a.cur span,.bottom-nav a[aria-current=page] span{color:#f2fff8!important}
+.bottom-nav a.cur .ic,.bottom-nav a[aria-current=page] .ic{color:#2bd07d!important}
+
+/* v113: always-light fume base so tab labels read on any background */
+.bottom-nav{background:linear-gradient(180deg,rgba(13,24,54,.15) 0%,rgba(13,24,54,.21) 100%),
+ linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.92) 100%)!important}
+.bottom-nav a,.bottom-nav button,.bottom-nav a span,.bottom-nav button span{color:#0d1836!important;text-shadow:0 1px 0 rgba(255,255,255,.75)!important}
+.bottom-nav a .ic,.bottom-nav button .ic{color:#0d1836!important;filter:none!important}
+.bottom-nav a.cur,.bottom-nav a[aria-current=page],.bottom-nav a.cur span{color:#0f6b3c!important}
+.bottom-nav a.cur .ic,.bottom-nav a[aria-current=page] .ic{color:#1f9d55!important}
