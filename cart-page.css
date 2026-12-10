@@ -54,3 +54,13 @@
   .cp-info{grid-area:info}
   .cp-side-col{grid-area:side;grid-auto-flow:column;justify-content:space-between;align-items:center;justify-items:start}
 }
+
+/* bottom tab: same light fume base as the product page (navy fume ratio untouched) */
+.bottom-nav{background:linear-gradient(180deg,rgba(13,24,54,.15) 0%,rgba(13,24,54,.21) 100%),
+ linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.95) 100%)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(140%)!important;backdrop-filter:blur(26px) saturate(140%)!important}
+.bottom-nav a,.bottom-nav button,.bottom-nav a span,.bottom-nav button span{color:#0d1836!important;text-shadow:0 1px 0 rgba(255,255,255,.75)!important;background:none!important;box-shadow:none!important}
+.bottom-nav a .ic,.bottom-nav button .ic{color:#0d1836!important;filter:none!important}
+.bottom-nav a.cur,.bottom-nav a[aria-current=page],.bottom-nav a.cur span,.bottom-nav button.cur span{color:#0f6b3c!important}
+.bottom-nav a.cur .ic,.bottom-nav a[aria-current=page] .ic,.bottom-nav button.cur .ic{color:#1f9d55!important}
+.bottom-nav .bn-count{background:#1f9d55!important;color:#fff!important}
