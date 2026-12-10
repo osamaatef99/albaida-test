@@ -511,4 +511,24 @@ body.br-page .br-two-l .micro{color:#a07b3c}
  .promo-strip .ps-in{height:32px;font-size:.72rem;gap:8px}
  .promo-strip .ps-i{font-size:.72rem}
  .promo-strip .ps-opt{display:none}
+}
+
+/* v104: warm wash behind services + categories so the frosted glass reads */
+.hm-services,.hm-circles{background:
+ radial-gradient(58% 68% at 12% 0%,rgba(31,157,85,.13),transparent 62%),
+ radial-gradient(52% 62% at 92% 100%,rgba(15,69,118,.13),transparent 62%),
+ linear-gradient(180deg,#fbf7ee 0%,#f3ead9 100%)}
+.svc{background:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.34))!important;
+ border:1px solid rgba(255,255,255,.75)!important;
+ box-shadow:0 16px 32px -24px rgba(13,24,54,.6),inset 0 1px 0 rgba(255,255,255,.9)!important;
+ -webkit-backdrop-filter:blur(9px) saturate(120%)!important;backdrop-filter:blur(9px) saturate(120%)!important}
+.svc-txt strong{color:#0d1836!important;font-weight:900}
+.svc-txt small{color:#2c3d55!important}
+.cc-disc.cc-photo{background:linear-gradient(155deg,rgba(255,255,255,.6),rgba(255,255,255,.3))!important;
+ border:1px solid rgba(255,255,255,.8)!important;
+ box-shadow:0 0 0 1px rgba(255,255,255,.55),0 12px 24px -16px rgba(13,24,54,.55),inset 0 1px 0 rgba(255,255,255,.9)!important;
+ -webkit-backdrop-filter:blur(8px) saturate(120%)!important;backdrop-filter:blur(8px) saturate(120%)!important}
+.cc-name{color:#0d1836!important;font-weight:900}
+@media(max-width:760px){
+ .svc,.cc-disc.cc-photo{-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
           }
