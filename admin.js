@@ -34,6 +34,15 @@
 
   function money(n) { return (Number(n) || 0).toFixed(2) + ' ج.م'; }
 
+  function dt(s) {
+    if (!s) return '';
+    var p = String(s).replace('T', ' ').split(' ');
+    var d = (p[0] || '').split('-');
+    var t = (p[1] || '').slice(0, 5);
+    if (d.length < 3) return String(s);
+    return d[2] + '/' + d[1] + ' · ' + t;
+  }
+
   function fillBranches(selects) {
     selects.forEach(function (sel) {
       if (!sel) return;
@@ -72,7 +81,7 @@
     $('viewLogin').hidden = true;
     $('viewApp').hidden = false;
     $('admUser').hidden = false;
-    $('admWho').textContent = state.staff.name + (state.staff.role === 'company_admin' ? ' · مدير شركة' : ' · مدير فرع');
+    $('admWho').textContent = state.staff.name + (state.staff.role === 'company_admin' ? ' — مدير شركة' : ' — مدير فرع');
     api('branches').then(function (r) {
       state.branches = (r.ok && r.data.branches) || [];
       fillBranches([$('fBranch'), $('sBranch')]);
@@ -182,7 +191,8 @@
       var b3 = el('span', 'adm-phone', o.customer_phone || '');
       mid.appendChild(b3);
       mid.appendChild(el('span', null, MODE_AR[o.mode] || o.mode || ''));
-      mid.appendChild(el('span', null, (o.created_at || '').replace('T', ' ').slice(0, 16)));
+      var dts = el('span', 'dt', dt(o.created_at));
+      mid.appendChild(dts);
       row.appendChild(mid);
 
       var bot = el('div', 'adm-row-bot');
@@ -236,7 +246,7 @@
     add('الدفع', PAY_AR[o.payment] || o.payment);
     add('العنوان', o.address);
     add('ملاحظات', o.notes);
-    add('التاريخ', (o.created_at || '').replace('T', ' ').slice(0, 16));
+    add('التاريخ', dt(o.created_at));
     box.appendChild(kv);
 
     var items = el('div', 'adm-items');
@@ -282,7 +292,7 @@
       box.appendChild(el('p', 'adm-meta', 'سجل التغييرات'));
       var ul = el('ul', 'adm-hist');
       d.history.forEach(function (x) {
-        var t = (x.at || '').replace('T', ' ').slice(0, 16);
+        var t = dt(x.at);
         var line = (STATUS_AR[x.from_status] || x.from_status || '—') + ' ← ' + (STATUS_AR[x.to_status] || x.to_status) +
           ' · ' + (x.by_user || '') + (x.note ? ' · ' + x.note : '') + ' · ' + t;
         ul.appendChild(el('li', null, line));
