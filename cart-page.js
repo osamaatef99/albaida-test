@@ -381,6 +381,12 @@
   function showDone(res) {
     var o = res.order, items = res.items || [];
     lastOrder = { order: o, items: items };
+    // keep the one-time order token so this browser can reopen its own order later
+    try {
+      var mine = JSON.parse(localStorage.getItem('albaida_my_orders_v1') || '{}') || {};
+      mine[o.code] = { token: res.order_token || null, at: o.created_at || null, total: o.total };
+      localStorage.setItem('albaida_my_orders_v1', JSON.stringify(mine));
+    } catch (e) {}
     cart = {}; save(cart); render(); newIdem();
     wrap.textContent = '';
     var card = el('div', 'cp-card co-done');
