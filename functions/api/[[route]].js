@@ -325,7 +325,7 @@ async function checkCart(DB, body) {
   };
 }
 
-const PHONE_RE = /^(?:\+?20|0)?1[0125]\d{8}$/; // Egyptian mobiles: 010/011/012/015 + 8 digits, or +20…
+const PHONE_RE = /^(?:(?:\+?966|0)?5\d{8}|\+201[0125]\d{8})$/; // Saudi mobiles 05xxxxxxxx / +9665xxxxxxxx (a +20 number is accepted for testing only)
 const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 
 function randomCode(n) {
