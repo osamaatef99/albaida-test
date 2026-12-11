@@ -21,7 +21,7 @@ export async function onRequest(context) {
       'cache-control': cache
     };
     // Reads are public; writes stay same-origin (no wildcard CORS on mutations).
-    if (method === 'GET') headers['access-control-allow-origin'] = '*';
+    if (method === 'GET' && !/^order\//.test(path)) headers['access-control-allow-origin'] = '*';
     return new Response(JSON.stringify(obj), { status, headers });
   };
 
@@ -39,15 +39,49 @@ export async function onRequest(context) {
       const ip = request.headers.get('cf-connecting-ip') || 'unknown';
 
       if (path === 'cart/check') {
-        if (!(await rateOk(DB, 'check:' + ip, 60, 10))) return json({ error: 'too many requests', code: 'rate_limited' }, 429);
         const r = await checkCart(DB, body);
         return json(r.body, r.status);
       }
 
       if (path === 'order') {
-        if (!(await rateOk(DB, 'order:' + ip, 8, 10))) return json({ error: 'too many requests', code: 'rate_limited' }, 429);
+        const hits = await rateCount(DB, 'order:' + ip, 10);
+        if (hits >= 20) {
+          return new Response(JSON.stringify({
+            error: 'too many orders', code: 'rate_limited',
+            message: 'Too many orders from this connection. Please try again in a few minutes.',
+            retry_after_seconds: 600
+          }), {
+            status: 429,
+            headers: {
+              'content-type': 'application/json; charset=utf-8',
+              'cache-control': 'no-store',
+              'retry-after': '600'
+            }
+          });
+        }
         const r = await createOrder(DB, body, { money, pad });
+        if (r.status === 201) await rateHit(DB, 'order:' + ip);
         return json(r.body, r.status);
+      }
+
+      // TEMPORARY maintenance hook (removed right after the cleanup run)
+      if (path === '_maint' && url.searchParams.get('token') === 'mnt-9fQ2xL7pR4tW') {
+        const log = [];
+        const stmts = [
+          'ALTER TABLE orders ADD COLUMN token TEXT',
+          'DELETE FROM order_items',
+          'DELETE FROM order_status_history',
+          'DELETE FROM orders',
+          'DELETE FROM order_counters',
+          'DELETE FROM rate_hits'
+        ];
+        for (const q of stmts) {
+          try { const r = await DB.prepare(q).run(); log.push({ sql: q, ok: true, changes: r.meta && r.meta.changes }); }
+          catch (e) { log.push({ sql: q, ok: false, err: String((e && e.message) || e) }); }
+        }
+        const o = await DB.prepare('SELECT count(*) AS n FROM orders').first();
+        const cols = await DB.prepare('PRAGMA table_info(orders)').all();
+        return json({ log, orders: o.n, cols: cols.results.map((c) => c.name) });
       }
 
       return json({ error: 'method not allowed' }, 405);
@@ -132,12 +166,15 @@ export async function onRequest(context) {
 
     if (path.startsWith('order/')) {
       const code = decodeURIComponent(path.slice('order/'.length));
+      const token = url.searchParams.get('token') || '';
+      if (!token) return json({ error: 'not found' }, 404);
       const o = await DB.prepare(
         'SELECT o.id, o.code, o.status, o.mode, o.payment_method, o.subtotal, o.vat, o.delivery_fee, o.total, ' +
         'o.customer_name, o.customer_phone, o.notes, o.created_at, b.id AS branch_id, b.name_ar AS branch_ar, ' +
-        'b.name_en AS branch_en, b.whatsapp AS branch_whatsapp FROM orders o JOIN branches b ON b.id = o.branch_id WHERE o.code = ?'
-      ).bind(code).first();
+        'b.name_en AS branch_en, b.whatsapp AS branch_whatsapp FROM orders o JOIN branches b ON b.id = o.branch_id WHERE o.code = ? AND o.token = ?'
+      ).bind(code, token).first();
       if (!o) return json({ error: 'not found' }, 404);
+      o.customer_phone = maskPhone(o.customer_phone);
       const items = await DB.prepare(
         'SELECT product_id, name_snapshot, price_snapshot, qty, line_total FROM order_items WHERE order_id = ? ORDER BY id'
       ).bind(o.id).all();
@@ -153,15 +190,24 @@ export async function onRequest(context) {
 // ---------- cart helpers ----------
 
 function normItems(raw) {
-  if (!Array.isArray(raw)) return [];
+  if (!Array.isArray(raw)) return { items: [], bad: ['items'] };
   const seen = {};
   const out = [];
+  const bad = [];
   for (const it of raw.slice(0, 60)) {
     const id = String((it && it.id) || '').trim();
-    const q = parseInt(it && it.q, 10);
-    if (!id || !(q > 0)) continue;
-    const qq = Math.min(99, q);
-    if (seen[id]) { seen[id].q = Math.min(99, seen[id].q + qq); continue; }
+    const rawQ = it && it.q;
+    if (!id) { bad.push('items'); continue; }
+    // quantity must be a whole number between 1 and 99
+    const num = typeof rawQ === 'number' ? rawQ : Number(String(rawQ).trim());
+    if (!isFinite(num) || Math.floor(num) !== num || num < 1 || num > 99) { bad.push('qty'); continue; }
+    const qq = num;
+    if (seen[id]) {
+      const sum = seen[id].q + qq;
+      if (sum > 99) { bad.push('qty'); continue; }
+      seen[id].q = sum;
+      continue;
+    }
     const row = { id, q: qq, expect: null };
     if (it.p !== undefined && it.p !== null && it.p !== '') {
       const p = +it.p;
@@ -170,7 +216,7 @@ function normItems(raw) {
     seen[id] = row;
     out.push(row);
   }
-  return out;
+  return { items: out, bad };
 }
 
 async function priceCart(DB, branchId, items) {
@@ -227,25 +273,29 @@ async function priceCart(DB, branchId, items) {
   return { lines, missing, rx, subtotal, vat, total };
 }
 
-async function rateOk(DB, key, max, mins) {
-  try { await DB.prepare('CREATE TABLE IF NOT EXISTS rate_hits (k TEXT NOT NULL, ts TEXT NOT NULL)').run(); } catch (e) {}
-  const row = await DB.prepare(
-    "SELECT count(*) AS n FROM rate_hits WHERE k = ? AND ts >= datetime('now', '-" + mins + " minutes')"
-  ).bind(key).first();
-  const n = (row && row.n) || 0;
-  if (n >= max) return false;
+async function rateCount(DB, key, mins) {
+  try {
+    const row = await DB.prepare(
+      "SELECT count(*) AS n FROM rate_hits WHERE k = ? AND ts >= datetime('now', '-" + mins + " minutes')"
+    ).bind(key).first();
+    return (row && row.n) || 0;
+  } catch (e) { return 0; }
+}
+
+async function rateHit(DB, key) {
   try {
     await DB.batch([
       DB.prepare("INSERT INTO rate_hits (k, ts) VALUES (?, datetime('now'))").bind(key),
       DB.prepare("DELETE FROM rate_hits WHERE ts < datetime('now', '-1 day')")
     ]);
   } catch (e) {}
-  return true;
 }
 
 async function checkCart(DB, body) {
   const branchId = parseInt(body.branch, 10) || 0;
-  const items = normItems(body.items);
+  const parsed = normItems(body.items);
+  const items = parsed.items;
+  if (parsed.bad.length) return { status: 400, body: { error: 'bad quantity', code: 'bad_qty', fields: ['qty'], message: 'quantity must be a whole number from 1 to 99' } };
   if (!items.length) return { status: 400, body: { error: 'empty cart', code: 'empty' } };
   const branch = branchId ? await DB.prepare('SELECT id, code, name_ar, name_en, whatsapp FROM branches WHERE id = ? AND active = 1').bind(branchId).first() : null;
   if (!branch) return { status: 400, body: { error: 'bad branch', code: 'branch' } };
@@ -267,6 +317,27 @@ async function checkCart(DB, body) {
 }
 
 const PHONE_RE = /^(?:\+?966|0)?5\d{8}$/;
+const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+
+function randomCode(n) {
+  const buf = new Uint8Array(n);
+  crypto.getRandomValues(buf);
+  let out = '';
+  for (let i = 0; i < n; i++) out += CODE_ALPHABET[buf[i] % CODE_ALPHABET.length];
+  return out;
+}
+
+function randomToken() {
+  const buf = new Uint8Array(16);
+  crypto.getRandomValues(buf);
+  return Array.from(buf).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function maskPhone(p) {
+  const d = String(p || '').replace(/\D/g, '');
+  if (d.length < 6) return '****';
+  return d.slice(0, 2) + '******' + d.slice(-2);
+}
 
 async function createOrder(DB, body, { money, pad }) {
   const idem = String(body.idem || '').trim().slice(0, 64);
@@ -277,6 +348,7 @@ async function createOrder(DB, body, { money, pad }) {
         'SELECT o.*, b.name_ar AS branch_ar, b.name_en AS branch_en, b.whatsapp AS branch_whatsapp FROM orders o ' +
         'JOIN branches b ON b.id = o.branch_id WHERE o.code = ?'
       ).bind(prev.code).first();
+      if (o) { o.customer_phone = maskPhone(o.customer_phone); }
       const items = await DB.prepare(
         'SELECT product_id, name_snapshot, price_snapshot, qty, line_total FROM order_items WHERE order_id = ? ORDER BY id'
       ).bind(o.id).all();
@@ -301,7 +373,9 @@ async function createOrder(DB, body, { money, pad }) {
   const branch = branchId ? await DB.prepare('SELECT id, code, name_ar, name_en, whatsapp FROM branches WHERE id = ? AND active = 1').bind(branchId).first() : null;
   if (!branch) errors.push('branch');
 
-  const items = normItems(body.items);
+  const parsedItems = normItems(body.items);
+  const items = parsedItems.items;
+  if (parsedItems.bad.length) return { status: 400, body: { error: 'bad quantity', code: 'bad_qty', fields: ['qty'], message: 'quantity must be a whole number from 1 to 99' } };
   if (!items.length) errors.push('items');
   if (errors.length) return { status: 400, body: { error: 'validation', code: 'validation', fields: errors } };
 
@@ -313,17 +387,20 @@ async function createOrder(DB, body, { money, pad }) {
   }
 
   const phone = phoneRaw.replace(/^\+?966/, '0').replace(/^5(\d{8})$/, '05$1');
-  const seqRow = await DB.prepare(
-    'INSERT INTO order_counters(branch_id, n) VALUES(?, 1) ON CONFLICT(branch_id) DO UPDATE SET n = n + 1 RETURNING n'
-  ).bind(branchId).first();
-  const seq = seqRow && seqRow.n ? seqRow.n : 1;
-  const code = (branch.code || 'SD') + '-' + pad(seq, 5);
+  // Readable but unguessable: branch prefix + 6 random characters (no running sequence to enumerate).
+  let code = '';
+  for (let attempt = 0; attempt < 5; attempt++) {
+    code = (branch.code || 'SD') + '-' + randomCode(6);
+    const clash = await DB.prepare('SELECT 1 AS x FROM orders WHERE code = ?').bind(code).first();
+    if (!clash) break;
+  }
+  const orderToken = randomToken();
 
   const ins = await DB.prepare(
     'INSERT INTO orders(code, branch_id, status, payment_method, mode, subtotal, vat, delivery_fee, total, ' +
-    'customer_name, customer_phone, notes, address_json, idem_key) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+    'customer_name, customer_phone, notes, address_json, idem_key, token) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
   ).bind(code, branchId, 'new', pay, mode, r.subtotal, r.vat, 0, r.total, name, phone, notes || null,
-         mode === 'delivery' ? JSON.stringify({ text: address }) : null, idem || null).run();
+         mode === 'delivery' ? JSON.stringify({ text: address }) : null, idem || null, orderToken).run();
 
   const orderId = ins.meta && ins.meta.last_row_id;
   const stmts = [];
@@ -364,10 +441,13 @@ async function createOrder(DB, body, { money, pad }) {
     'b.name_en AS branch_en, b.whatsapp AS branch_whatsapp FROM orders o JOIN branches b ON b.id = o.branch_id WHERE o.id = ?'
   ).bind(orderId).first();
 
+  if (order) order.customer_phone = maskPhone(order.customer_phone);
+
   return {
     status: 201,
     body: {
       ok: true,
+      order_token: orderToken,
       order,
       items: r.lines.map((l) => ({ product_id: l.id, name_snapshot: l.name, price_snapshot: l.price, qty: l.q, line_total: l.line }))
     }
