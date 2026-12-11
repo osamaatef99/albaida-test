@@ -131,3 +131,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9dc4ea; outline-offse
   .adm-sheet-body{border-radius:18px; max-height:86vh; padding:22px}
   .adm-actions .adm-btn{flex:0 1 auto}
 }
+@media (max-width:480px){
+  .adm-sub{display:none}
+  #admWho{max-width:190px; font-size:12.5px}
+}
