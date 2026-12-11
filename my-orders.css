@@ -47,7 +47,7 @@ a{color:var(--p); text-decoration:none}
 .mo-item{display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:13.5px}
 .mo-item small{display:block; color:var(--muted)}
 .mo-total{display:flex; justify-content:space-between; padding-top:10px; font-weight:800}
-.mo-phone{direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums}
+.mo-phone,.dt{direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums}
 
 .mo-foot{
   display:flex; gap:16px; justify-content:center; padding:18px 14px 34px;
