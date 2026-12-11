@@ -43,6 +43,31 @@ export async function onRequest(context) {
         return json(r.body, r.status);
       }
 
+      // Customer order history: the browser sends the tokens it saved, never a query string.
+      if (path === 'my-orders') {
+        const raw = Array.isArray(body.tokens) ? body.tokens : [];
+        const tokens = raw.map((t) => String(t || '').trim().slice(0, 80)).filter((t) => /^[a-f0-9]{32}$/.test(t)).slice(0, 30);
+        if (!tokens.length) return json({ orders: [] });
+        const marks = tokens.map(() => '?').join(',');
+        const rows = await DB.prepare(
+          'SELECT o.id, o.code, o.status, o.mode, o.payment_method, o.subtotal, o.vat, o.delivery_fee, o.total, ' +
+          'o.customer_name, o.customer_phone, o.notes, o.created_at, o.token, b.id AS branch_id, b.name_ar AS branch_ar, ' +
+          'b.name_en AS branch_en, b.whatsapp AS branch_whatsapp FROM orders o JOIN branches b ON b.id = o.branch_id ' +
+          'WHERE o.token IN (' + marks + ') ORDER BY o.id DESC LIMIT 30'
+        ).bind(...tokens).all();
+        const list = [];
+        for (const o of rows.results) {
+          const items = await DB.prepare(
+            'SELECT product_id, name_snapshot, price_snapshot, qty, line_total FROM order_items WHERE order_id = ? ORDER BY id'
+          ).bind(o.id).all();
+          delete o.token;
+          o.customer_phone = maskPhone(o.customer_phone);
+          o.items = items.results;
+          list.push(o);
+        }
+        return json({ orders: list });
+      }
+
       if (path === 'order') {
         const hits = await rateCount(DB, 'order:' + ip, 10);
         if (hits >= 20) {
@@ -146,7 +171,11 @@ export async function onRequest(context) {
 
     if (path.startsWith('order/')) {
       const code = decodeURIComponent(path.slice('order/'.length));
-      const token = url.searchParams.get('token') || '';
+      // The order token travels in a header only. A token in the query string is rejected outright.
+      if (url.searchParams.has('token')) {
+        return json({ error: 'token must not be sent in the query string', code: 'bad_token_param', header: 'X-Order-Token' }, 400);
+      }
+      const token = orderTokenFromRequest(request);
       if (!token) return json({ error: 'not found' }, 404);
       const o = await DB.prepare(
         'SELECT o.id, o.code, o.status, o.mode, o.payment_method, o.subtotal, o.vat, o.delivery_fee, o.total, ' +
@@ -313,8 +342,15 @@ function randomToken() {
   return Array.from(buf).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function maskPhone(p) {
-  const d = String(p || '').replace(/\D/g, '');
+function orderTokenFromRequest(request) {
+  const h = request.headers.get('x-order-token');
+  if (h && h.trim()) return h.trim().slice(0, 80);
+  const a = request.headers.get('authorization') || '';
+  const m = /^Bearer\s+(.+)$/i.exec(a.trim());
+  return m ? m[1].trim().slice(0, 80) : '';
+}
+
+function maskPhone(p) {  const d = String(p || '').replace(/\D/g, '');
   if (d.length < 6) return '****';
   return d.slice(0, 2) + '******' + d.slice(-2);
 }
@@ -339,8 +375,19 @@ async function createOrder(DB, body, { money, pad }) {
   const errors = [];
   const name = String(body.name || '').trim().slice(0, 60);
   const phoneRaw = String(body.phone || '').replace(/[\s\-()]/g, '');
-  const mode = body.mode === 'delivery' ? 'delivery' : 'pickup';
-  const pay = body.pay === 'transfer' ? 'transfer' : 'cod';
+  // Only the documented values are accepted; anything else is a 400, never silently coerced.
+  const ALLOWED_MODE = ['delivery', 'pickup'];
+  const ALLOWED_PAY = ['cod', 'transfer'];
+  const modeRaw = body.mode === undefined || body.mode === null || body.mode === '' ? 'pickup' : String(body.mode);
+  const payRaw = body.pay === undefined || body.pay === null || body.pay === '' ? 'cod' : String(body.pay);
+  if (!ALLOWED_MODE.includes(modeRaw)) {
+    return { status: 400, body: { error: 'unsupported mode', code: 'bad_mode', field: 'mode', allowed: ALLOWED_MODE } };
+  }
+  if (!ALLOWED_PAY.includes(payRaw)) {
+    return { status: 400, body: { error: 'unsupported payment method', code: 'bad_pay', field: 'pay', allowed: ALLOWED_PAY } };
+  }
+  const mode = modeRaw;
+  const pay = payRaw;
   const address = String(body.address || '').trim().slice(0, 240);
   const notes = String(body.note || '').trim().slice(0, 300);
   const branchId = parseInt(body.branch, 10) || 0;
@@ -348,7 +395,6 @@ async function createOrder(DB, body, { money, pad }) {
   if (name.length < 2) errors.push('name');
   if (!PHONE_RE.test(phoneRaw)) errors.push('phone');
   if (mode === 'delivery' && address.length < 10) errors.push('address');
-  if (!['cod', 'transfer'].includes(pay)) errors.push('pay');
 
   const branch = branchId ? await DB.prepare('SELECT id, code, name_ar, name_en, whatsapp FROM branches WHERE id = ? AND active = 1').bind(branchId).first() : null;
   if (!branch) errors.push('branch');
