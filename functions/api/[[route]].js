@@ -64,26 +64,6 @@ export async function onRequest(context) {
         return json(r.body, r.status);
       }
 
-      // TEMPORARY maintenance hook (removed right after the cleanup run)
-      if (path === '_maint' && url.searchParams.get('token') === 'mnt-9fQ2xL7pR4tW') {
-        const log = [];
-        const stmts = [
-          'ALTER TABLE orders ADD COLUMN token TEXT',
-          'DELETE FROM order_items',
-          'DELETE FROM order_status_history',
-          'DELETE FROM orders',
-          'DELETE FROM order_counters',
-          'DELETE FROM rate_hits'
-        ];
-        for (const q of stmts) {
-          try { const r = await DB.prepare(q).run(); log.push({ sql: q, ok: true, changes: r.meta && r.meta.changes }); }
-          catch (e) { log.push({ sql: q, ok: false, err: String((e && e.message) || e) }); }
-        }
-        const o = await DB.prepare('SELECT count(*) AS n FROM orders').first();
-        const cols = await DB.prepare('PRAGMA table_info(orders)').all();
-        return json({ log, orders: o.n, cols: cols.results.map((c) => c.name) });
-      }
-
       return json({ error: 'method not allowed' }, 405);
     }
 
