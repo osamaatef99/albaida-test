@@ -16,6 +16,15 @@
   }
   function money(n) { return (Number(n) || 0).toFixed(2) + ' ج.م'; }
 
+  function dt(s) {
+    if (!s) return '';
+    var p = String(s).replace('T', ' ').split(' ');
+    var d = (p[0] || '').split('-');
+    var t = (p[1] || '').slice(0, 5);
+    if (d.length < 3) return String(s);
+    return d[2] + '/' + d[1] + ' · ' + t;
+  }
+
   function savedTokens() {
     try {
       var map = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
@@ -47,7 +56,7 @@
       meta.appendChild(el('span', null, MODE[o.mode] || o.mode || ''));
       meta.appendChild(el('span', null, PAY[o.payment_method] || o.payment_method || ''));
       meta.appendChild(el('span', 'mo-phone', o.customer_phone || ''));
-      meta.appendChild(el('span', null, (o.created_at || '').replace('T', ' ').slice(0, 16)));
+      meta.appendChild(el('span', 'dt', dt(o.created_at)));
       card.appendChild(meta);
 
       var items = el('div', 'mo-items');
