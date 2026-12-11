@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم — البيضاء</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<header class="adm-top">
+  <div class="adm-brand">
+    <span class="adm-logo">البيضاء</span>
+    <span class="adm-sub">لوحة التحكم</span>
+  </div>
+  <div class="adm-user" id="admUser" hidden>
+    <span id="admWho"></span>
+    <button type="button" class="adm-btn ghost" id="admLogout">خروج</button>
+  </div>
+</header>
+
+<main class="adm-main">
+
+  <!-- login -->
+  <section id="viewLogin" class="adm-card adm-login" hidden>
+    <h1>دخول الموظفين</h1>
+    <p class="adm-hint">البيانات دي للموظفين فقط. أي حد مش مسجّل مش هيشوف أي أوردر.</p>
+    <form id="loginForm" autocomplete="on">
+      <label>الإيميل
+        <input type="email" id="loginEmail" name="email" autocomplete="username" required>
+      </label>
+      <label>كلمة السر
+        <input type="password" id="loginPass" name="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="adm-btn primary" id="loginBtn">دخول</button>
+      <p class="adm-err" id="loginErr" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <!-- dashboard -->
+  <section id="viewApp" hidden>
+    <nav class="adm-tabs" id="admTabs">
+      <button type="button" class="adm-tab is-on" data-tab="orders">الأوردرات</button>
+      <button type="button" class="adm-tab" data-tab="stock">المخزون</button>
+    </nav>
+
+    <div id="tabOrders">
+      <div class="adm-filters">
+        <label>الفرع
+          <select id="fBranch"><option value="">كل الفروع</option></select>
+        </label>
+        <label>الحالة
+          <select id="fStatus">
+            <option value="">كل الحالات</option>
+            <option value="new">جديد</option>
+            <option value="confirmed">مؤكد</option>
+            <option value="ready">جاهز</option>
+            <option value="delivered">تم التسليم</option>
+            <option value="cancelled">ملغي</option>
+          </select>
+        </label>
+        <label class="adm-grow">بحث
+          <input type="search" id="fQ" placeholder="رقم الأوردر أو الموبايل" inputmode="search">
+        </label>
+      </div>
+      <p class="adm-meta" id="ordersMeta"></p>
+      <div class="adm-list" id="ordersList"></div>
+    </div>
+
+    <div id="tabStock" hidden>
+      <div class="adm-filters">
+        <label>الفرع
+          <select id="sBranch"><option value="">كل الفروع</option></select>
+        </label>
+        <label class="adm-grow">بحث
+          <input type="search" id="sQ" placeholder="كود أو اسم الصنف">
+        </label>
+        <label class="adm-check">
+          <input type="checkbox" id="sLow"> تحت الحد الأدنى
+        </label>
+      </div>
+      <p class="adm-meta" id="stockMeta"></p>
+      <div class="adm-list" id="stockList"></div>
+    </div>
+  </section>
+
+  <!-- order detail sheet -->
+  <div class="adm-sheet" id="orderSheet" hidden>
+    <div class="adm-sheet-bg" data-close="1"></div>
+    <div class="adm-sheet-body">
+      <button type="button" class="adm-sheet-x" data-close="1" aria-label="إغلاق">×</button>
+      <div id="orderDetail"></div>
+    </div>
+  </div>
+</main>
+<script src="/admin.js" defer></script>
+</body>
+</html>
