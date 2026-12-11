@@ -32,7 +32,7 @@
     });
   }
 
-  function money(n) { return (Number(n) || 0).toFixed(2) + ' ج.م'; }
+  function money(n) { return (Number(n) || 0).toFixed(2) + ' ر.س'; }
 
   function dt(s) {
     if (!s) return '';
