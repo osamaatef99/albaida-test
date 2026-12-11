@@ -235,18 +235,18 @@
     box.appendChild(el('span', 'adm-pill st-' + o.status, STATUS_AR[o.status] || o.status));
 
     var kv = el('dl', 'adm-kv');
-    function add(k, v) {
+    function add(k, v, cls) {
       kv.appendChild(el('dt', null, k));
-      kv.appendChild(el('dd', null, v == null || v === '' ? '—' : String(v)));
+      kv.appendChild(el('dd', cls || null, v == null || v === '' ? '—' : String(v)));
     }
     add('الفرع', o.branch_ar);
     add('العميل', o.customer_name);
-    add('الموبايل', o.customer_phone);
+    add('الموبايل', o.customer_phone, 'adm-phone');
     add('الطريقة', MODE_AR[o.mode] || o.mode);
     add('الدفع', PAY_AR[o.payment] || o.payment);
     add('العنوان', o.address);
     add('ملاحظات', o.notes);
-    add('التاريخ', dt(o.created_at));
+    add('التاريخ', dt(o.created_at), 'dt');
     box.appendChild(kv);
 
     var items = el('div', 'adm-items');
