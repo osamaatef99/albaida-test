@@ -81,6 +81,7 @@
   var priceWarned = false;
   var lastOrder = null;
   var hasUnavailable = false;
+  var priceNotices = [];
   var unavailableIds = [];
   var noticeBox = $('#cpNotice');
 
@@ -153,7 +154,7 @@
   function showNotice(blocks) {
     if (!noticeBox) return;
     noticeBox.textContent = '';
-    blocks.forEach(function (b) {
+    priceNotices.concat(blocks).forEach(function (b) {
       var box = el('div', 'co-warn');
       box.appendChild(el('strong', null, b.title));
       box.appendChild(el('p', null, b.body));
@@ -178,11 +179,11 @@
       var blocks = [];
       var changed = (res.lines || []).filter(function (l) { return l.price_changed; });
       if (changed.length) {
-        applyLines(res.lines || []);
-        blocks.push({
+        priceNotices = [{
           title: S.pricesUpdated, body: S.changedBody,
           items: changed.map(function (l) { return l.name + ': ' + money(l.expected) + ' → ' + money(l.price) + ' ' + S.cur; })
-        });
+        }];
+        applyLines(res.lines || []);
       }
       var missing = res.missing || [];
       var rx = res.rx || [];
