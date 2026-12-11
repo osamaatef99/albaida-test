@@ -30,7 +30,7 @@ export async function onRequest(context) {
 
     return out({ error: 'not found' }, 404);
   } catch (e) {
-    return out({ error: 'server error' }, 500);
+    return out({ error: 'server error', detail: String((e && e.message) || e).slice(0, 300) }, 500);
   }
 }
 
