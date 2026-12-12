@@ -13,12 +13,22 @@ export async function onRequest(context) {
   if (!DB) return out({ error: 'DB binding missing' }, 500);
 
   try {
+    if (path === 'csrf') {
+      const token = randomId(24);
+      return out({ ok: true }, 200, { 'set-cookie': 'ab_csrf=' + token + '; Path=/admin-api; Secure; SameSite=Lax; Max-Age=86400' });
+    }
     if (path === 'login' && method === 'POST') return await login(DB, request, url);
     if (path === 'logout' && method === 'POST') return await logout(DB, request);
-    if (path === 'setup' && method === 'POST') return await setup(DB, request, url);
 
     const staff = await currentStaff(DB, request);
     if (!staff) return out({ error: 'not found' }, 404);
+
+    // Double-submit CSRF: every state change from the dashboard carries the cookie value in a header.
+    if (method !== 'GET') {
+      const c = cookieValue(request, 'ab_csrf');
+      const h = (request.headers.get('x-csrf-token') || '').trim();
+      if (!c || !h || c !== h || c.length < 24) return out({ error: 'missing or bad csrf token', code: 'csrf' }, 403);
+    }
 
     if (path === 'me') return out({ staff: publicStaff(staff) });
     if (path === 'branches') return await listBranches(DB, staff);
@@ -74,6 +84,15 @@ function cookies(request) {
   return out;
 }
 
+function cookieValue(request, name) {
+  const raw = request.headers.get('cookie') || '';
+  for (const part of raw.split(';')) {
+    const i = part.indexOf('=');
+    if (i > 0 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
+  }
+  return '';
+}
+
 const COOKIE = 'ab_admin';
 const SESSION_HOURS = 8;
 
@@ -117,7 +136,10 @@ async function login(DB, request, url) {
   if ((hits && hits.n) >= 10) {
     return out({ error: 'too many attempts', message: 'Too many sign-in attempts. Try again in a few minutes.' }, 429, { 'retry-after': '600' });
   }
-  await DB.prepare("INSERT INTO login_hits (k, ts) VALUES (?, datetime('now'))").bind('login:' + ip).run();
+  await DB.batch([
+    DB.prepare("INSERT INTO login_hits (k, ts) VALUES (?, datetime('now'))").bind('login:' + ip),
+    DB.prepare("DELETE FROM login_hits WHERE ts < datetime('now', '-1 day')")
+  ]);
 
   const staff = await DB.prepare('SELECT * FROM staff WHERE lower(email) = ? AND active = 1').bind(email).first();
   if (!staff || !staff.password_hash) return out({ error: 'not found' }, 404);
@@ -132,31 +154,20 @@ async function login(DB, request, url) {
   await DB.prepare("DELETE FROM staff_sessions WHERE expires_at < datetime('now')").run();
 
   return out({ ok: true, staff: publicStaff(staff) }, 200, {
-    'set-cookie': COOKIE + '=' + sid + '; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=' + SESSION_HOURS * 3600
+    'set-cookie': COOKIE + '=' + sid + '; Path=/admin-api; HttpOnly; Secure; SameSite=Lax; Max-Age=' + SESSION_HOURS * 3600
   });
 }
 
 async function logout(DB, request) {
   const id = cookies(request)[COOKIE];
-  if (id) { try { await DB.prepare('DELETE FROM staff_sessions WHERE id = ?').bind(id).run(); } catch (e) {} }
-  return out({ ok: true }, 200, { 'set-cookie': COOKIE + '=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0' });
-}
-
-// One-time bootstrap: only works while no staff account has a password yet.
-async function setup(DB, request, url) {
-  await ensureSchema(DB);
-  const existing = await DB.prepare('SELECT count(*) AS n FROM staff WHERE password_hash IS NOT NULL').first();
-  if (existing && existing.n > 0) return out({ error: 'not found' }, 404);
-  const body = await request.json().catch(() => ({}));
-  const email = String(body.email || '').trim().toLowerCase();
-  const name = String(body.name || 'Admin').trim();
-  const password = String(body.password || '');
-  if (!email || password.length < 12) return out({ error: 'weak' }, 400);
-  const h = await hashPassword(password);
-  const row = await DB.prepare(
-    "INSERT INTO staff (name, email, role, branch_id, active, password_hash, password_salt) VALUES (?,?,?,?,1,?,?)"
-  ).bind(name, email, 'company_admin', null, h.hash, h.salt).run();
-  return out({ ok: true, staff_id: row.meta && row.meta.last_row_id });
+  if (id) {
+    try {
+      const row = await DB.prepare('SELECT staff_id FROM staff_sessions WHERE id = ?').bind(id).first();
+      if (row) await DB.prepare('DELETE FROM staff_sessions WHERE staff_id = ?').bind(row.staff_id).run();
+      else await DB.prepare('DELETE FROM staff_sessions WHERE id = ?').bind(id).run();
+    } catch (e) {}
+  }
+  return out({ ok: true }, 200, { 'set-cookie': COOKIE + '=; Path=/admin-api; HttpOnly; Secure; SameSite=Lax; Max-Age=0' });
 }
 
 // ---------- scope ----------
@@ -340,6 +351,12 @@ async function listInventory(DB, staff, url) {
 
 async function setInventory(DB, staff, request) {
   if (!['company_admin', 'branch_manager'].includes(staff.role)) return out({ error: 'not found' }, 404);
+  try {
+    await DB.prepare(
+      'CREATE TABLE IF NOT EXISTS inventory_log (id INTEGER PRIMARY KEY AUTOINCREMENT, branch_id INTEGER NOT NULL, ' +
+      "product_id TEXT NOT NULL, old_qty INTEGER, new_qty INTEGER, min_qty INTEGER, by_user TEXT, at TEXT NOT NULL DEFAULT (datetime('now')))"
+    ).run();
+  } catch (e) {}
   const body = await request.json().catch(() => ({}));
   const scope = scopeBranch(staff);
   const branchId = scope || parseInt(body.branch_id, 10);
@@ -347,9 +364,15 @@ async function setInventory(DB, staff, request) {
   const qty = parseInt(body.qty, 10);
   const minQty = body.min_qty === undefined ? null : parseInt(body.min_qty, 10);
   if (!branchId || !productId || !isFinite(qty) || qty < 0 || qty > 100000) return out({ error: 'bad input' }, 400);
+  const before = await DB.prepare('SELECT qty FROM inventory WHERE branch_id = ? AND product_id = ?').bind(branchId, productId).first();
   const upd = await DB.prepare(
     "UPDATE inventory SET qty = ?, tracked = 1, min_qty = COALESCE(?, min_qty), updated_at = datetime('now') WHERE branch_id = ? AND product_id = ?"
   ).bind(qty, isFinite(minQty) ? minQty : null, branchId, productId).run();
   if (!upd.meta || upd.meta.changes !== 1) return out({ error: 'not found' }, 404);
+  try {
+    await DB.prepare(
+      'INSERT INTO inventory_log (branch_id, product_id, old_qty, new_qty, min_qty, by_user) VALUES (?,?,?,?,?,?)'
+    ).bind(branchId, productId, before ? before.qty : null, qty, isFinite(minQty) ? minQty : null, staff.name).run();
+  } catch (e) {}
   return out({ ok: true, branch_id: branchId, product_id: productId, qty });
 }
