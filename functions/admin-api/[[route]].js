@@ -58,7 +58,13 @@ function out(obj, status = 200, extra) {
     'referrer-policy': 'same-origin'
   };
   if (extra) Object.assign(headers, extra);
-  return new Response(JSON.stringify(obj), { status, headers });
+  const h = new Headers();
+  Object.keys(headers).forEach((k) => {
+    const v = headers[k];
+    if (Array.isArray(v)) v.forEach((one) => h.append(k, one));
+    else h.set(k, v);
+  });
+  return new Response(JSON.stringify(obj), { status, headers: h });
 }
 
 // ---------- crypto ----------
@@ -158,7 +164,10 @@ async function login(DB, request, url) {
   await DB.prepare("DELETE FROM staff_sessions WHERE expires_at < datetime('now')").run();
 
   return out({ ok: true, staff: publicStaff(staff) }, 200, {
-    'set-cookie': COOKIE + '=' + sid + '; Path=/admin-api; HttpOnly; Secure; SameSite=Lax; Max-Age=' + SESSION_HOURS * 3600
+    'set-cookie': [
+      COOKIE + '=' + sid + '; Path=/admin-api; HttpOnly; Secure; SameSite=Lax; Max-Age=' + SESSION_HOURS * 3600,
+      COOKIE + '=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0'
+    ]
   });
 }
 
@@ -171,7 +180,12 @@ async function logout(DB, request) {
       else await DB.prepare('DELETE FROM staff_sessions WHERE id = ?').bind(id).run();
     } catch (e) {}
   }
-  return out({ ok: true }, 200, { 'set-cookie': COOKIE + '=; Path=/admin-api; HttpOnly; Secure; SameSite=Lax; Max-Age=0' });
+  return out({ ok: true }, 200, {
+    'set-cookie': [
+      COOKIE + '=; Path=/admin-api; HttpOnly; Secure; SameSite=Lax; Max-Age=0',
+      COOKIE + '=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0'
+    ]
+  });
 }
 
 // ---------- scope ----------
