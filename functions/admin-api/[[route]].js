@@ -15,7 +15,7 @@ export async function onRequest(context) {
   try {
     if (path === 'csrf') {
       const token = randomId(24);
-      return out({ ok: true }, 200, { 'set-cookie': 'ab_csrf_admin=' + token + '; Path=/admin-api; Secure; SameSite=Lax; Max-Age=86400' });
+      return out({ ok: true }, 200, { 'set-cookie': 'ab_csrf_admin=' + token + '; Path=/; Secure; SameSite=Lax; Max-Age=86400' });
     }
     if (path === 'login' && method === 'POST') return await login(DB, request, url);
     if (path === 'logout' && method === 'POST') return await logout(DB, request);
