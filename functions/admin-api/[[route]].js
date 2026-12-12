@@ -15,7 +15,7 @@ export async function onRequest(context) {
   try {
     if (path === 'csrf') {
       const token = randomId(24);
-      return out({ ok: true }, 200, { 'set-cookie': 'ab_csrf_admin=' + token + '; Path=/; Secure; SameSite=Lax; Max-Age=86400' });
+      return out({ ok: true }, 200, { 'set-cookie': 'ab_xsrf=' + token + '; Path=/; Secure; SameSite=Lax; Max-Age=86400' });
     }
     if (path === 'login' && method === 'POST') return await login(DB, request, url);
     if (path === 'logout' && method === 'POST') return await logout(DB, request);
@@ -25,7 +25,7 @@ export async function onRequest(context) {
 
     // Double-submit CSRF: every state change from the dashboard carries the cookie value in a header.
     if (method !== 'GET') {
-      const c = cookieValue(request, 'ab_csrf_admin');
+      const c = cookieValue(request, 'ab_xsrf');
       const h = (request.headers.get('x-csrf-token') || '').trim();
       if (!c || !h || c !== h || c.length < 24) return out({ error: 'missing or bad csrf token', code: 'csrf' }, 403);
     }
