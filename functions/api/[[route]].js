@@ -3,6 +3,9 @@
 // POST /api/cart/check  -> current prices + availability for a cart
 // POST /api/order       -> create an order (idempotent, stock checked once)
 // GET  /api/order/:code -> order + items
+// Customer accounts: POST /api/auth/register, /api/auth/login, /api/auth/logout;
+// GET /api/auth/me, GET /api/addresses, POST /api/addresses, POST /api/addresses/delete,
+// GET /api/my-orders (session) — orders are tied to customer_id once signed in.
 export async function onRequest(context) {
   const { request, env } = context;
   let url;
@@ -15,11 +18,12 @@ export async function onRequest(context) {
   const DB = env.DB;
   const method = request.method;
 
-  const json = (obj, status = 200, cache = 'no-store') => {
+  const json = (obj, status = 200, cache = 'no-store', extra) => {
     const headers = {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': cache
     };
+    if (extra) Object.assign(headers, extra);
     // Reads are public; writes stay same-origin (no wildcard CORS on mutations).
     if (method === 'GET' && !/^order\//.test(path)) headers['access-control-allow-origin'] = '*';
     return new Response(JSON.stringify(obj), { status, headers });
@@ -37,6 +41,28 @@ export async function onRequest(context) {
       try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
 
       const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+
+      if (path === 'auth/register') {
+        const r = await registerCustomer(DB, body, request);
+        return json(r.body, r.status, 'no-store', r.headers);
+      }
+      if (path === 'auth/login') {
+        const r = await loginCustomer(DB, body, request);
+        return json(r.body, r.status, 'no-store', r.headers);
+      }
+      if (path === 'auth/logout') {
+        const sid = cookieValue(request, CUST_COOKIE);
+        if (sid) { try { await DB.prepare('DELETE FROM customer_sessions WHERE id = ?').bind(sid).run(); } catch (e) {} }
+        return json({ ok: true }, 200);
+      }
+      if (path === 'addresses' || path === 'addresses/delete') {
+        const me = await currentCustomer(DB, request);
+        if (!me) return json({ error: 'not signed in', code: 'auth_required' }, 401);
+        const r = path === 'addresses'
+          ? await addAddress(DB, me, body)
+          : await deleteAddress(DB, me, body);
+        return json(r.body, r.status);
+      }
 
       if (path === 'cart/check') {
         const r = await checkCart(DB, body);
@@ -84,7 +110,8 @@ export async function onRequest(context) {
             }
           });
         }
-        const r = await createOrder(DB, body, { money, pad });
+        const me = await currentCustomer(DB, request);
+        const r = await createOrder(DB, body, { money, pad, customerId: me ? me.id : null });
         if (r.status === 201) await rateHit(DB, 'order:' + ip);
         return json(r.body, r.status);
       }
@@ -190,10 +217,198 @@ export async function onRequest(context) {
       return json({ order: o, items: items.results });
     }
 
+    if (path === 'auth/me') {
+      const me = await currentCustomer(DB, request);
+      return json({ customer: me || null });
+    }
+
+    if (path === 'addresses') {
+      const me = await currentCustomer(DB, request);
+      if (!me) return json({ error: 'not signed in', code: 'auth_required' }, 401);
+      const rows = await DB.prepare(
+        'SELECT id, label, city, district, street, is_default FROM addresses WHERE customer_id = ? ORDER BY is_default DESC, id DESC'
+      ).bind(me.id).all();
+      return json({ addresses: rows.results });
+    }
+
+    if (path === 'my-orders') {
+      const me = await currentCustomer(DB, request);
+      if (!me) return json({ error: 'not signed in', code: 'auth_required', orders: [] }, 401);
+      const rows = await DB.prepare(
+        'SELECT o.id, o.code, o.status, o.mode, o.payment_method, o.subtotal, o.vat, o.delivery_fee, o.total, ' +
+        'o.customer_name, o.customer_phone, o.notes, o.created_at, b.id AS branch_id, b.name_ar AS branch_ar, ' +
+        'b.name_en AS branch_en, b.whatsapp AS branch_whatsapp FROM orders o JOIN branches b ON b.id = o.branch_id ' +
+        'WHERE o.customer_id = ? ORDER BY o.id DESC LIMIT 50'
+      ).bind(me.id).all();
+      const list = [];
+      for (const o of rows.results) {
+        const items = await DB.prepare(
+          'SELECT product_id, name_snapshot, price_snapshot, qty, line_total FROM order_items WHERE order_id = ? ORDER BY id'
+        ).bind(o.id).all();
+        o.customer_phone = maskPhone(o.customer_phone);
+        o.items = items.results;
+        list.push(o);
+      }
+      return json({ orders: list });
+    }
+
     return json({ error: 'not found', path }, 404);
   } catch (e) {
     return json({ error: String((e && e.message) || e) }, 500);
   }
+}
+
+// ---------- customer accounts ----------
+const CUST_COOKIE = 'ab_cust';
+const CUST_DAYS = 30;
+
+function cookieValue(request, name) {
+  const raw = request.headers.get('cookie') || '';
+  for (const part of raw.split(';')) {
+    const i = part.indexOf('=');
+    if (i > 0 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
+  }
+  return '';
+}
+
+function b64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); }
+function unb64(str) { return Uint8Array.from(atob(str), (c) => c.charCodeAt(0)); }
+
+async function pbkdf2(password, saltB64) {
+  const salt = saltB64 ? unb64(saltB64) : crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, key, 256);
+  return { hash: b64(bits), salt: b64(salt) };
+}
+
+async function ensureCustomerSchema(DB) {
+  try { await DB.prepare('ALTER TABLE customers ADD COLUMN password_hash TEXT').run(); } catch (e) {}
+  try { await DB.prepare('ALTER TABLE customers ADD COLUMN password_salt TEXT').run(); } catch (e) {}
+  try {
+    await DB.prepare(
+      "CREATE TABLE IF NOT EXISTS customer_sessions (id TEXT PRIMARY KEY, customer_id INTEGER NOT NULL, " +
+      "created_at TEXT NOT NULL DEFAULT (datetime('now')), expires_at TEXT NOT NULL, ip TEXT)"
+    ).run();
+  } catch (e) {}
+}
+
+async function currentCustomer(DB, request) {
+  const sid = cookieValue(request, CUST_COOKIE);
+  if (!sid) return null;
+  try {
+    return await DB.prepare(
+      'SELECT c.id, c.name, c.phone, c.email FROM customer_sessions s JOIN customers c ON c.id = s.customer_id ' +
+      "WHERE s.id = ? AND s.expires_at > datetime('now')"
+    ).bind(sid).first() || null;
+  } catch (e) { return null; }
+}
+
+function sessionCookie(sid) {
+  return { 'set-cookie': CUST_COOKIE + '=' + sid + '; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=' + (CUST_DAYS * 86400) };
+}
+
+function normPhone(raw) {
+  const p = String(raw || '').replace(/[\s\-()]/g, '');
+  return PHONE_RE.test(p) ? p : '';
+}
+
+async function registerCustomer(DB, body, request) {
+  await ensureCustomerSchema(DB);
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const hits = await rateCount(DB, 'reg:' + ip, 10);
+  if (hits >= 8) return { status: 429, body: { error: 'too many attempts', code: 'rate_limited', retry_after_seconds: 600 } };
+
+  const name = String(body.name || '').trim().slice(0, 60);
+  const phone = normPhone(body.phone);
+  const password = String(body.password || '');
+  const email = String(body.email || '').trim().toLowerCase().slice(0, 120);
+  const fields = [];
+  if (name.length < 2) fields.push('name');
+  if (!phone) fields.push('phone');
+  if (password.length < 8) fields.push('password');
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fields.push('email');
+  if (fields.length) {
+    return { status: 400, body: { error: 'validation', code: 'validation', fields, message: 'check name, phone (05xxxxxxxx), password (8+ chars)' } };
+  }
+
+  const dupe = await DB.prepare('SELECT id FROM customers WHERE phone = ?').bind(phone).first();
+  if (dupe) return { status: 409, body: { error: 'account exists', code: 'phone_taken', message: 'فيه حساب مسجل بالرقم ده. جرب تسجيل الدخول.' } };
+
+  const h = await pbkdf2(password);
+  const ins = await DB.prepare(
+    'INSERT INTO customers (phone, email, name, password_hash, password_salt) VALUES (?,?,?,?,?)'
+  ).bind(phone, email || null, name, h.hash, h.salt).run();
+  const id = ins.meta && ins.meta.last_row_id;
+  await rateHit(DB, 'reg:' + ip);
+
+  const sid = randomToken() + randomToken();
+  await DB.prepare(
+    "INSERT INTO customer_sessions (id, customer_id, expires_at, ip) VALUES (?, ?, datetime('now','+" + CUST_DAYS + " days'), ?)"
+  ).bind(sid, id, ip).run();
+  await DB.prepare("DELETE FROM customer_sessions WHERE expires_at < datetime('now')").run();
+
+  return { status: 201, body: { ok: true, customer: { id, name, phone, email: email || null } }, headers: sessionCookie(sid) };
+}
+
+async function loginCustomer(DB, body, request) {
+  await ensureCustomerSchema(DB);
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const hits = await rateCount(DB, 'login:' + ip, 10);
+  if (hits >= 10) return { status: 429, body: { error: 'too many attempts', code: 'rate_limited', retry_after_seconds: 600 } };
+
+  const idRaw = String(body.phone || body.email || '').trim();
+  const password = String(body.password || '');
+  if (!idRaw || !password) return { status: 400, body: { error: 'missing credentials', code: 'validation', fields: ['phone', 'password'] } };
+
+  const phone = normPhone(idRaw);
+  const row = phone
+    ? await DB.prepare('SELECT * FROM customers WHERE phone = ?').bind(phone).first()
+    : await DB.prepare('SELECT * FROM customers WHERE lower(email) = ?').bind(idRaw.toLowerCase()).first();
+
+  await rateHit(DB, 'login:' + ip);
+  if (!row || !row.password_hash) return { status: 401, body: { error: 'wrong credentials', code: 'bad_credentials', message: 'الرقم أو كلمة السر غلط.' } };
+
+  const calc = await pbkdf2(password, row.password_salt);
+  if (calc.hash !== row.password_hash) return { status: 401, body: { error: 'wrong credentials', code: 'bad_credentials', message: 'الرقم أو كلمة السر غلط.' } };
+
+  const sid = randomToken() + randomToken();
+  await DB.prepare(
+    "INSERT INTO customer_sessions (id, customer_id, expires_at, ip) VALUES (?, ?, datetime('now','+" + CUST_DAYS + " days'), ?)"
+  ).bind(sid, row.id, ip).run();
+  await DB.prepare("DELETE FROM customer_sessions WHERE expires_at < datetime('now')").run();
+
+  return { status: 200, body: { ok: true, customer: { id: row.id, name: row.name, phone: row.phone, email: row.email } }, headers: sessionCookie(sid) };
+}
+
+async function addAddress(DB, me, body) {
+  const label = String(body.label || '').trim().slice(0, 30);
+  const city = String(body.city || '').trim().slice(0, 40);
+  const district = String(body.district || '').trim().slice(0, 60);
+  const street = String(body.street || '').trim().slice(0, 160);
+  const fields = [];
+  if (!city) fields.push('city');
+  if (!district) fields.push('district');
+  if (street.length < 5) fields.push('street');
+  if (fields.length) return { status: 400, body: { error: 'validation', code: 'validation', fields } };
+
+  const count = await DB.prepare('SELECT count(*) AS n FROM addresses WHERE customer_id = ?').bind(me.id).first();
+  if ((count && count.n) >= 10) return { status: 400, body: { error: 'too many addresses', code: 'limit', message: 'أقصى عدد عناوين ١٠.' } };
+
+  const wantDefault = body.is_default === true || body.is_default === 1 || (count && count.n === 0);
+  const stmts = [];
+  if (wantDefault) stmts.push(DB.prepare('UPDATE addresses SET is_default = 0 WHERE customer_id = ?').bind(me.id));
+  stmts.push(DB.prepare('INSERT INTO addresses (customer_id, label, city, district, street, is_default) VALUES (?,?,?,?,?,?)')
+    .bind(me.id, label || null, city, district, street, wantDefault ? 1 : 0));
+  await DB.batch(stmts);
+  return { status: 201, body: { ok: true } };
+}
+
+async function deleteAddress(DB, me, body) {
+  const id = parseInt(body.id, 10) || 0;
+  if (!id) return { status: 400, body: { error: 'bad id', code: 'validation', fields: ['id'] } };
+  const del = await DB.prepare('DELETE FROM addresses WHERE id = ? AND customer_id = ?').bind(id, me.id).run();
+  if (!del.meta || del.meta.changes !== 1) return { status: 404, body: { error: 'not found' } };
+  return { status: 200, body: { ok: true } };
 }
 
 // ---------- cart helpers ----------
@@ -355,7 +570,7 @@ function maskPhone(p) {  const d = String(p || '').replace(/\D/g, '');
   return d.slice(0, 2) + '******' + d.slice(-2);
 }
 
-async function createOrder(DB, body, { money, pad }) {
+async function createOrder(DB, body, { money, pad, customerId }) {
   const idem = String(body.idem || '').trim().slice(0, 64);
   if (idem) {
     const prev = await DB.prepare('SELECT code FROM orders WHERE idem_key = ?').bind(idem).first();
@@ -424,9 +639,9 @@ async function createOrder(DB, body, { money, pad }) {
 
   const ins = await DB.prepare(
     'INSERT INTO orders(code, branch_id, status, payment_method, mode, subtotal, vat, delivery_fee, total, ' +
-    'customer_name, customer_phone, notes, address_json, idem_key, token) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+    'customer_name, customer_phone, notes, address_json, idem_key, token, customer_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
   ).bind(code, branchId, 'new', pay, mode, r.subtotal, r.vat, 0, r.total, name, phone, notes || null,
-         mode === 'delivery' ? JSON.stringify({ text: address }) : null, idem || null, orderToken).run();
+         mode === 'delivery' ? JSON.stringify({ text: address }) : null, idem || null, orderToken, customerId || null).run();
 
   const orderId = ins.meta && ins.meta.last_row_id;
   const stmts = [];
