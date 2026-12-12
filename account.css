@@ -1,0 +1,71 @@
+/* Al-Baida customer account */
+:root{
+  --p:#1a73c0; --pd:#0d1836; --ink:#14213d; --muted:#4d607e;
+  --bg:#f4f7fc; --card:#fff; --alt:#eef4fb; --line:#d9e5f3;
+  --ok:#1f7a4d; --okbg:#e7f6ee; --warn:#8a5a00; --warnbg:#fff7e0; --red:#b42318; --redbg:#fdeceb;
+  --r:14px; --sh:0 2px 10px rgba(13,24,54,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.7;
+  font-family:"Cairo","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--p); text-decoration:none}
+button{font:inherit}
+[hidden]{display:none !important}
+
+.ac-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; background:var(--pd); color:#fff; position:sticky; top:0; z-index:10}
+.ac-logo{color:#fff; font-weight:800; font-size:19px}
+.ac-cart{color:#cfe3f7; font-size:13.5px; border:1px solid rgba(255,255,255,.35); padding:6px 12px; border-radius:999px}
+
+.ac-main{max-width:640px; margin:0 auto; padding:18px 14px 40px}
+.ac-h1{margin:0 0 4px; font-size:22px}
+.ac-h2{margin:22px 0 8px; font-size:17px}
+.ac-sub{margin:0 0 16px; font-size:13.5px; color:var(--muted)}
+
+.ac-tabs{display:flex; gap:8px; margin:0 0 14px}
+.ac-tab{flex:1; padding:10px 8px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--muted); font-weight:700; cursor:pointer; min-height:44px}
+.ac-tab.is-on{background:var(--p); border-color:var(--p); color:#fff}
+
+.ac-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh); padding:16px; margin:0 0 14px}
+.ac-cardtitle{margin:0 0 12px; font-weight:800; font-size:15px}
+label{display:block; font-size:13px; color:var(--muted); margin-bottom:12px}
+input[type=text],input[type=tel],input[type=email],input[type=password]{
+  display:block; width:100%; margin-top:5px; padding:11px 12px; font:inherit; font-size:15px;
+  color:var(--ink); background:#fff; border:1px solid #c6d6ea; border-radius:10px; -webkit-appearance:none; appearance:none;
+}
+input:focus{outline:2px solid #9dc4ea; outline-offset:1px; border-color:var(--p)}
+.ac-two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.ac-check{display:flex; align-items:center; gap:8px; font-size:14px; color:var(--ink)}
+.ac-check input{width:20px; height:20px; margin:0}
+
+.ac-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 16px; border-radius:10px; border:1px solid transparent; cursor:pointer; font-weight:700; font-size:15px; background:var(--alt); color:var(--ink); min-height:44px}
+.ac-btn.primary{background:var(--p); color:#fff}
+.ac-btn.primary[disabled]{opacity:.6; cursor:default}
+.ac-btn.ghost{background:transparent; color:var(--muted); border-color:var(--line); min-height:40px; padding:7px 14px; font-size:13.5px}
+.ac-btn.wide{width:100%}
+
+.ac-msg{margin:10px 0 0; font-size:13px; padding:8px 10px; border-radius:10px; background:var(--warnbg); border:1px solid #f0dca0; color:#5c4708}
+.ac-msg.err{background:var(--redbg); border-color:#f3c9c5; color:var(--red)}
+.ac-msg.ok{background:var(--okbg); border-color:#bfe6d1; color:var(--ok)}
+
+.ac-hello{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:12px}
+.ac-actions{display:flex; gap:8px; margin:0 0 6px}
+.ac-actions .ac-btn{flex:1}
+
+.ac-list{display:grid; gap:10px; margin-bottom:14px}
+.ac-addr{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh); padding:12px 13px; display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+.ac-addr b{display:block; font-size:14.5px}
+.ac-addr small{display:block; color:var(--muted); font-size:13px}
+.ac-tag{font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:#e8f1fd; color:#12589a; white-space:nowrap}
+.ac-del{border:0; background:transparent; color:var(--red); font-size:13px; cursor:pointer; padding:4px 6px}
+.ac-empty{color:var(--muted); font-size:13.5px; background:#fff; border:1px dashed var(--line); border-radius:var(--r); padding:16px; text-align:center}
+
+.ac-foot{display:flex; gap:16px; justify-content:center; padding:18px 14px 34px; font-size:13.5px; color:var(--muted)}
+
+@media (min-width:700px){
+  .ac-main{padding:26px 20px 50px}
+  .ac-h1{font-size:26px}
+}
