@@ -1,0 +1,2 @@
+/* moved out of the page so the CSP can stay strict */
+(function(){var h=document.getElementById("scene");if(!h)return;try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;}catch(e){}var raf=0;function up(){raf=0;var y=window.pageYOffset||document.documentElement.scrollTop||0;if(y>window.innerHeight*1.4)return;h.style.setProperty("--py-line",(y*0.02).toFixed(2)+"px");h.style.setProperty("--py-light",(y*0.04).toFixed(2)+"px");}window.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(up);},{passive:true});up();})();
