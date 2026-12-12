@@ -138,7 +138,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9dc4ea; outline-offse
 
 .adm-bell{position:relative; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:transparent; color:#dbe8f7; cursor:pointer}
 .adm-bell:active{filter:brightness(.95)}
-.adm-badge{position:absolute; top:-4px; left:-4px; min-width:19px; height:19px; padding:0 5px; border-radius:999px; background:#e0483c; color:#fff; font-size:11px; font-weight:800; line-height:19px; text-align:center}
+.adm-badge{position:absolute; top:-3px; right:-3px; min-width:19px; height:19px; padding:0 5px; border-radius:999px; background:#e0483c; color:#fff; font-size:11px; font-weight:800; line-height:19px; text-align:center}
 .adm-notif{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh); padding:12px 13px}
 .adm-notif.unread{border-inline-start:4px solid var(--p)}
 .adm-notif-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
