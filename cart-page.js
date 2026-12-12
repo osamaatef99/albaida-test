@@ -63,10 +63,21 @@
     try { localStorage.setItem(IKEY, v); } catch (e) {}
     return v;
   }
+  function csrfToken() {
+    var m = document.cookie.match(/(?:^|;\s*)ab_csrf=([^;]+)/);
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  var csrfReady = fetch('/api/csrf', { credentials: 'same-origin' })
+    .then(csrfToken)
+    .catch(function () { return ''; });
+
   function api(path, body) {
-    return fetch('/api/' + path, body ? {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body)
-    } : undefined).then(function (r) {
+    return csrfReady.then(function (tok) {
+      if (!body) return fetch('/api/' + path);
+      var headers = { 'content-type': 'application/json' };
+      if (tok) headers['x-csrf-token'] = tok;
+      return fetch('/api/' + path, { method: 'POST', headers: headers, body: JSON.stringify(body) });
+    }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { j.__status = r.status; return j; });
     });
   }
