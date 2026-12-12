@@ -147,3 +147,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9dc4ea; outline-offse
 .adm-notif-acts{display:flex; flex-wrap:wrap; gap:8px}
 .adm-notif-acts .adm-btn{min-height:34px; padding:5px 11px; font-size:13px}
 .adm-notif-acts a.adm-btn{text-decoration:none}
+
+.adm-sheet-body .adm-list{grid-template-columns:1fr}
+.adm-notif-top b{overflow-wrap:anywhere}
