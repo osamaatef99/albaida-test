@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>حسابي — البيضاء</title>
+<link rel="canonical" href="https://albaida-test.pages.dev/account.html">
+<link rel="stylesheet" href="/account.css">
+</head>
+<body>
+<header class="ac-top">
+  <a class="ac-logo" href="/">البيضاء</a>
+  <a class="ac-cart" href="/cart.html">سلة الطلب</a>
+</header>
+
+<main class="ac-main">
+
+  <!-- signed out -->
+  <section id="acGuest" hidden>
+    <h1 class="ac-h1">حسابي</h1>
+    <p class="ac-sub">سجّل حسابك عشان طلباتك وعناوينك تفضل معاك على أي جهاز.</p>
+
+    <div class="ac-tabs" role="tablist">
+      <button type="button" class="ac-tab is-on" data-tab="login" role="tab">دخول</button>
+      <button type="button" class="ac-tab" data-tab="register" role="tab">حساب جديد</button>
+    </div>
+
+    <form id="acLogin" class="ac-card" novalidate>
+      <label>رقم الموبايل أو الإيميل
+        <input type="text" id="liPhone" inputmode="tel" autocomplete="username" placeholder="05xxxxxxxx" required>
+      </label>
+      <label>كلمة السر
+        <input type="password" id="liPass" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="ac-btn primary" id="liBtn">دخول</button>
+      <p class="ac-msg" id="liMsg" role="alert" hidden></p>
+    </form>
+
+    <form id="acRegister" class="ac-card" novalidate hidden>
+      <label>الاسم
+        <input type="text" id="rgName" autocomplete="name" required>
+      </label>
+      <label>رقم الموبايل
+        <input type="tel" id="rgPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required>
+      </label>
+      <label>الإيميل (اختياري)
+        <input type="email" id="rgEmail" autocomplete="email">
+      </label>
+      <label>كلمة السر (٨ حروف على الأقل)
+        <input type="password" id="rgPass" autocomplete="new-password" minlength="8" required>
+      </label>
+      <button type="submit" class="ac-btn primary" id="rgBtn">إنشاء الحساب</button>
+      <p class="ac-msg" id="rgMsg" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <!-- signed in -->
+  <section id="acUser" hidden>
+    <div class="ac-hello">
+      <div>
+        <h1 class="ac-h1">أهلاً <span id="acName"></span></h1>
+        <p class="ac-sub" id="acPhone"></p>
+      </div>
+      <button type="button" class="ac-btn ghost" id="acLogout">خروج</button>
+    </div>
+
+    <div class="ac-actions">
+      <a class="ac-btn" href="/my-orders">طلباتي</a>
+      <a class="ac-btn" href="/products.html">تسوق</a>
+    </div>
+
+    <h2 class="ac-h2">عناويني</h2>
+    <div id="acAddrList" class="ac-list"></div>
+
+    <form id="acAddrForm" class="ac-card" novalidate>
+      <p class="ac-cardtitle">إضافة عنوان</p>
+      <label>اسم العنوان (البيت، الشغل…)
+        <input type="text" id="adLabel" maxlength="30" placeholder="البيت">
+      </label>
+      <div class="ac-two">
+        <label>المدينة
+          <input type="text" id="adCity" maxlength="40" required>
+        </label>
+        <label>الحي
+          <input type="text" id="adDistrict" maxlength="60" required>
+        </label>
+      </div>
+      <label>الشارع ورقم المبنى
+        <input type="text" id="adStreet" maxlength="160" required>
+      </label>
+      <label class="ac-check">
+        <input type="checkbox" id="adDefault"> خليه العنوان الافتراضي
+      </label>
+      <button type="submit" class="ac-btn primary" id="adBtn">حفظ العنوان</button>
+      <p class="ac-msg" id="adMsg" role="alert" hidden></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="ac-foot">
+  <a href="/products.html">تسوق</a>
+  <a href="/my-orders">طلباتي</a>
+  <a href="/branches.html">الفروع</a>
+  <a href="/contact.html">اتصل بنا</a>
+</footer>
+
+<script src="/account.js" defer></script>
+</body>
+</html>
