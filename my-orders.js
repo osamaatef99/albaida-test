@@ -95,11 +95,15 @@
 
   function accountBar(cust) {
     var bar = el('div', 'mo-bar');
-    bar.appendChild(el('span', null, 'مسجل دخول: ' + (cust.name || '')));
+    var who = el('span', null, 'مسجل دخول: ');
+    who.appendChild(el('b', null, cust.name || ''));
+    bar.appendChild(who);
     var a = el('a', null, 'حسابي وعناويني');
     a.href = '/account';
     bar.appendChild(a);
     $('moList').parentNode.insertBefore(bar, $('moList'));
+    var sub = document.getElementById('moSub');
+    if (sub) sub.textContent = 'طلباتك المرتبطة بحسابك، بتفضل معاك على أي جهاز.';
   }
 
   function load() {
