@@ -88,29 +88,70 @@
     });
   }
 
+  function get(path) {
+    return fetch('/api/' + path, { credentials: 'same-origin' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, data: j }; }); });
+  }
+
+  function accountBar(cust) {
+    var bar = el('div', 'mo-bar');
+    bar.appendChild(el('span', null, 'مسجل دخول: ' + (cust.name || '')));
+    var a = el('a', null, 'حسابي وعناويني');
+    a.href = '/account';
+    bar.appendChild(a);
+    $('moList').parentNode.insertBefore(bar, $('moList'));
+  }
+
   function load() {
-    var tokens = savedTokens();
-    if (!tokens.length) {
-      msg('مفيش طلبات محفوظة على الجهاز ده. أول ما تعمل طلب من السلة، هيظهر هنا تلقائيًا.', true);
-      return;
-    }
-    var skel = el('div', 'mo-skel');
-    $('moList').appendChild(skel);
-    fetch('/api/my-orders', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ tokens: tokens })
-    }).then(function (r) { return r.json(); }).then(function (j) {
-      $('moList').innerHTML = '';
-      var list = (j && j.orders) || [];
-      if (!list.length) {
-        msg('مفيش طلبات محفوظة على الجهاز ده. أول ما تعمل طلب من السلة، هيظهر هنا تلقائيًا.', true);
+    get('auth/me').then(function (me) {
+      if (me.ok && me.data.customer) {
+        accountBar(me.data.customer);
+        get('my-orders').then(function (r) {
+          var list = (r.ok && r.data.orders) || [];
+          if (!list.length) {
+            msg('لسه مفيش طلبات على حسابك. أول ما تعمل طلب من السلة، هيظهر هنا.', false);
+            return;
+          }
+          render(list);
+        }).catch(function () {
+          msg('مش قادرين نجيب طلباتك دلوقتي. جرب تحدّث الصفحة بعد شوية.', true);
+        });
         return;
       }
-      render(list);
-    }).catch(function () {
-      $('moList').innerHTML = '';
-      msg('مش قادرين نجيب طلباتك دلوقتي. جرب تحدّث الصفحة بعد شوية.', true);
+      // not signed in: fall back to the tokens this browser saved before accounts existed
+      var tokens = savedTokens();
+      if (!tokens.length) {
+        msg('مفيش طلبات محفوظة على الجهاز ده. اعمل حساب عشان طلباتك تفضل معاك على أي جهاز، أو اعمل طلب جديد من السلة.', true);
+        var cta = el('a', 'mo-cta', 'تسجيل / دخول');
+        cta.href = '/account';
+        $('moMsg').appendChild(document.createElement('br'));
+        $('moMsg').appendChild(cta);
+        return;
+      }
+      var skel = el('div', 'mo-skel');
+      $('moList').appendChild(skel);
+      fetch('/api/my-orders', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ tokens: tokens })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        $('moList').innerHTML = '';
+        var list = (j && j.orders) || [];
+        if (!list.length) {
+          msg('مفيش طلبات محفوظة على الجهاز ده.', true);
+          return;
+        }
+        render(list);
+        var note = el('p', 'mo-note', 'الطلبات دي محفوظة على الجهاز ده بس. ');
+        var link = el('a', null, 'اعمل حساب');
+        link.href = '/account';
+        note.appendChild(link);
+        note.appendChild(document.createTextNode(' عشان تفضل معاك على أي جهاز.'));
+        $('moList').parentNode.insertBefore(note, $('moList'));
+      }).catch(function () {
+        $('moList').innerHTML = '';
+        msg('مش قادرين نجيب طلباتك دلوقتي. جرب تحدّث الصفحة بعد شوية.', true);
+      });
     });
   }
 
