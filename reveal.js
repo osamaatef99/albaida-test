@@ -1,0 +1,2 @@
+/* reveal-on-scroll: moved out of the page so the CSP can stay strict */
+(function(){if(!("IntersectionObserver" in window))return;var els=[].slice.call(document.querySelectorAll(".pr-track,.ofr-track,.promo-ribbon,.pr-vivid .pr-track"));if(!els.length)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.style.animationPlayState=e.isIntersecting?"running":"paused";});},{rootMargin:"160px"});els.forEach(function(e){io.observe(e);});})();
