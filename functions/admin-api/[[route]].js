@@ -21,7 +21,11 @@ export async function onRequest(context) {
     if (path === 'logout' && method === 'POST') return await logout(DB, request);
 
     const staff = await currentStaff(DB, request);
-    if (!staff) return out({ error: 'not found' }, 404);
+    if (!staff) {
+      // The dashboard asks /me before anyone signs in; answer plainly instead of logging a 404.
+      if (path === 'me') return out({ staff: null });
+      return out({ error: 'not found' }, 404);
+    }
 
     // Double-submit CSRF: every state change from the dashboard carries the cookie value in a header.
     if (method !== 'GET') {
