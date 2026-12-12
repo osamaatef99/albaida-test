@@ -653,6 +653,23 @@ async function createOrder(DB, body, { money, pad, customerId }) {
   stmts.push(DB.prepare(
     'INSERT INTO order_status_history(order_id, from_status, to_status, by_user, note) VALUES(?,?,?,?,?)'
   ).bind(orderId, null, 'new', 'customer', 'order placed on website'));
+
+  // Notifications: one row for the branch dashboard, one email row queued for the branch inbox.
+  const itemCount = r.lines.reduce((n, l) => n + l.q, 0);
+  const summary = (mode === 'delivery' ? 'توصيل' : 'استلام من الفرع') + ' · ' + itemCount + ' صنف · ' + r.total.toFixed(2) + ' ر.س';
+  const note = 'طلب جديد ' + code + ' — ' + name + ' · ' + summary;
+  stmts.push(DB.prepare(
+    'INSERT INTO notifications (channel, audience, subject, body, order_id, sent_at) VALUES (?,?,?,?,?,datetime(\'now\'))'
+  ).bind('dashboard', 'branch:' + branchId, 'طلب جديد ' + code, note, orderId));
+  let notifyEmail = '';
+  try {
+    const row = await DB.prepare("SELECT value FROM settings WHERE key = 'notify_email'").first();
+    notifyEmail = (row && row.value) || '';
+  } catch (e) { notifyEmail = ''; }
+  stmts.push(DB.prepare(
+    'INSERT INTO notifications (channel, audience, subject, body, order_id, sent_at) VALUES (?,?,?,?,?,NULL)'
+  ).bind('email', notifyEmail || ('branch:' + branchId), 'طلب جديد ' + code, note, orderId));
+
   const invIdx = [];
   for (const l of r.lines) {
     if (!l.tracked) continue;
