@@ -19,7 +19,7 @@
   var PAY_AR = { cod: 'كاش عند الاستلام', transfer: 'تحويل' };
 
   function csrfToken() {
-    var m = document.cookie.match(/(?:^|;\s*)ab_csrf=([^;]+)/);
+    var m = document.cookie.match(/(?:^|;\s*)ab_csrf_admin=([^;]+)/);
     return m ? decodeURIComponent(m[1]) : '';
   }
   var csrfReady = fetch(API + 'csrf', { credentials: 'same-origin' })
