@@ -22,6 +22,8 @@ export async function onRequest(context) {
 
     if (path === 'me') return out({ staff: publicStaff(staff) });
     if (path === 'branches') return await listBranches(DB, staff);
+    if (path === 'notifications') return await listNotifications(DB, staff);
+    if (path === 'notifications/read' && method === 'POST') return await markNotifications(DB, staff, request);
     if (path === 'orders') return await listOrders(DB, staff, url);
     if (path.startsWith('order-status/') && method === 'POST') return await setStatus(DB, staff, path.slice(13), request);
     if (path.startsWith('order/')) return await orderDetail(DB, staff, path.slice(6));
@@ -168,6 +170,65 @@ function maskPhone(p) {
 }
 function canSeeFullPhone(staff, order) {
   return staff.role === 'branch_manager' && Number(staff.branch_id) === Number(order.branch_id);
+}
+
+async function ensureNotify(DB) {
+  try { await DB.prepare('ALTER TABLE notifications ADD COLUMN read_at TEXT').run(); } catch (e) {}
+}
+
+async function listNotifications(DB, staff) {
+  await ensureNotify(DB);
+  const scope = scopeBranch(staff);
+  const where = ["n.channel = 'dashboard'"];
+  const args = [];
+  if (scope) { where.push('o.branch_id = ?'); args.push(scope); }
+  const rows = await DB.prepare(
+    'SELECT n.id, n.subject, n.body, n.created_at, n.read_at, o.code AS order_code, o.status AS order_status, ' +
+    'o.branch_id, b.name_ar AS branch_ar, b.whatsapp AS branch_whatsapp, o.total, o.mode ' +
+    'FROM notifications n LEFT JOIN orders o ON o.id = n.order_id LEFT JOIN branches b ON b.id = o.branch_id ' +
+    'WHERE ' + where.join(' AND ') + ' ORDER BY n.id DESC LIMIT 50'
+  ).bind(...args).all();
+  const items = rows.results.map((n) => ({
+    id: n.id, subject: n.subject, body: n.body, created_at: n.created_at,
+    read: n.read_at ? 1 : 0, order_code: n.order_code, order_status: n.order_status,
+    branch_id: n.branch_id, branch_ar: n.branch_ar, whatsapp: n.branch_whatsapp,
+    total: n.total, mode: n.mode
+  }));
+  const unread = items.filter((x) => !x.read).length;
+  let pendingEmail = 0;
+  try {
+    const q = await DB.prepare(
+      "SELECT count(*) AS n FROM notifications n LEFT JOIN orders o ON o.id = n.order_id " +
+      "WHERE n.channel = 'email' AND n.sent_at IS NULL" + (scope ? ' AND o.branch_id = ?' : '')
+    ).bind(...(scope ? [scope] : [])).first();
+    pendingEmail = (q && q.n) || 0;
+  } catch (e) { pendingEmail = 0; }
+  return out({ unread, items, pending_email: pendingEmail });
+}
+
+async function markNotifications(DB, staff, request) {
+  await ensureNotify(DB);
+  const scope = scopeBranch(staff);
+  const body = await request.json().catch(() => ({}));
+  const id = parseInt(body.id, 10) || 0;
+  if (id) {
+    const upd = await DB.prepare(
+      "UPDATE notifications SET read_at = datetime('now') WHERE id = ? AND channel = 'dashboard'"
+    ).bind(id).run();
+    if (!upd.meta || upd.meta.changes !== 1) return out({ error: 'not found' }, 404);
+    return out({ ok: true });
+  }
+  if (scope) {
+    await DB.prepare(
+      "UPDATE notifications SET read_at = datetime('now') WHERE channel = 'dashboard' AND read_at IS NULL " +
+      "AND order_id IN (SELECT id FROM orders WHERE branch_id = ?)"
+    ).bind(scope).run();
+  } else {
+    await DB.prepare(
+      "UPDATE notifications SET read_at = datetime('now') WHERE channel = 'dashboard' AND read_at IS NULL"
+    ).run();
+  }
+  return out({ ok: true });
 }
 
 async function listBranches(DB, staff) {
