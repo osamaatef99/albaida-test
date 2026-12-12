@@ -42,6 +42,11 @@ export async function onRequest(context) {
 
       const ip = request.headers.get('cf-connecting-ip') || 'unknown';
 
+      // Double-submit CSRF check for anything that changes state and is reachable with a session.
+      if (path === 'order' || path === 'addresses' || path === 'addresses/delete') {
+        if (!csrfOk(request)) return json({ error: 'missing or bad csrf token', code: 'csrf' }, 403);
+      }
+
       if (path === 'auth/register') {
         const r = await registerCustomer(DB, body, request);
         return json(r.body, r.status, 'no-store', r.headers);
@@ -132,6 +137,7 @@ export async function onRequest(context) {
 
     if (path === '' || path === 'products') {
       const page = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10) || 1);
+      if (page > 50) return json({ error: 'page too deep', code: 'bad_page', message: 'page must be between 1 and 50' }, 400);
       const sizeRaw = url.searchParams.get('size') || url.searchParams.get('limit') || '24';
       const sizeNum = parseInt(sizeRaw, 10);
       if (!isFinite(sizeNum) || sizeNum < 1) {
@@ -217,6 +223,11 @@ export async function onRequest(context) {
       return json({ order: o, items: items.results });
     }
 
+    if (path === 'csrf') {
+      const token = randomToken() + randomToken();
+      return json({ ok: true }, 200, 'no-store', csrfCookie(token));
+    }
+
     if (path === 'auth/me') {
       const me = await currentCustomer(DB, request);
       return json({ customer: me || null });
@@ -261,6 +272,16 @@ export async function onRequest(context) {
 // ---------- customer accounts ----------
 const CUST_COOKIE = 'ab_cust';
 const CUST_DAYS = 30;
+
+function csrfCookie(token) {
+  return { 'set-cookie': 'ab_csrf=' + token + '; Path=/; Secure; SameSite=Lax; Max-Age=86400' };
+}
+
+function csrfOk(request) {
+  const c = cookieValue(request, 'ab_csrf');
+  const h = (request.headers.get('x-csrf-token') || '').trim();
+  return !!c && !!h && c === h && c.length >= 24;
+}
 
 function cookieValue(request, name) {
   const raw = request.headers.get('cookie') || '';
@@ -570,6 +591,22 @@ function maskPhone(p) {  const d = String(p || '').replace(/\D/g, '');
   return d.slice(0, 2) + '******' + d.slice(-2);
 }
 
+async function existingOrder(DB, idemKey) {
+  const prev = await DB.prepare('SELECT code FROM orders WHERE idem_key = ?').bind(idemKey).first();
+  if (!prev) return null;
+  const o = await DB.prepare(
+    'SELECT o.*, b.name_ar AS branch_ar, b.name_en AS branch_en, b.whatsapp AS branch_whatsapp FROM orders o ' +
+    'JOIN branches b ON b.id = o.branch_id WHERE o.code = ?'
+  ).bind(prev.code).first();
+  if (!o) return null;
+  o.customer_phone = maskPhone(o.customer_phone);
+  delete o.token;
+  const items = await DB.prepare(
+    'SELECT product_id, name_snapshot, price_snapshot, qty, line_total FROM order_items WHERE order_id = ? ORDER BY id'
+  ).bind(o.id).all();
+  return { status: 200, body: { ok: true, duplicate: true, order: o, items: items.results } };
+}
+
 async function createOrder(DB, body, { money, pad, customerId }) {
   const idem = String(body.idem || '').trim().slice(0, 64);
   if (idem) {
@@ -637,11 +674,22 @@ async function createOrder(DB, body, { money, pad, customerId }) {
   }
   const orderToken = randomToken();
 
-  const ins = await DB.prepare(
-    'INSERT INTO orders(code, branch_id, status, payment_method, mode, subtotal, vat, delivery_fee, total, ' +
-    'customer_name, customer_phone, notes, address_json, idem_key, token, customer_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
-  ).bind(code, branchId, 'new', pay, mode, r.subtotal, r.vat, 0, r.total, name, phone, notes || null,
-         mode === 'delivery' ? JSON.stringify({ text: address }) : null, idem || null, orderToken, customerId || null).run();
+  let ins;
+  try {
+    ins = await DB.prepare(
+      'INSERT INTO orders(code, branch_id, status, payment_method, mode, subtotal, vat, delivery_fee, total, ' +
+      'customer_name, customer_phone, notes, address_json, idem_key, token, customer_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+    ).bind(code, branchId, 'new', pay, mode, r.subtotal, r.vat, 0, r.total, name, phone, notes || null,
+           mode === 'delivery' ? JSON.stringify({ text: address }) : null, idem || null, orderToken, customerId || null).run();
+  } catch (e) {
+    // Two clicks (or a retry) racing on the same idempotency key: the unique index rejects the loser,
+    // so hand back the order that already exists instead of creating a second one.
+    if (/UNIQUE/i.test(String((e && e.message) || e)) && idem) {
+      const again = await existingOrder(DB, idem);
+      if (again) return again;
+    }
+    throw e;
+  }
 
   const orderId = ins.meta && ins.meta.last_row_id;
   const stmts = [];
