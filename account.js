@@ -9,12 +9,24 @@
     if (text != null) n.textContent = text;
     return n;
   }
+  function csrfToken() {
+    var m = document.cookie.match(/(?:^|;\s*)ab_csrf=([^;]+)/);
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  var csrfReady = fetch('/api/csrf', { credentials: 'same-origin' })
+    .then(csrfToken)
+    .catch(function () { return ''; });
+
   function post(path, body) {
-    return fetch('/api/' + path, {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body || {})
+    return csrfReady.then(function (tok) {
+      var headers = { 'content-type': 'application/json' };
+      if (tok) headers['x-csrf-token'] = tok;
+      return fetch('/api/' + path, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: headers,
+        body: JSON.stringify(body || {})
+      });
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         return { ok: r.ok, status: r.status, data: j };
