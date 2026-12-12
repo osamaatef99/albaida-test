@@ -15,6 +15,10 @@
   </div>
   <div class="adm-user" id="admUser" hidden>
     <span id="admWho"></span>
+    <button type="button" class="adm-bell" id="admBell" aria-label="إشعارات الأوردرات">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5.5-6.83V3a1.5 1.5 0 0 0-3 0v1.17A7 7 0 0 0 5 11v5l-1.7 1.7A1 1 0 0 0 4 19.4h16a1 1 0 0 0 .7-1.7Z"/></svg>
+      <span class="adm-badge" id="admBadge" hidden>0</span>
+    </button>
     <button type="button" class="adm-btn ghost" id="admLogout">خروج</button>
   </div>
 </header>
@@ -83,6 +87,20 @@
       <div class="adm-list" id="stockList"></div>
     </div>
   </section>
+
+  <!-- notifications sheet -->
+  <div class="adm-sheet" id="notifSheet" hidden>
+    <div class="adm-sheet-bg" data-close="1"></div>
+    <div class="adm-sheet-body">
+      <button type="button" class="adm-sheet-x" data-close="1" aria-label="إغلاق">×</button>
+      <h2 class="adm-h3">إشعارات الأوردرات</h2>
+      <p class="adm-meta" id="notifMeta"></p>
+      <div class="adm-actions" style="margin-bottom:10px">
+        <button type="button" class="adm-btn sm" id="notifReadAll">تحديد الكل كمقروء</button>
+      </div>
+      <div class="adm-list" id="notifList"></div>
+    </div>
+  </div>
 
   <!-- order detail sheet -->
   <div class="adm-sheet" id="orderSheet" hidden>
