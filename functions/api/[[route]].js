@@ -38,7 +38,7 @@ export async function onRequest(context) {
     // ---------- writes ----------
     if (method === 'POST') {
       let body = {};
-      try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
+      try { body = await request.json(); } catch (e) { body = {}; }
 
       const ip = request.headers.get('cf-connecting-ip') || 'unknown';
 
