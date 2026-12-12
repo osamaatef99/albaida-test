@@ -18,13 +18,27 @@
   var MODE_AR = { delivery: 'توصيل', pickup: 'استلام من الفرع' };
   var PAY_AR = { cod: 'كاش عند الاستلام', transfer: 'تحويل' };
 
+  function csrfToken() {
+    var m = document.cookie.match(/(?:^|;\s*)ab_csrf=([^;]+)/);
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  var csrfReady = fetch(API + 'csrf', { credentials: 'same-origin' })
+    .then(csrfToken)
+    .catch(function () { return ''; });
+
   function api(path, opts) {
     opts = opts || {};
-    return fetch(API + path, {
-      method: opts.method || 'GET',
-      credentials: 'same-origin',
-      headers: opts.body ? { 'content-type': 'application/json' } : undefined,
-      body: opts.body ? JSON.stringify(opts.body) : undefined
+    var method = opts.method || 'GET';
+    return csrfReady.then(function (tok) {
+      var headers = {};
+      if (opts.body) headers['content-type'] = 'application/json';
+      if (method !== 'GET' && tok) headers['x-csrf-token'] = tok;
+      return fetch(API + path, {
+        method: method,
+        credentials: 'same-origin',
+        headers: Object.keys(headers).length ? headers : undefined,
+        body: opts.body ? JSON.stringify(opts.body) : undefined
+      });
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         return { ok: r.ok, status: r.status, data: j };
