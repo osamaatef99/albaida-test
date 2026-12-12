@@ -3,7 +3,7 @@
   'use strict';
 
   var API = '/admin-api/';
-  var state = { staff: null, branches: [], tab: 'orders', orders: [], stock: [], cur: null };
+  var state = { staff: null, branches: [], tab: 'orders', orders: [], stock: [], cur: null, notifs: [], notifTimer: null };
 
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, cls, text) {
@@ -87,6 +87,9 @@
       fillBranches([$('fBranch'), $('sBranch')]);
       loadOrders();
       loadStock();
+      loadNotifs();
+      if (state.notifTimer) clearInterval(state.notifTimer);
+      state.notifTimer = setInterval(loadNotifs, 45000);
     });
   }
 
@@ -123,6 +126,7 @@
   $('admLogout').addEventListener('click', function () {
     api('logout', { method: 'POST' }).then(function () {
       state.staff = null;
+      if (state.notifTimer) { clearInterval(state.notifTimer); state.notifTimer = null; }
       $('ordersList').innerHTML = '';
       $('stockList').innerHTML = '';
       showLogin();
@@ -138,6 +142,96 @@
       });
       $('tabOrders').hidden = state.tab !== 'orders';
       $('tabStock').hidden = state.tab !== 'stock';
+    });
+  });
+
+  // ---------- notifications ----------
+  function loadNotifs() {
+    if (!state.staff) return;
+    api('notifications').then(function (r) {
+      if (!r.ok || !r.data) return;
+      state.notifs = r.data.items || [];
+      var n = r.data.unread || 0;
+      var badge = $('admBadge');
+      badge.textContent = n > 99 ? '99+' : String(n);
+      badge.hidden = n === 0;
+      $('admBell').setAttribute('aria-label', n ? ('إشعارات الأوردرات — ' + n + ' جديد') : 'إشعارات الأوردرات');
+      if (!$('notifSheet').hidden) renderNotifs();
+    });
+  }
+
+  function notifTime(s) {
+    if (!s) return '';
+    var p = String(s).replace('T', ' ').split(' ');
+    var d = (p[0] || '').split('-');
+    var t = (p[1] || '').slice(0, 5);
+    if (d.length < 3) return String(s);
+    return d[2] + '/' + d[1] + ' · ' + t;
+  }
+
+  function renderNotifs() {
+    var box = $('notifList');
+    box.innerHTML = '';
+    var items = state.notifs;
+    $('notifMeta').textContent = items.length ? (items.length + ' إشعار · ' + items.filter(function (x) { return !x.read; }).length + ' غير مقروء') : '';
+    if (!items.length) {
+      box.appendChild(el('div', 'adm-empty', 'مفيش إشعارات لسه. أي أوردر جديد هيوصل هنا.'));
+      return;
+    }
+    items.forEach(function (n) {
+      var card = el('div', 'adm-notif' + (n.read ? '' : ' unread'));
+      var top = el('div', 'adm-notif-top');
+      top.appendChild(el('b', null, n.subject || 'طلب جديد'));
+      top.appendChild(el('span', 'adm-meta', notifTime(n.created_at)));
+      card.appendChild(top);
+      card.appendChild(el('div', 'adm-meta', n.body || ''));
+      var acts = el('div', 'adm-notif-acts');
+      if (n.order_code) {
+        var open = el('button', 'adm-btn sm primary', 'افتح الأوردر ' + n.order_code);
+        open.type = 'button';
+        open.addEventListener('click', function () {
+          closeNotifs();
+          openOrder(n.order_code);
+        });
+        acts.appendChild(open);
+        if (n.whatsapp) {
+          var wa = el('a', 'adm-btn sm', 'واتساب الفرع');
+          wa.href = 'https://wa.me/' + String(n.whatsapp).replace(/\D/g, '') + '?text=' +
+            encodeURIComponent('طلب جديد ' + n.order_code + ' — ' + (n.body || ''));
+          wa.target = '_blank';
+          wa.rel = 'noopener';
+          acts.appendChild(wa);
+        }
+      }
+      if (!n.read) {
+        var rd = el('button', 'adm-btn sm', 'تم');
+        rd.type = 'button';
+        rd.addEventListener('click', function () {
+          api('notifications/read', { method: 'POST', body: { id: n.id } }).then(function () { loadNotifs(); });
+        });
+        acts.appendChild(rd);
+      }
+      card.appendChild(acts);
+      box.appendChild(card);
+    });
+  }
+
+  function openNotifs() {
+    renderNotifs();
+    $('notifSheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+    loadNotifs();
+  }
+  function closeNotifs() {
+    $('notifSheet').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  $('admBell').addEventListener('click', openNotifs);
+  $('notifReadAll').addEventListener('click', function () {
+    api('notifications/read', { method: 'POST', body: {} }).then(function () {
+      loadNotifs();
+      setTimeout(renderNotifs, 300);
     });
   });
 
@@ -223,7 +317,10 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (n) {
-    n.addEventListener('click', closeSheet);
+    n.addEventListener('click', function () {
+      closeSheet();
+      if ($('notifSheet')) { $('notifSheet').hidden = true; document.body.style.overflow = ''; }
+    });
   });
 
   function renderDetail(d) {
