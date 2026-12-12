@@ -657,7 +657,7 @@ async function createOrder(DB, body, { money, pad, customerId }) {
   // Notifications: one row for the branch dashboard, one email row queued for the branch inbox.
   const itemCount = r.lines.reduce((n, l) => n + l.q, 0);
   const summary = (mode === 'delivery' ? 'توصيل' : 'استلام من الفرع') + ' · ' + itemCount + ' صنف · ' + r.total.toFixed(2) + ' ر.س';
-  const note = 'طلب جديد ' + code + ' — ' + name + ' · ' + summary;
+  const note = name + ' · ' + summary;
   stmts.push(DB.prepare(
     'INSERT INTO notifications (channel, audience, subject, body, order_id, sent_at) VALUES (?,?,?,?,?,datetime(\'now\'))'
   ).bind('dashboard', 'branch:' + branchId, 'طلب جديد ' + code, note, orderId));
