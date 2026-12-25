@@ -8,6 +8,8 @@
   var root = document.documentElement;
   var isAr = (root.getAttribute('lang') || '').toLowerCase().indexOf('ar') === 0 || root.getAttribute('dir') === 'rtl';
 
+  var stripEl = null;
+
   var STRIP = isAr
     ? 'نموذج تجريبي — بيانات وأسعار للعرض فقط، ولا يُرسل أي طلب.'
     : 'Sample build — display data only, no order is sent.';
@@ -39,6 +41,29 @@
     }
     var off = Math.round(vh - top);
     return off > 0 && off < vh * 0.5 ? off : 0;
+  }
+
+  // Small fixed controls (the assistant bubble, the toast) would end up half-hidden
+  // behind the strip; nudge each one up by the strip's height once, so nothing is covered.
+  function liftFloating(bar) {
+    var sr = bar.getBoundingClientRect();
+    var all = document.body.getElementsByTagName('*');
+    var limit = Math.min(all.length, 6000);
+    for (var i = 0; i < limit; i++) {
+      var el = all[i];
+      if (el === bar || bar.contains(el)) continue;
+      if (el.getAttribute('data-demo-lift')) continue;
+      var cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height || r.height > 120) continue;      // skip full panels
+      if (r.top >= window.innerHeight) continue;                   // offscreen
+      if (r.bottom <= sr.top + 1 || r.top >= sr.bottom - 1) continue; // no overlap
+      var base = parseFloat(cs.bottom);
+      if (isNaN(base)) continue;
+      el.setAttribute('data-demo-lift', '1');
+      el.style.bottom = Math.round(base + sr.height + 6) + 'px';
+    }
   }
 
   function buildStrip() {
@@ -85,11 +110,13 @@
     bar.appendChild(txt);
 
     document.body.appendChild(bar);
+    stripEl = bar;
 
     function place() {
       var off = bottomStackOffset();
       bar.style.bottom = off + 'px';
       document.body.style.paddingBottom = (bar.offsetHeight + off) + 'px';
+      liftFloating(bar);
     }
     place();
     window.addEventListener('resize', place);
@@ -115,6 +142,7 @@
     }
     box.textContent = TOAST;
     box.classList.add('show');
+    if (stripEl) box.style.bottom = (parseInt(stripEl.style.bottom, 10) || 0) + stripEl.offsetHeight + 12 + 'px';
     clearTimeout(timer);
     timer = setTimeout(function () { box.classList.remove('show'); }, 3400);
   }
