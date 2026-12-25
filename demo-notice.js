@@ -33,6 +33,7 @@
     var bar = document.createElement('div');
     bar.id = 'demo-sample-strip';
     bar.setAttribute('role', 'note');
+    var narrow = window.matchMedia('(max-width: 420px)').matches;
     paint(bar, {
       position: 'fixed',
       left: '0',
@@ -40,13 +41,14 @@
       bottom: '0',
       zIndex: '9000',
       display: 'flex',
+      flexWrap: 'wrap',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: '8px',
-      padding: '7px 14px',
+      gap: '7px',
+      padding: narrow ? '6px 12px' : '7px 14px',
       background: '#0d1836',
       color: '#dbe8f7',
-      font: '500 12.5px/1.5 "Cairo", "Segoe UI", system-ui, -apple-system, Arial, sans-serif',
+      font: (narrow ? '500 12px/1.45 ' : '500 12.5px/1.5 ') + '"Cairo", "Segoe UI", system-ui, -apple-system, Arial, sans-serif',
       textAlign: 'center',
       borderTop: '1px solid rgba(122,178,232,.28)',
       boxShadow: '0 -4px 14px rgba(13,24,54,.18)',
@@ -66,7 +68,7 @@
 
     var txt = document.createElement('span');
     txt.textContent = STRIP;
-    paint(txt, { maxWidth: '980px' });
+    paint(txt, { maxWidth: '980px', minWidth: '0', textAlign: 'center' });
     bar.appendChild(txt);
 
     document.body.appendChild(bar);
