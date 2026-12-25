@@ -18,14 +18,26 @@
     for (var k in styles) if (Object.prototype.hasOwnProperty.call(styles, k)) el.style[k] = styles[k];
   }
 
-  function navOffset() {
-    var nav = document.querySelector('.bottom-nav, nav.bottom-nav, [data-bottom-nav]');
-    if (!nav) return 0;
-    var cs = getComputedStyle(nav);
-    if (cs.position !== 'fixed' && cs.position !== 'sticky') return 0;
-    var r = nav.getBoundingClientRect();
-    // only when it is actually pinned to the bottom of the viewport
-    return (r.bottom >= window.innerHeight - 4 && r.height > 0) ? Math.round(r.height) : 0;
+  // How much of the bottom of the viewport is already taken by the site's own fixed bars
+  // (bottom nav, sticky cart actions). The strip sits above them instead of covering them.
+  function bottomStackOffset() {
+    var vh = window.innerHeight;
+    var top = vh;
+    var all = document.body ? document.body.getElementsByTagName('*') : [];
+    var limit = Math.min(all.length, 6000);
+    for (var i = 0; i < limit; i++) {
+      var el = all[i];
+      if (el.id === 'demo-sample-strip') continue;
+      var cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var r = el.getBoundingClientRect();
+      if (r.height <= 0 || r.height > vh * 0.4) continue;
+      if (r.bottom < vh - 130) continue;           // not pinned near the bottom
+      if (r.top < top) top = r.top;
+    }
+    var off = Math.round(vh - top);
+    return off > 0 && off < vh * 0.5 ? off : 0;
   }
 
   function buildStrip() {
@@ -74,7 +86,7 @@
     document.body.appendChild(bar);
 
     function place() {
-      var off = navOffset();
+      var off = bottomStackOffset();
       bar.style.bottom = off + 'px';
       document.body.style.paddingBottom = (bar.offsetHeight + off) + 'px';
     }
