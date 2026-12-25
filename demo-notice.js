@@ -33,7 +33,8 @@
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
       var r = el.getBoundingClientRect();
       if (r.height <= 0 || r.height > vh * 0.4) continue;
-      if (r.bottom < vh - 130) continue;           // not pinned near the bottom
+      if (r.width < window.innerWidth * 0.6) continue;  // bars are wide; ignore floating bubbles
+      if (r.bottom < vh - 130) continue;                // not pinned near the bottom
       if (r.top < top) top = r.top;
     }
     var off = Math.round(vh - top);
