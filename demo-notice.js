@@ -1,10 +1,91 @@
 /* Demo sample notice.
-   The site is a display sample: every WhatsApp order/contact action shows a short
-   notice instead of opening WhatsApp, so no real message can reach the pharmacy. */
+   Two jobs:
+   1. A slim, always-visible strip that says the storefront is a sample build with test data,
+      so nobody landing on the public link mistakes it for a live pharmacy.
+   2. Every WhatsApp order/contact action shows a short notice instead of opening WhatsApp,
+      so no real message can reach the pharmacy. */
 (function () {
   var root = document.documentElement;
   var isAr = (root.getAttribute('lang') || '').toLowerCase().indexOf('ar') === 0 || root.getAttribute('dir') === 'rtl';
-  var MSG = isAr ? 'نسخة تجريبية للعرض فقط. لا يُرسل أي طلب.' : 'Display sample only. No order is sent.';
+
+  var STRIP = isAr
+    ? 'نموذج تجريبي — بيانات وأسعار للعرض فقط، ولا يُرسل أي طلب.'
+    : 'Sample build — display data only, no order is sent.';
+  var TOAST = isAr ? 'نسخة تجريبية للعرض فقط. لا يُرسل أي طلب.' : 'Display sample only. No order is sent.';
+
+  /* ---------- persistent strip ---------- */
+  function paint(el, styles) {
+    for (var k in styles) if (Object.prototype.hasOwnProperty.call(styles, k)) el.style[k] = styles[k];
+  }
+
+  function navOffset() {
+    var nav = document.querySelector('.bottom-nav, nav.bottom-nav, [data-bottom-nav]');
+    if (!nav) return 0;
+    var cs = getComputedStyle(nav);
+    if (cs.position !== 'fixed' && cs.position !== 'sticky') return 0;
+    var r = nav.getBoundingClientRect();
+    // only when it is actually pinned to the bottom of the viewport
+    return (r.bottom >= window.innerHeight - 4 && r.height > 0) ? Math.round(r.height) : 0;
+  }
+
+  function buildStrip() {
+    if (document.getElementById('demo-sample-strip')) return;
+    var bar = document.createElement('div');
+    bar.id = 'demo-sample-strip';
+    bar.setAttribute('role', 'note');
+    paint(bar, {
+      position: 'fixed',
+      left: '0',
+      right: '0',
+      bottom: '0',
+      zIndex: '9000',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: '8px',
+      padding: '7px 14px',
+      background: '#0d1836',
+      color: '#dbe8f7',
+      font: '500 12.5px/1.5 "Cairo", "Segoe UI", system-ui, -apple-system, Arial, sans-serif',
+      textAlign: 'center',
+      borderTop: '1px solid rgba(122,178,232,.28)',
+      boxShadow: '0 -4px 14px rgba(13,24,54,.18)',
+      pointerEvents: 'none'
+    });
+
+    var dot = document.createElement('span');
+    paint(dot, {
+      flex: '0 0 auto',
+      width: '7px',
+      height: '7px',
+      borderRadius: '50%',
+      background: '#4aa3ea',
+      boxShadow: '0 0 0 3px rgba(74,163,234,.18)'
+    });
+    bar.appendChild(dot);
+
+    var txt = document.createElement('span');
+    txt.textContent = STRIP;
+    paint(txt, { maxWidth: '980px' });
+    bar.appendChild(txt);
+
+    document.body.appendChild(bar);
+
+    function place() {
+      var off = navOffset();
+      bar.style.bottom = off + 'px';
+      document.body.style.paddingBottom = (bar.offsetHeight + off) + 'px';
+    }
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('orientationchange', place);
+    setTimeout(place, 600);
+  }
+
+  if (document.body) buildStrip();
+  else document.addEventListener('DOMContentLoaded', buildStrip);
+
+  /* ---------- WhatsApp guard ---------- */
   var box = null, timer = 0;
 
   function isWa(u) { return typeof u === 'string' && /wa\.me|whatsapp/i.test(u); }
@@ -17,7 +98,7 @@
       box.setAttribute('aria-live', 'polite');
       document.body.appendChild(box);
     }
-    box.textContent = MSG;
+    box.textContent = TOAST;
     box.classList.add('show');
     clearTimeout(timer);
     timer = setTimeout(function () { box.classList.remove('show'); }, 3400);
