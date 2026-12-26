@@ -7,7 +7,7 @@
   var cart = load();
   var list = $('#cpList'), empty = $('#cpEmpty');
   var waBtn = $('#cpWa'), clearBtn = $('#cpClear'), coBtn = $('#cpCheckout'), coNote = $('#cpCheckoutNote');
-  var WA = '966559222161';
+  var WA = '201125750922';
   var BKEY = 'albaida_demo_branch_v1';
   var branchSel = document.getElementById('cpBranch');
   try { var bs = localStorage.getItem(BKEY); if (bs && branchSel) branchSel.value = bs; } catch (e) {}
