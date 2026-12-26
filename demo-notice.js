@@ -127,43 +127,32 @@
   if (document.body) buildStrip();
   else document.addEventListener('DOMContentLoaded', buildStrip);
 
-  /* ---------- WhatsApp guard ---------- */
-  var box = null, timer = 0;
+  /* ---------- WhatsApp safety net ----------
+     Every link in the build now points at the demo number with a prefilled
+     "this is a sample" message. If an old cached page still carries the
+     pharmacy's own order line, rewrite it on the way out so a stranger can
+     never reach the pharmacy by tapping it. */
+  var DEMO = '201125750922';
+  var DEMO_TEXT = isAr
+    ? 'مرحبًا، هذه نسخة تجريبية من موقع صيدلية البيداء، ولا يتم إرسال أي طلب حقيقي.'
+    : 'Hello, this is a demo build of the Al-Baida Pharmacy site. No real order is placed.';
+  var DEMO_URL = 'https://wa.me/' + DEMO + '?text=' + encodeURIComponent(DEMO_TEXT);
 
-  function isWa(u) { return typeof u === 'string' && /wa\.me|whatsapp/i.test(u); }
-
-  function show() {
-    if (!box) {
-      box = document.createElement('div');
-      box.className = 'toast demo-sample-toast';
-      box.setAttribute('role', 'status');
-      box.setAttribute('aria-live', 'polite');
-      document.body.appendChild(box);
-    }
-    box.textContent = TOAST;
-    box.classList.add('show');
-    if (stripEl) box.style.bottom = (parseInt(stripEl.style.bottom, 10) || 0) + stripEl.offsetHeight + 12 + 'px';
-    clearTimeout(timer);
-    timer = setTimeout(function () { box.classList.remove('show'); }, 3400);
+  function fix(a) {
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('966559222161') === -1) return;
+    a.setAttribute('href', DEMO_URL);
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener noreferrer');
   }
-
-  function up(el, sel) {
-    while (el && el.nodeType === 1) { if (el.matches && el.matches(sel)) return el; el = el.parentNode; }
-    return null;
+  function sweep() {
+    var l = document.querySelectorAll('a[href*="966559222161"]');
+    for (var i = 0; i < l.length; i++) fix(l[i]);
   }
-
-  function onTap(e) {
-    var a = up(e.target, 'a[href]');
-    if (a && isWa(a.getAttribute('href'))) { e.preventDefault(); e.stopPropagation(); show(); return; }
-    if (up(e.target, '[data-wa]')) { e.preventDefault(); e.stopPropagation(); show(); }
-  }
-
-  document.addEventListener('click', onTap, true);
-  document.addEventListener('auxclick', onTap, true);
-
-  var open = window.open;
-  window.open = function (u) {
-    if (isWa(u)) { show(); return null; }
-    return open.apply(window, arguments);
-  };
+  sweep();
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el.nodeType === 1) { if (el.tagName === 'A') { fix(el); break; } el = el.parentNode; }
+  }, true);
+  try { new MutationObserver(sweep).observe(document.body, { childList: true, subtree: true }); } catch (err) {}
 })();
