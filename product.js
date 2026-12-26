@@ -73,7 +73,7 @@
     }
     var cl = q('pdCatLink'); if (cl) cl.href = T.list + '#sec=' + cat;
     var wa = q('pdWa');
-    if (wa) wa.href = 'https://wa.me/966559222161?text=' + encodeURIComponent(T.wa + name);
+    if (wa) wa.href = 'https://wa.me/201125750922?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D9%87%D8%B0%D9%87%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AF%D8%A7%D8%A1%D8%8C%20%D9%88%D9%84%D8%A7%20%D9%8A%D8%AA%D9%85%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%A3%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A.' + encodeURIComponent(T.wa + name);
     var n = 1, out = q('pdQ');
     function setN(v) { n = Math.max(1, Math.min(99, v)); if (out) out.textContent = n; }
     var mn = q('pdMinus'), pl = q('pdPlus');
