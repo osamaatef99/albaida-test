@@ -1,6 +1,6 @@
 /* rx: prescription page — builds a WhatsApp message, optional photo share. No network, no storage. */
 (function () {
-  var WA = '966559222161';
+  var WA = '201125750922';
   var form = document.getElementById('rxForm');
   if (!form) return;
   var isEN = document.documentElement.lang === 'en';
@@ -108,7 +108,7 @@
       if (s) out.push('- ' + s);
     }
     if (!out.length) return '';
-    var msg = t('مرحبًا، عندي روشتة أود تجهيزها.\n\nالأدوية:\n', 'Hello, I would like to prepare a prescription.\n\nMedicines:\n');
+    var msg = t('مرحبًا، عندي روشتة أود تجهيزها.\n\n(رسالة تجريبية — نسخة عرض، ولا يتم إرسال أي طلب حقيقي.)\n\nالأدوية:\n', 'Hello, I would like to prepare a prescription.\n\n(Demo message — sample build, no real order is placed.)\n\nMedicines:\n');
     msg += out.join('\n');
     var n = (note.value || '').replace(/^\s+|\s+$/g, '');
     if (n) msg += t('\n\nملاحظة: ', '\n\nNote: ') + n;
